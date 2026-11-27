@@ -8,7 +8,7 @@ Wydanie APK dotyczy wyłącznie Androida. Wersja iOS powstaje osobno. Nie trzeba
 - Prywatne repozytorium: [ABMeritoGdansk/safespot](https://github.com/ABMeritoGdansk/safespot). APK jest załącznikiem do wydania Android w sekcji Releases.
 
 ## Status dostępu do danych
-APK jest podpisany i zbudowany. Test instalacji i pracy z Firestore na fizycznym telefonie nie został jeszcze wykonany. Konfiguracja App Check dla dystrybucji spoza Google Play czeka na osobne zatwierdzenie. Do tego czasu instalacja może się udać, ale odczyt i zapis danych mogą zostać odrzucone. Nie należy przedstawiać tego pliku jako w pełni sprawdzonego na telefonach grupy.
+APK jest podpisany i zbudowany. Test instalacji i pracy z Firestore na fizycznym telefonie nie został jeszcze wykonany. Konfigurację App Check dla dystrybucji spoza Google Play zatwierdzono i zastosowano 28 listopada 2026 r. Zarejestrowano certyfikat tego APK, dopuszczono wersję spoza sklepu i ustawiono wymóg `MEETS_DEVICE_INTEGRITY`. Odczyt API potwierdził utrzymanie `ENFORCED` dla Firestore. Nie należy przedstawiać tego pliku jako w pełni sprawdzonego na telefonach grupy: fizyczne urządzenie musi jeszcze przejść własną atestację i test dostępu do danych.
 
 ## Instalacja przez uczestnika grupy
 1. Przyjmij zaproszenie do prywatnego repozytorium i zaloguj się w przeglądarce telefonu na własne konto GitHub.

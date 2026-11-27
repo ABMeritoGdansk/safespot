@@ -21,6 +21,7 @@ Problem, projekt z granicami MVP, kod prototypu, prezentacja i demonstracja maj�
 | Sprzątanie testów | Usunięto 5 dokładnie wskazanych rekordów i ich wpisy limitu. W bazie pozostało 9 wcześniejszych rekordów. Dodatkowy test finalnego zapisu również posprzątał własny pojedynczy rekord | `final-check.log` |
 | Podpis APK | `apksigner verify --print-certs` zakończony powodzeniem; pakiet `pl.safespot`, wersja 0.1 / kod 1 | `apk-signature.txt`, `apk-metadata.txt`, `SHA256SUMS.txt` |
 | Pakowanie wersji beta | `assembleRelease` zakończone powodzeniem po jawnym wyłączeniu z tego uruchomienia niedostępnych zadań Lint | `build-release-packaging.log` |
+| Firebase dla APK spoza sklepu | Po zatwierdzeniu zastosowano ustawienia i odczytano je ponownie. Certyfikat zarejestrowany, Firestore nadal ENFORCED. Nie jest to test telefonu | `appcheck-sideload.json` |
 | Prezentacja | 9 slajdów; sprawdzenie pakietu, geometrii, czcionek i ponownego importu Artifact Tool | `presentation-build/validation-final.json` |
 
 Wygasanie w UI sprawdzono przez administracyjnie przygotowane dane testowe. Ten test nie dowodzi, że klient lub reguły akceptują dowolny czas wygaśnięcia. Zwykłe zgłoszenie nadal ma czas wynikający z konfiguracji workspace. Przesłanka poprawnego naliczenia 120 minut pochodzi z oddzielnego rzeczywistego zapisu i odczytu rekordu.
@@ -32,7 +33,7 @@ Końcowa wersja debug i podpisany wariant release korzystają z tego samego źr�
 
 ## Sprawdzenia niewykonane i ograniczenia
 - Android Lint nie uruchomił się w trybie offline z powodu braku `lint-gradle:32.4.1`. Nie jest zaliczony. Pakowanie beta nie naprawia ani nie ukrywa tej luki.
-- Podpisany APK nie był instalowany na fizycznym telefonie grupy. Konfiguracja App Check dla instalacji spoza Google Play czeka na zatwierdzenie. To warunek dostępu do bazy, niezależny od poprawności podpisu.
+- Podpisany APK nie był instalowany na fizycznym telefonie grupy. Konfigurację App Check dla instalacji spoza Google Play zastosowano po konkretnej zgodzie użytkowniczki. Kontrolny odczyt potwierdził certyfikat, `allowUnrecognizedVersion=true`, `MEETS_DEVICE_INTEGRITY` i Firestore `ENFORCED` (`appcheck-sideload.json`). To dowód konfiguracji, niezależny od fizycznego testu atestacji telefonu.
 - Nie wykonano macierzy dostarczenia push na innym fizycznym urządzeniu: wewnątrz promienia, poza nim, wyłączona obserwacja i aplikacja w tle. Istnienie funkcji serwerowej nie dowodzi dostarczenia komunikatu.
 - Nie wykonano osobnego uruchomienia drugiego klienta Android. Niezależny odczyt bazy potwierdza trwałość współdzielonych danych, ale nie zastępuje testu drugiej aplikacji.
 - Nie wykonano pełnych testów adversarial reguł Firestore. Znane ograniczenia licznika, powiązania instalacji i granicy miasta są opisane w projekcie.

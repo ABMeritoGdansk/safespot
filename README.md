@@ -6,7 +6,7 @@ Zgłoszenia są niepotwierdzone. Brak punktów nie oznacza bezpiecznego terenu. 
 
 ## Wydanie do instalacji bez sklepu
 
-Podpisany APK Android jest załącznikiem do wydania w [Releases](https://github.com/ABMeritoGdansk/safespot/releases). Instrukcja: [Instalacja Android](docs/instalacja-android.md). **Samo podpisanie i zbudowanie APK nie potwierdza działania na fizycznym telefonie.** Konfiguracja App Check dla instalacji spoza Google Play czeka na zatwierdzenie. Przed wysłaniem do grupy należy sprawdzić odczyt i zapis na rzeczywistym urządzeniu. iOS jest osobnym późniejszym etapem.
+Podpisany APK Android jest załącznikiem do wydania w [Releases](https://github.com/ABMeritoGdansk/safespot/releases). Instrukcja: [Instalacja Android](docs/instalacja-android.md). **Samo podpisanie i zbudowanie APK nie potwierdza działania na fizycznym telefonie.** Konfigurację App Check dla instalacji spoza Google Play zatwierdzono i zastosowano 28 listopada 2026 r. Certyfikat APK jest zarejestrowany. Wymagane jest `MEETS_DEVICE_INTEGRITY`, a ochrona Firestore pozostaje `ENFORCED`. Pierwszy odczyt i zapis na fizycznym telefonie grupy nadal wymagają sprawdzenia. iOS jest osobnym późniejszym etapem.
 
 ## MVP
 
