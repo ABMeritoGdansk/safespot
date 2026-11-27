@@ -1,0 +1,692 @@
+package pl.safespot.ui
+
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withLink
+import androidx.core.content.ContextCompat
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import java.util.Locale
+import kotlinx.coroutines.delay
+import org.maplibre.compose.camera.CameraPosition
+import org.maplibre.compose.camera.CameraUpdate
+import org.maplibre.compose.expressions.dsl.const
+import org.maplibre.compose.interaction.ClickResult
+import org.maplibre.compose.layers.CircleLayer
+import org.maplibre.compose.layers.FillLayer
+import org.maplibre.compose.layers.LineLayer
+import org.maplibre.compose.map.MaplibreMap
+import org.maplibre.compose.map.MapEvent
+import org.maplibre.compose.map.RenderStats
+import org.maplibre.compose.map.rememberMapState
+import org.maplibre.compose.sources.GeoJsonData
+import org.maplibre.compose.style.BaseStyle
+import org.maplibre.compose.sources.rememberGeoJsonSource
+import org.maplibre.spatialk.geojson.Position
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
+import pl.safespot.R
+import pl.safespot.data.CATEGORY_WILD_BOAR
+import pl.safespot.data.GeoPoint
+import pl.safespot.data.Sighting
+import pl.safespot.data.categoryLabel
+import pl.safespot.data.formatSubmitted
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MapScreen(viewModel: MapViewModel, onInfo: () -> Unit) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val snackbar = remember { SnackbarHostState() }
+    val mapFailed = stringResource(R.string.map_failed)
+    val context = LocalContext.current
+    val locationPermission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions(),
+    ) { granted ->
+        val allowed = granted[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
+            granted[Manifest.permission.ACCESS_COARSE_LOCATION] == true
+        viewModel.onLocationPermission(allowed)
+    }
+
+    LaunchedEffect(Unit) {
+        val fine = ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.ACCESS_FINE_LOCATION,
+        ) == PackageManager.PERMISSION_GRANTED
+        val coarse = ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.ACCESS_COARSE_LOCATION,
+        ) == PackageManager.PERMISSION_GRANTED
+        if (fine || coarse) {
+            viewModel.onLocationPermission(true)
+        } else {
+            locationPermission.launch(
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION,
+                ),
+            )
+        }
+    }
+
+    val notificationPermission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        viewModel.onNotificationPermission(granted)
+    }
+
+    LaunchedEffect(state.requestNotification) {
+        if (state.requestNotification == 0 || Build.VERSION.SDK_INT < 33) {
+            return@LaunchedEffect
+        }
+        notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+
+    LaunchedEffect(state.requestPermission) {
+        if (state.requestPermission == 0) {
+            return@LaunchedEffect
+        }
+        locationPermission.launch(
+            arrayOf(
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION,
+            ),
+        )
+    }
+
+    LaunchedEffect(state.message, state.sheet) {
+        val text = state.message ?: return@LaunchedEffect
+        // A modal sheet covers the Scaffold snackbar. Keep its errors visible inside it.
+        if (state.sheet != null) return@LaunchedEffect
+        snackbar.showSnackbar(text)
+        viewModel.dismissMessage()
+    }
+
+    LaunchedEffect(state.mapLoaded) {
+        if (!state.mapLoaded) {
+            delay(12_000)
+            viewModel.onMapFailed(mapFailed)
+        }
+    }
+
+    val shown = state.sightings.filter { it.category in state.visibleCategories }
+    val boundaryJson = remember { boundaryGeoJson(viewModel.boundary.points) }
+    val here = state.userLocation
+    val chosen = state.selectedCategory
+    val boarPoints = buildList {
+        if (CATEGORY_WILD_BOAR in state.visibleCategories) {
+            shown.forEach { sighting ->
+                if (sighting.category == CATEGORY_WILD_BOAR) {
+                    add(AreaPoint(sighting.latitude, sighting.longitude))
+                }
+            }
+        }
+        if (here != null && chosen == CATEGORY_WILD_BOAR) {
+            add(AreaPoint(here.latitude, here.longitude))
+        }
+    }
+    val areaJson = unionAreaGeoJson(boarPoints)
+    val markerJson = pointsGeoJson(
+        shown.map { sighting ->
+            sighting.id to AreaPoint(sighting.latitude, sighting.longitude)
+        },
+    )
+    val userJson = if (here == null) {
+        pointsGeoJson(emptyList())
+    } else {
+        pointsGeoJson(listOf("user" to AreaPoint(here.latitude, here.longitude)))
+    }
+    val mapState = rememberMapState(
+        baseStyle = BaseStyle.Uri(OPENFREEMAP_LIBERTY),
+        initialCameraPosition = CameraPosition(
+            center = Position(latitude = GDANSK_LATITUDE, longitude = GDANSK_LONGITUDE),
+            zoom = CITY_ZOOM,
+        ),
+    ) {
+        val boundary = rememberGeoJsonSource(GeoJsonData.JsonString(boundaryJson))
+        FillLayer(
+            id = "gdansk-fill",
+            source = boundary,
+            color = const(Color(0xFF2E7D32)),
+            opacity = const(0.2f),
+        )
+        LineLayer(
+            id = "gdansk-line",
+            source = boundary,
+            color = const(Color(0xFF1B5E20)),
+            width = const(2.dp),
+        )
+        val areas = rememberGeoJsonSource(GeoJsonData.JsonString(areaJson))
+        FillLayer(
+            id = "boar-area",
+            source = areas,
+            color = const(Color(0xFFE65100)),
+            opacity = const(0.28f),
+        )
+        LineLayer(
+            id = "boar-area-line",
+            source = areas,
+            color = const(Color(0xFFE65100)),
+            width = const(2.dp),
+        )
+        val markers = rememberGeoJsonSource(GeoJsonData.JsonString(markerJson))
+        CircleLayer(
+            id = "sightings",
+            source = markers,
+            color = const(Color(0xFFE65100)),
+            radius = const(8.dp),
+            strokeColor = const(Color.White),
+            strokeWidth = const(2.dp),
+            hitPadding = 12.dp,
+            onClick = { features ->
+                val id = (features.firstOrNull()?.properties?.get("id") as? JsonPrimitive)?.contentOrNull
+                val sighting = shown.find { it.id == id }
+                if (sighting != null) {
+                    viewModel.openSighting(sighting)
+                }
+                ClickResult.Consume
+            },
+        )
+        val user = rememberGeoJsonSource(GeoJsonData.JsonString(userJson))
+        CircleLayer(
+            id = "user",
+            source = user,
+            color = const(Color(0xFF1565C0)),
+            radius = const(7.dp),
+            strokeColor = const(Color.White),
+            strokeWidth = const(2.dp),
+        )
+    }
+    LaunchedEffect(mapState) {
+        mapState.events.collect { event ->
+            when (event) {
+                is MapEvent.StyleLoadFailed -> viewModel.onMapFailed(mapFailed)
+                is MapEvent.FrameRendered -> {
+                    if (event.stats?.mode == RenderStats.Mode.Full) viewModel.onMapLoaded()
+                }
+                MapEvent.Idle -> viewModel.onMapLoaded()
+                else -> Unit
+            }
+        }
+    }
+    LaunchedEffect(state.mapLoaded, state.centerOnUser, state.showCity) {
+        if (!state.mapLoaded) {
+            return@LaunchedEffect
+        }
+        val user = state.userLocation
+        if (state.centerOnUser > 0 && user != null) {
+            mapState.animateCamera(
+                update = CameraUpdate(
+                    center = Position(latitude = user.latitude, longitude = user.longitude),
+                    zoom = USER_ZOOM,
+                ),
+            )
+        } else if (state.showCity) {
+            mapState.animateCamera(
+                update = CameraUpdate(
+                    center = Position(latitude = GDANSK_LATITUDE, longitude = GDANSK_LONGITUDE),
+                    zoom = CITY_ZOOM,
+                ),
+            )
+        }
+    }
+
+    Scaffold(
+        snackbarHost = { SnackbarHost(snackbar) },
+        bottomBar = {
+            BottomBar(
+                onProfile = { viewModel.openSheet(AppSheet.Profile) },
+                onTypes = { viewModel.openSheet(AppSheet.Types) },
+                onAdd = { viewModel.openSheet(AppSheet.Add) },
+                onInfo = onInfo,
+                onSettings = { viewModel.openSheet(AppSheet.Settings) },
+            )
+        },
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding),
+        ) {
+            Header(onMyLocation = viewModel::myLocation)
+            Disclaimer()
+            MaplibreMap(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                state = mapState,
+            )
+            val emptyText = when {
+                state.visibleCategories.isEmpty() -> stringResource(R.string.empty_no_type)
+                shown.isEmpty() && state.sightings.isNotEmpty() -> stringResource(R.string.empty_filter)
+                shown.isEmpty() -> stringResource(R.string.empty_map)
+                else -> null
+            }
+            if (emptyText != null) {
+                Text(
+                    text = emptyText,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            state.openSighting?.let { sighting ->
+                DetailsCard(sighting, onClose = viewModel::closeSighting)
+            }
+        }
+    }
+
+    val sheet = state.sheet
+    if (sheet != null) {
+        ModalBottomSheet(onDismissRequest = viewModel::closeSheet) {
+            state.message?.let { message ->
+                Text(
+                    text = message,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
+                )
+            }
+            when (sheet) {
+                AppSheet.Profile -> ProfileSheet(
+                    watchEnabled = state.watchEnabled || state.pendingWatch,
+                    watchSaving = state.watchSaving,
+                    radiusMeters = state.watchRadiusMeters,
+                    center = state.watchCenter,
+                    onWatchEnabled = viewModel::setWatchEnabled,
+                    onRadius = viewModel::setWatchRadius,
+                    onMoveCenter = viewModel::moveWatchToMyLocation,
+                )
+                AppSheet.Types -> TypesSheet(
+                    boar = CATEGORY_WILD_BOAR in state.visibleCategories,
+                    onBoar = { viewModel.setCategoryVisible(CATEGORY_WILD_BOAR, it) },
+                )
+                AppSheet.Add -> ReportBar(
+                    selected = state.selectedCategory,
+                    canSend = state.selectedCategory != null && state.userLocation != null && !state.submitting,
+                    onSelect = viewModel::selectCategory,
+                    onSend = viewModel::submit,
+                )
+                AppSheet.Settings -> SettingsSheet(onRefresh = viewModel::refresh)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Header(onMyLocation: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .padding(start = 16.dp, end = 4.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.workspace_name), style = MaterialTheme.typography.bodyMedium)
+        }
+        IconButton(onClick = onMyLocation) {
+            Icon(
+                painter = painterResource(R.drawable.ic_my_location),
+                contentDescription = stringResource(R.string.my_location),
+            )
+        }
+    }
+}
+
+@Composable
+private fun BottomBar(
+    onProfile: () -> Unit,
+    onTypes: () -> Unit,
+    onAdd: () -> Unit,
+    onInfo: () -> Unit,
+    onSettings: () -> Unit,
+) {
+    Surface(tonalElevation = 3.dp) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            BarItem(Icons.Filled.Person, R.string.profile, onProfile, Modifier.weight(1f))
+            BarItem(Icons.Filled.Check, R.string.my_types, onTypes, Modifier.weight(1f))
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .clickable(onClick = onAdd)
+                    .padding(vertical = 4.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(52.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        Icons.Filled.Add,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                    )
+                }
+                Text(
+                    text = stringResource(R.string.add),
+                    style = MaterialTheme.typography.labelSmall,
+                )
+            }
+            BarItem(
+                painterResource(R.drawable.ic_info),
+                R.string.info,
+                onInfo,
+                Modifier.weight(1f),
+            )
+            BarItem(Icons.Filled.Settings, R.string.settings, onSettings, Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
+private fun BarItem(
+    icon: ImageVector,
+    label: Int,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    BarItem(label, onClick, modifier) {
+        Icon(icon, contentDescription = null)
+    }
+}
+
+@Composable
+private fun BarItem(
+    icon: Painter,
+    label: Int,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    BarItem(label, onClick, modifier) {
+        Icon(icon, contentDescription = null)
+    }
+}
+
+@Composable
+private fun BarItem(
+    label: Int,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: @Composable () -> Unit,
+) {
+    Column(
+        modifier = modifier
+            .clickable(onClick = onClick)
+            .padding(vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        icon()
+        Text(stringResource(label), style = MaterialTheme.typography.labelSmall)
+    }
+}
+
+@Composable
+private fun ProfileSheet(
+    watchEnabled: Boolean,
+    watchSaving: Boolean,
+    radiusMeters: Int,
+    center: GeoPoint?,
+    onWatchEnabled: (Boolean) -> Unit,
+    onRadius: (Int) -> Unit,
+    onMoveCenter: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .padding(start = 24.dp, end = 24.dp, bottom = 32.dp)
+            .verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(stringResource(R.string.profile), style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.profile_body))
+        Text(stringResource(R.string.profile_area, stringResource(R.string.workspace_name)))
+        Text(stringResource(R.string.disclaimer), style = MaterialTheme.typography.bodySmall)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = stringResource(R.string.profile_notify),
+                modifier = Modifier.weight(1f),
+            )
+            Switch(
+                checked = watchEnabled,
+                onCheckedChange = onWatchEnabled,
+                enabled = !watchSaving,
+            )
+        }
+        if (watchEnabled) {
+            Text(stringResource(R.string.profile_notify_body))
+            Text(stringResource(R.string.watch_radius, formatRadius(radiusMeters)))
+            if (center != null) {
+                Text(stringResource(R.string.watch_center), style = MaterialTheme.typography.bodySmall)
+                WatchAreaMap(
+                    center = center,
+                    radiusMeters = radiusMeters,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(220.dp),
+                )
+            }
+            Slider(
+                value = radiusMeters.toFloat(),
+                onValueChange = { onRadius(it.toInt()) },
+                valueRange = 200f..5_000f,
+                steps = 47,
+            )
+            TextButton(onClick = onMoveCenter) {
+                Text(stringResource(R.string.watch_move))
+            }
+        }
+    }
+}
+
+private fun formatRadius(meters: Int): String {
+    if (meters < 1000) {
+        return "$meters m"
+    }
+    if (meters % 1000 == 0) {
+        return "${meters / 1000} km"
+    }
+    return String.format(Locale.forLanguageTag("pl-PL"), "%.1f km", meters / 1000.0)
+}
+
+@Composable
+private fun TypesSheet(
+    boar: Boolean,
+    onBoar: (Boolean) -> Unit,
+) {
+    SheetColumn {
+        Text(stringResource(R.string.my_types_title), style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.my_types_body))
+        TypeRow(stringResource(R.string.category_boar), boar, onBoar)
+        ComingCategories()
+    }
+}
+
+@Composable
+private fun TypeRow(label: String, checked: Boolean, onChecked: (Boolean) -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onChecked(!checked) }
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Checkbox(checked = checked, onCheckedChange = null)
+        Text(label)
+    }
+}
+
+@Composable
+private fun SettingsSheet(onRefresh: () -> Unit) {
+    SheetColumn {
+        Text(stringResource(R.string.settings), style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.settings_refresh_body))
+        Button(onClick = onRefresh) {
+            Text(stringResource(R.string.refresh))
+        }
+    }
+}
+
+@Composable
+private fun SheetColumn(body: @Composable () -> Unit) {
+    Column(
+        modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        body()
+    }
+}
+
+@Composable
+private fun Disclaimer() {
+    Text(
+        text = stringResource(R.string.disclaimer),
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+        style = MaterialTheme.typography.bodySmall,
+    )
+}
+
+@Composable
+private fun ReportBar(
+    selected: String?,
+    canSend: Boolean,
+    onSelect: (String) -> Unit,
+    onSend: () -> Unit,
+) {
+    Column(
+        modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(stringResource(R.string.add_report), style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.choose_type))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(
+                selected = selected == CATEGORY_WILD_BOAR,
+                onClick = { onSelect(CATEGORY_WILD_BOAR) },
+                label = { Text(stringResource(R.string.category_boar)) },
+            )
+        }
+        ComingCategories()
+        Text(stringResource(R.string.report_place), style = MaterialTheme.typography.bodySmall)
+        Button(onClick = onSend, enabled = canSend) {
+            Text(stringResource(R.string.add))
+        }
+    }
+}
+
+@Composable
+private fun ComingCategories() {
+    val email = stringResource(R.string.ideas_email)
+    val text = buildAnnotatedString {
+        append(stringResource(R.string.coming_categories))
+        append(" ")
+        withLink(
+            LinkAnnotation.Url(
+                "mailto:$email",
+                TextLinkStyles(SpanStyle(color = MaterialTheme.colorScheme.primary)),
+            ),
+        ) {
+            append(email)
+        }
+        append(".")
+    }
+    Text(text, style = MaterialTheme.typography.bodyMedium)
+}
+
+private const val OPENFREEMAP_LIBERTY = "https://tiles.openfreemap.org/styles/liberty"
+private const val GDANSK_LATITUDE = 54.37
+private const val GDANSK_LONGITUDE = 18.65
+private const val CITY_ZOOM = 10.5
+private const val USER_ZOOM = 15.0
+
+@Composable
+private fun DetailsCard(sighting: Sighting, onClose: () -> Unit) {
+    Card(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(categoryLabel(sighting.category), style = MaterialTheme.typography.titleMedium)
+                IconButton(onClick = onClose) {
+                    Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.close))
+                }
+            }
+            Text(stringResource(R.string.time_label) + ": " + formatSubmitted(sighting.submittedAt))
+            Text(
+                stringResource(R.string.place_label) + ": " +
+                    "%.5f, %.5f".format(sighting.latitude, sighting.longitude),
+            )
+            if (sighting.description.isNotBlank()) {
+                Text(sighting.description)
+            }
+            Text(stringResource(R.string.details_disclaimer), style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}

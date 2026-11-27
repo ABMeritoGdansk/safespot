@@ -1,0 +1,3 @@
+storeFile=.local-signing/safespot.p12
+passwordFile=.local-signing/password
+keyAlias=safespot

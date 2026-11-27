@@ -1,0 +1,163 @@
+rules_version = '2';
+// App Check jest wymuszany na usłudze Cloud Firestore. Reguły nie czytają
+// request.app: Firestore go nie udostępnia i każde odwołanie odrzuca zapis.
+// Workspace jest tylko do odczytu.
+// Limit: 5 identyfikatorów zgłoszeń na instalację w ciągu 60 minut.
+// Dokument startowy: workspaces/dziki-w-gdansku (firebase/seed/workspace.json).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function nearNow(t) {
+      return t is timestamp
+        && t <= request.time + duration.value(2, 'm')
+        && t > request.time - duration.value(2, 'm');
+    }
+
+    function fresh(t) {
+      return t is timestamp && t > request.time - duration.value(60, 'm');
+    }
+
+    function listFresh(ats) {
+      return ats is list
+        && ats.size() >= 1
+        && ats.size() <= 5
+        && (ats.size() < 1 || fresh(ats[0]))
+        && (ats.size() < 2 || fresh(ats[1]))
+        && (ats.size() < 3 || fresh(ats[2]))
+        && (ats.size() < 4 || fresh(ats[3]))
+        && (ats.size() < 5 || fresh(ats[4]));
+    }
+
+    function freshCount(ats) {
+      return (ats.size() > 0 && fresh(ats[0]) ? 1 : 0)
+        + (ats.size() > 1 && fresh(ats[1]) ? 1 : 0)
+        + (ats.size() > 2 && fresh(ats[2]) ? 1 : 0)
+        + (ats.size() > 3 && fresh(ats[3]) ? 1 : 0)
+        + (ats.size() > 4 && fresh(ats[4]) ? 1 : 0);
+    }
+
+    function issuedIdOk(installId, sightingId) {
+      return sightingId is string
+        && sightingId.matches('^[0-9a-f]{32}_[0-9a-f]{32}$')
+        && sightingId.split('_')[0] == installId;
+    }
+
+    function idsOwned(installId, ids) {
+      return ids is list
+        && (ids.size() < 1 || issuedIdOk(installId, ids[0]))
+        && (ids.size() < 2 || issuedIdOk(installId, ids[1]))
+        && (ids.size() < 3 || issuedIdOk(installId, ids[2]))
+        && (ids.size() < 4 || issuedIdOk(installId, ids[3]))
+        && (ids.size() < 5 || issuedIdOk(installId, ids[4]));
+    }
+
+    function keptFresh(oldIds, oldAts, newIds) {
+      return (oldIds.size() < 1 || !fresh(oldAts[0]) || newIds.hasAll([oldIds[0]]))
+        && (oldIds.size() < 2 || !fresh(oldAts[1]) || newIds.hasAll([oldIds[1]]))
+        && (oldIds.size() < 3 || !fresh(oldAts[2]) || newIds.hasAll([oldIds[2]]))
+        && (oldIds.size() < 4 || !fresh(oldAts[3]) || newIds.hasAll([oldIds[3]]))
+        && (oldIds.size() < 5 || !fresh(oldAts[4]) || newIds.hasAll([oldIds[4]]));
+    }
+
+    function noExtra(oldIds, newIds) {
+      return (newIds.size() < 2 || oldIds.hasAll([newIds[0]]))
+        && (newIds.size() < 3 || oldIds.hasAll([newIds[1]]))
+        && (newIds.size() < 4 || oldIds.hasAll([newIds[2]]))
+        && (newIds.size() < 5 || oldIds.hasAll([newIds[3]]));
+    }
+
+    function quotaFields(installId) {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['ids', 'ats'])
+        && data.ids is list
+        && data.ats is list
+        && data.ids.size() == data.ats.size()
+        && listFresh(data.ats)
+        && idsOwned(installId, data.ids)
+        && nearNow(data.ats[data.ats.size() - 1]);
+    }
+
+    match /workspaces/{workspaceId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /installations/{installId} {
+      allow read: if true;
+      allow delete: if false;
+
+      allow create: if installId.matches('^[0-9a-f]{32}$')
+        && quotaFields(installId)
+        && request.resource.data.ids.size() == 1;
+
+      allow update: if installId.matches('^[0-9a-f]{32}$')
+        && quotaFields(installId)
+        && resource.data.keys().hasOnly(['ids', 'ats'])
+        && resource.data.ids is list
+        && resource.data.ats is list
+        && resource.data.ids.size() == resource.data.ats.size()
+        && request.resource.data.ids.size() == freshCount(resource.data.ats) + 1
+        && keptFresh(resource.data.ids, resource.data.ats, request.resource.data.ids)
+        && noExtra(resource.data.ids, request.resource.data.ids)
+        && !resource.data.ids.hasAny([request.resource.data.ids[request.resource.data.ids.size() - 1]]);
+    }
+
+    function validSighting(sightingId) {
+      let data = request.resource.data;
+      let installId = sightingId.split('_')[0];
+      let minutes = get(/databases/$(database)/documents/workspaces/dziki-w-gdansku).data.expirationMinutes;
+      return data.keys().hasOnly([
+          'id', 'workspaceId', 'category', 'latitude', 'longitude',
+          'observedAt', 'reportedAt', 'expiresAt', 'description'
+        ])
+        && data.id == sightingId
+        && data.workspaceId == 'dziki-w-gdansku'
+        && data.category == 'WILD_BOAR'
+        && data.latitude is number
+        && data.longitude is number
+        && data.latitude >= 54.27
+        && data.latitude <= 54.59
+        && data.longitude >= 18.42
+        && data.longitude <= 19.08
+        && data.description is string
+        && data.description.size() <= 280
+        && data.observedAt == data.reportedAt
+        && nearNow(data.observedAt)
+        && data.expiresAt == data.observedAt + duration.value(minutes, 'm')
+        && exists(/databases/$(database)/documents/installations/$(installId))
+        && get(/databases/$(database)/documents/installations/$(installId)).data.ids.hasAny([sightingId]);
+    }
+
+    match /sightings/{sightingId} {
+      allow read: if true;
+      allow update, delete: if false;
+      allow create: if sightingId.matches('^[0-9a-f]{32}_[0-9a-f]{32}$')
+        && validSighting(sightingId);
+    }
+
+    function validWatch(installId) {
+      let data = request.resource.data;
+      return installId.matches('^[0-9a-f]{32}$')
+        && data.keys().hasOnly(['enabled', 'token', 'latitude', 'longitude', 'radiusMeters', 'updatedAt'])
+        && data.enabled is bool
+        && data.token is string
+        && data.token.size() >= 20
+        && data.token.size() <= 4096
+        && data.latitude is number
+        && data.longitude is number
+        && data.latitude >= 54.27
+        && data.latitude <= 54.59
+        && data.longitude >= 18.42
+        && data.longitude <= 19.08
+        && data.radiusMeters is number
+        && data.radiusMeters >= 200
+        && data.radiusMeters <= 5000
+        && nearNow(data.updatedAt);
+    }
+
+    match /watches/{installId} {
+      allow read, delete: if false;
+      allow create, update: if validWatch(installId);
+    }
+  }
+}
