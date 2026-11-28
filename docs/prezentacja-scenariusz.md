@@ -1,6 +1,6 @@
 # SafeSpot — scenariusz prezentacji sprzedażowej
 
-Prezentacja: `SafeSpot-prezentacja-final.pptx`, 9 slajdów. Film: `SafeSpot-demo.mp4`, około 95 sekund, bez lektora. Film jest osobnym plikiem. Zapisz oba pliki w tym samym katalogu i sprawdź odtwarzanie przed zajęciami. Wystąpienie trwa orientacyjnie 5–6 minut, zależnie od tempa zespołu. Czas nie jest wymaganiem prowadzącego.
+Prezentacja: `SafeSpot-prezentacja-szablon-10.pptx`, 9 slajdów. Film: `SafeSpot-demo.mp4`, około 95 sekund, bez lektora. Film jest osobnym plikiem. Zapisz oba pliki w tym samym katalogu i sprawdź odtwarzanie przed zajęciami. Wystąpienie trwa orientacyjnie 5–6 minut, zależnie od tempa zespołu. Czas nie jest wymaganiem prowadzącego.
 
 ## Podział wystąpienia
 Nazwiska i przydział slajdów ustala zespół. Proponowany podział: osoba A prezentuje problem i wartość (1–3), osoba B objaśnia działanie i film (4–6), osoba C przedstawia pilotaż i zamknięcie (7–9). Przy innym składzie podzielcie te same części bez zmiany narracji.
@@ -8,14 +8,14 @@ Nazwiska i przydział slajdów ustala zespół. Proponowany podział: osoba A pr
 ## 1. SafeSpot Gdańsk — około 20 sekund
 „SafeSpot to aplikacja dla mieszkańców Gdańska, którzy chcą ostrzegać się o zaobserwowanych dzikach. Nasz prototyp pozwala szybko udostępnić miejsce i czas obserwacji innym osobom w okolicy.”
 
-## 2. Wieczorny spacer i brak informacji — około 35 sekund
+## 2. Wieczorny spacer — około 35 sekund
 „Wyobraźcie sobie wieczorny spacer z psem. Ktoś z sąsiadów przed chwilą widział dzika, ale ta informacja do Was nie dotarła. Sam problem obecności dzików w mieście potwierdzają również materiały Urzędu Miejskiego. Wybraliśmy mały fragment tego problemu: prostą wymianę świeżych obserwacji między mieszkańcami.”
 Przykład jest scenariuszem użycia. Nie przedstawiajcie go jako wywiadu z konkretnym mieszkańcem lub wyniku badania.
 
-## 3. Wspólna mapa — około 30 sekund
+## 3. Jedno zgłoszenie — około 30 sekund
 „Mieszkaniec otwiera mapę. Gdy zobaczy dzika, wybiera Dodaj i kategorię Dzik. Punkt pochodzi z bieżącej lokalizacji telefonu, a inne osoby odczytują ten sam zapis. Nie trzeba zakładać konta ani wpisywać komentarza.”
 
-## 4. Znaczenie punktu — około 30 sekund
+## 4. Aktualne obserwacje — około 30 sekund
 „Zgłoszenie pokazuje czas i miejsce obserwacji oraz obszar 50 metrów wokół punktu. Pozostaje aktywne przez dwie godziny. To informacja od innego mieszkańca, bez potwierdzenia przez służby. Pusta mapa nie oznacza, że teren jest bezpieczny.”
 
 ## 5. Film — około 95 sekund
@@ -32,10 +32,10 @@ Film dokumentuje rzeczywistą główną ścieżkę wcześniejszego kandydata z t
 „Potencjalnym partnerem może być rada dzielnicy albo zarządca osiedla. Proponujemy ograniczony pilotaż w jednej społeczności. Partner pomaga dotrzeć do mieszkańców, a zespół zbiera uwagi i sprawdza przydatność aplikacji.”
 Nie deklarujcie istniejącej współpracy ani ceny. Nie ma dowodu na zawartą umowę, przychody lub gotowość mieszkańców do płacenia.
 
-## 8. Co sprawdzamy — około 25 sekund
+## 8. Wartość informacji — około 25 sekund
 „Chcemy sprawdzić, czy mieszkaniec potrafi samodzielnie odczytać i dodać zgłoszenie, czy wraca do aplikacji oraz czy informacja pomaga mu podjąć decyzję przed spacerem. Tych wyników jeszcze nie zmierzyliśmy.”
 
-## 9. Zamknięcie — około 20 sekund
+## 9. Dołącz do pilotażu — około 20 sekund
 „Mamy działający prototyp i szukamy pierwszej społeczności do pilotażu. Proponujemy wspólnie sprawdzić, czy proste ostrzeżenie od sąsiada przydaje się przed spacerem.”
 
 ## Odpowiedzi na pytania
