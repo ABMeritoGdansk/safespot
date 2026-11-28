@@ -71,3 +71,7 @@ Nie commituj konfiguracji Firebase, tokenów App Check, kluczy kont usługowych,
 ## Atrybucja
 
 Mapa: [OpenFreeMap](https://openfreemap.org/), OpenMapTiles i [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Źródło konturu Gdańska jest opisane w `app/src/main/assets/gdansk-boundary.json`: OpenStreetMap, relacja 1553098, pozyskana przez Nominatim. Dane OpenStreetMap podlegają ODbL. Projekt nie nadaje osobnej licencji na kod zespołu bez jego decyzji.
+
+## Komplet materiałów do zaliczenia
+
+[Dokumenty, analiza, prezentacje i film](materialy/README.md). [Architektura Structurizr z ADR i diagramami](architektura-safespot/podglad.md).
