@@ -1,6 +1,6 @@
 # SafeSpot — partner lokalny
 
-Prezentacja: `SafeSpot-prezentacja-partner-lokalny-v2.pptx`, 10 slajdów. Film `SafeSpot-demo.mp4` jest osobny, bez lektora, trwa około 95 sekund. Odtwórz go na slajdzie 6. Pliki trzymaj w jednym katalogu. Obie wersje są alternatywami, nie łącz ich w jeden pokaz.
+Pokaz PowerPoint dla partnera lokalnego nie jest w tym repozytorium. Zostaje `SafeSpot-prezentacja-inwestor-v2.pptx`. Poniższy tekst opisuje wcześniejszą wersję dla partnera. Film `SafeSpot-demo.mp4` jest osobny, bez lektora, trwa około 95 sekund.
 
 Wystąpienie zajmie orientacyjnie 6–7 minut z filmem. To szacunek, nie zmierzony czas wystąpienia zespołu. Przed zajęciami przećwiczcie tekst na głos, odtwórzcie film i sprawdźcie czas. Skracajcie wypowiedź, a nie powiększajcie ilość tekstu na slajdach.
 

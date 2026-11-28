@@ -1,13 +1,12 @@
 # SafeSpot — scenariusze prezentacji sprzedażowej
 
-Przygotowano dwie alternatywne prezentacje na szablonie Presentation 7, zgodnie ze standardem storytellingu wskazanym przez Anię. Każda ma 10 slajdów z notatkami prelegenta.
+W repozytorium zostaje prezentacja dla inwestora na szablonie Presentation 7: `SafeSpot-prezentacja-inwestor-v2.pptx`, 10 slajdów z notatkami prelegenta.
 
 | Odbiorca | Prezentacja | Scenariusz | Cel |
 |---|---|---|---|
-| Partner lokalny | `SafeSpot-prezentacja-partner-lokalny-v2.pptx` | [Scenariusz partnera](scenariusz-partner-lokalny.md) | Zaproszenie społeczności do pilotażu |
 | Inwestor | `SafeSpot-prezentacja-inwestor-v2.pptx` | [Scenariusz inwestora](scenariusz-inwestor.md) | Rozmowa o walidacji modelu przed finansowaniem |
 
-Film `SafeSpot-demo.mp4` odtwarzamy na slajdzie 6 obu prezentacji. Pozostaje osobnym plikiem. Obie wersje są alternatywami, nie łączymy ich w jeden pokaz. Wystąpienie zajmie orientacyjnie 6–7 minut z filmem. Zespół powinien zmierzyć czas podczas próby na głos.
+Film `SafeSpot-demo.mp4` odtwarzamy na slajdzie 6. Pozostaje osobnym plikiem. Wystąpienie zajmie orientacyjnie 6–7 minut z filmem. Zespół powinien zmierzyć czas podczas próby na głos.
 
 Główna myśl: informacja od sąsiada może pomóc przygotować się do spaceru. Oś opowieści prowadzi od wieczornego spaceru przez informację znaną sąsiadowi do mapy, demonstracji i konkretnej propozycji pilotażu. Zakończenie wraca do spaceru.
 
