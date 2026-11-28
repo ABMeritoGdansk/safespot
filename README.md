@@ -1,5 +1,7 @@
 # SafeSpot Gdańsk
 
+Repozytorium: https://github.com/ABMeritoGdansk/safespot
+
 Aplikacja Android do wymiany informacji o niedawnych obserwacjach dzików. Projekt zespołowy na przedmiot **Projektowanie systemów informatycznych**. Użytkownik odczytuje wspólną mapę albo dodaje punkt z bieżącej lokalizacji telefonu, bez zakładania konta.
 
 Zgłoszenia są niepotwierdzone. Brak punktów nie oznacza bezpiecznego terenu. Aplikacja nie śledzi zwierząt i nie zastępuje zgłoszenia do odpowiednich służb.
