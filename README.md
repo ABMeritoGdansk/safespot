@@ -2,6 +2,8 @@
 
 Repozytorium: https://github.com/ABMeritoGdansk/safespot
 
+Materiały: https://github.com/ABMeritoGdansk/safespot/blob/main/materialy/README.md
+
 Aplikacja Android do wymiany informacji o niedawnych obserwacjach dzików. Projekt zespołowy na przedmiot **Projektowanie systemów informatycznych**. Użytkownik odczytuje wspólną mapę albo dodaje punkt z bieżącej lokalizacji telefonu, bez zakładania konta.
 
 Zgłoszenia są niepotwierdzone. Brak punktów nie oznacza bezpiecznego terenu. Aplikacja nie śledzi zwierząt i nie zastępuje zgłoszenia do odpowiednich służb.
@@ -83,6 +85,6 @@ Mapa: [OpenFreeMap](https://openfreemap.org/), OpenMapTiles i [OpenStreetMap con
 
 ## Komplet materiałów do zaliczenia
 
-[Dokumenty, analiza, prezentacje i film](materialy/README.md). [Architektura Structurizr z ADR i diagramami](architektura-safespot/podglad.md).
+[Dokumenty, analiza, prezentacje i film](https://github.com/ABMeritoGdansk/safespot/blob/main/materialy/README.md). [Architektura Structurizr z ADR i diagramami](architektura-safespot/podglad.md).
 
 [Persony i propozycja wartości](docs/persony.md) — hipotezy odbiorców, mapowanie potrzeb i plan walidacji.
