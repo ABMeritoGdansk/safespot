@@ -4,6 +4,13 @@ Aplikacja Android do wymiany informacji o niedawnych obserwacjach dzików. Proje
 
 Zgłoszenia są niepotwierdzone. Brak punktów nie oznacza bezpiecznego terenu. Aplikacja nie śledzi zwierząt i nie zastępuje zgłoszenia do odpowiednich służb.
 
+## Zespół projektowy
+
+- Oliwia, 83302 — [O83302](https://github.com/O83302)
+- Anna, 85508 — [ABMeritoGdansk](https://github.com/ABMeritoGdansk)
+- Paweł, 84469 — [PawelProgramista](https://github.com/PawelProgramista)
+- Michał, 86435 — [MR86435](https://github.com/MR86435)
+
 ## Wydanie do instalacji bez sklepu
 
 Podpisany APK Android jest załącznikiem do wydania w [Releases](https://github.com/ABMeritoGdansk/safespot/releases). Instrukcja: [Instalacja Android](docs/instalacja-android.md). **Samo podpisanie i zbudowanie APK nie potwierdza działania na fizycznym telefonie.** Konfigurację App Check dla instalacji spoza Google Play zatwierdzono i zastosowano 28 listopada 2026 r. Certyfikat APK jest zarejestrowany. Wymagane jest `MEETS_DEVICE_INTEGRITY`, a ochrona Firestore pozostaje `ENFORCED`. Pierwszy odczyt i zapis na fizycznym telefonie grupy nadal wymagają sprawdzenia. iOS jest osobnym późniejszym etapem.
