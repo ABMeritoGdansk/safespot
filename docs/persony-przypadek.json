@@ -1,0 +1,16 @@
+{
+  "produkt": "SafeSpot Gdańsk",
+  "zakres": "MVP Android, zgłoszenia dzików",
+  "status": "proto-persony bez wywiadów",
+  "zrodla": [
+    "wymagania.md",
+    "projekt.md",
+    "weryfikacja.md"
+  ],
+  "wynik": "persony.md",
+  "metody": [
+    "Persona Canvas BMI",
+    "Value Proposition Canvas"
+  ],
+  "skill_source": ".agents/skills/{tworz-persony,dopasuj-propozycje-wartosci}/SKILL.md"
+}
