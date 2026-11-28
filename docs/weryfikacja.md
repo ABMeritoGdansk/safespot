@@ -22,7 +22,7 @@ Problem, projekt z granicami MVP, kod prototypu, prezentacja i demonstracja maj�
 | Podpis APK | `apksigner verify --print-certs` zakończony powodzeniem; pakiet `pl.safespot`, wersja 0.1 / kod 1 | `apk-signature.txt`, `apk-metadata.txt`, `SHA256SUMS.txt` |
 | Pakowanie wersji beta | `assembleRelease` zakończone powodzeniem po jawnym wyłączeniu z tego uruchomienia niedostępnych zadań Lint | `build-release-packaging.log` |
 | Firebase dla APK spoza sklepu | Po zatwierdzeniu zastosowano ustawienia i odczytano je ponownie. Certyfikat zarejestrowany, Firestore nadal ENFORCED. Nie jest to test telefonu | `appcheck-sideload.json` |
-| Prezentacja | 9 slajdów; sprawdzenie pakietu, geometrii, czcionek i ponownego importu Artifact Tool | `template-candidate/validation.json` |
+| Prezentacje | Dwie alternatywne wersje po 10 slajdów; sprawdzenie pakietu, geometrii, czcionek i ponownego importu Artifact Tool | `story-candidate/partner/validation-v2.json`, `story-candidate/inwestor/validation-v2.json` |
 
 Wygasanie w UI sprawdzono przez administracyjnie przygotowane dane testowe. Ten test nie dowodzi, że klient lub reguły akceptują dowolny czas wygaśnięcia. Zwykłe zgłoszenie nadal ma czas wynikający z konfiguracji workspace. Przesłanka poprawnego naliczenia 120 minut pochodzi z oddzielnego rzeczywistego zapisu i odczytu rekordu.
 
@@ -57,3 +57,7 @@ Wczesne sprawdzenia restartu nie czekały na gotowość mapy. Pierwszy test limi
 ## Końcowa prezentacja na szablonie
 
 Po dostarczeniu pięciu źródeł przez użytkowniczkę wybrano Presentation 10 i przygotowano `SafeSpot-prezentacja-szablon-10.pptx`. Zachowano styl oraz dziewięć źródłowych układów. Ramkę zdjęcia na slajdzie 2 świadomie dostosowano do proporcji telefonu, a zdjęcie na slajdzie 3 zastąpiono natywnie wykadrowaną mapą. Walidator zwrócił 5 ostrzeżeń o dekoracjach i zdjęciach wychodzących nieznacznie poza krawędź; ich transformacje są zgodne z oryginalnymi elementami szablonu. Obrazy wszystkich slajdów obejrzano. Osobny przegląd jest w `review-template.md`. Starszy plik prezentacji jest historyczny.
+
+## Aktualne prezentacje ze storytellingiem
+
+Po informacji zwrotnej Ani zmieniono szablon na Presentation 7 i opracowano dwie wersje: dla partnera lokalnego i dla inwestora. Obie mają po 10 slajdów, notatki prelegenta i osobne scenariusze. Film odtwarzamy na slajdzie 6. Wersja inwestorska służy rozmowie o walidacji modelu przed finansowaniem, nie deklaruje wyników ani uzgodnionej oferty inwestycyjnej. Kontrole pakietu, układu, źródłowych czcionek i ponownego importu przeszły bez błędów i ostrzeżeń. Osobno obejrzano wszystkie różne slajdy i potwierdzono identyczność wspólnych slajdów 1–7. Nie przeprowadzono próby wystąpienia zespołu ani kontroli natywnej w PowerPoint. Receipts: `story-candidate/partner/validation-v2.json`, `story-candidate/inwestor/validation-v2.json`. Niezależny przegląd: `review-story.md`.
