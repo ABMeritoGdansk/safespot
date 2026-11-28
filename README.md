@@ -84,10 +84,3 @@ Mapa: [OpenFreeMap](https://openfreemap.org/), OpenMapTiles i [OpenStreetMap con
 [Dokumenty, analiza, prezentacje i film](materialy/README.md). [Architektura Structurizr z ADR i diagramami](architektura-safespot/podglad.md).
 
 [Persony i propozycja wartości](docs/persony.md) — hipotezy odbiorców, mapowanie potrzeb i plan walidacji.
-
-## Skille analizy odbiorców
-
-- `tworz-persony`: charakterystyki person i plan sprawdzenia hipotez.
-- `dopasuj-propozycje-wartosci`: powiązanie potrzeb konkretnej persony z ofertą produktu.
-
-Instrukcje są w `.agents/skills/`. Można je wywoływać jako `$tworz-persony` i `$dopasuj-propozycje-wartosci` w środowisku obsługującym te skille. Są ogólne; parametry SafeSpot zawiera `docs/persony-przypadek.json`.
