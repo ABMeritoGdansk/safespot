@@ -24,6 +24,7 @@ Issues są wolne. Propozycja właściciela stoi w treści issue. Osoba, która b
 | US-14 | [#10](https://github.com/ABMeritoGdansk/safespot/issues/10) | Could |
 | US-15 | [#11](https://github.com/ABMeritoGdansk/safespot/issues/11) | Must |
 | US-16 | [#12](https://github.com/ABMeritoGdansk/safespot/issues/12) | Could |
+| US-17 | [#13](https://github.com/ABMeritoGdansk/safespot/issues/13) | Should |
 
 ## Dlaczego akurat te cztery
 
@@ -323,6 +324,35 @@ Aplikacja nie ma konta na Twitterze i nie wysyła wpisu sama. Nowe zgłoszenie n
 
 **Poza tą historią:** automatyczny eksport każdego zgłoszenia, klucz do konta Twittera w aplikacji, dołączanie zdjęcia do wpisu.
 
+### US-17 Stopka: znak Gdańska, hasło dnia, potem grant
+
+**Priorytet:** Should. **Właściciel:** wolne. **Issue:** [#13](https://github.com/ABMeritoGdansk/safespot/issues/13).
+
+Jako mieszkanka chcę na dole ekranu widzieć znak Gdańska i krótkie hasło, aby było widać, że obserwacje dotyczą tego miasta, a aplikacja nie udaje komunikatu służb.
+
+Hasło jest tymczasowe. Gdy zespół wpisze nazwę grantu, który naprawdę dostał, hasło schodzi, a w jego miejscu staje zdanie o dofinansowaniu. Znak Gdańska zostaje w obu stanach. Dziś grantu nie ma, więc stopka nie pisze, że miasto dofinansowało aplikację.
+
+Hasło jest jedno na cały dzień i takie samo na każdym telefonie. Zestaw na siedem dni:
+
+1. Niedawna obserwacja sąsiada. Nie obietnica bezpieczeństwa.
+2. Pusta mapa nie znaczy, że nikogo tu nie było.
+3. Dzik mógł już pójść dalej.
+4. Zgłoś to, co widzisz teraz.
+5. Punkt żyje krótko. Potem znika.
+6. Głos z miejsca wzmacnia punkt.
+7. To Gdańsk. Obserwacje są niepotwierdzone.
+
+**Kryteria akceptacji**
+
+- **Given** mapa albo ekran startowy, **when** użytkownik patrzy na dół, **then** nad dolnym paskiem jest wąski pasek ze znakiem Gdańska i jednym zdaniem. Pasek nie zasłania pinezek.
+- **Given** nazwa grantu jest pusta, **when** jest ten sam dzień kalendarzowy, **then** oba telefony pokazują to samo hasło z listy powyżej. Następnego dnia jest kolejne hasło.
+- **Given** nazwa grantu jest pusta, **when** ktoś czyta stopkę, **then** nie ma zdania o dofinansowaniu ani napisu, że to oficjalna aplikacja miasta.
+- **Given** zespół wpisał nazwę grantu, który dostał, **when** ktoś otwiera mapę, **then** zamiast hasła dnia widać zdanie „Dofinansowano ze środków:” i tę nazwę. Znak Gdańska zostaje.
+- **Given** nazwa grantu jest pusta po wcześniejszym wpisaniu, **when** ktoś otwiera mapę, **then** wraca hasło dnia.
+- **Given** punkt prywatnej gry, **when** mapa go pokazuje, **then** stopka się nie zmienia. Gra nie dostaje własnego herbu ani własnego grantu.
+
+**Poza tą historią:** formularz wniosku, kwota grantu, herb inny niż znak Gdańska, losowe hasło przy każdym otwarciu.
+
 ## Wymagania niefunkcjonalne nowej rundy
 
 Obok istniejących NFR-01–NFR-08.
@@ -351,7 +381,7 @@ Obok istniejących NFR-01–NFR-08.
 | Rozpoznawanie gatunku z modelu | Zdjęcie ogląda człowiek. Modelu, który mówi „to na pewno dzik”, nie dokładamy. |
 | Śledzenie zwierzęcia i propozycja trasy | Kierunek jest jednorazowym wyborem przy zapisie. |
 | iOS | Osobny etap, już odłożony przy wydaniu Androida. |
-| Cena, umowa i kwota grantu | Rozmowa o wniosku. W aplikacji są co najwyżej liczby z US-13. |
+| Cena, umowa i kwota grantu | Rozmowa o wniosku. W aplikacji są liczby z US-13. Stopka z US-17 podaje nazwę grantu dopiero wtedy, gdy zespół ją wpisze. |
 
 ## Pytania, na które pokaz nie miał mocnej odpowiedzi
 
@@ -374,7 +404,7 @@ Ania, 3 grudnia 2026: na rundzie padło pytanie o rozszerzenie, co poza dzikami.
 | Pytanie albo uwaga | Decyzja | Nowa historia albo powód pominięcia |
 | --- | --- | --- |
 | Co poza dzikami? | Zmieniamy produkt w dwóch warstwach. Publicznie: zgubiony pies, pies bez smyczy, przeszkoda na ścieżce i inne zagrożenie, nadal 120 minut i miejsce telefonu. Prywatnie: gra na zaproszenie, czas punktu do 24 godzin. | US-05 i US-15. Lis i sarna odpadają jako osobne typy. Sarna albo lis mieści się w „innym zagrożeniu” z jednym zdaniem. Zgłoszenie do urzędu i telefon właściciela zostają poza aplikacją. |
-| Finansowanie raczej z grantu miejskiego, nie od zarządu osiedla. | Zmieniamy hipotezę płatnika. Zakup przez zarządcę osiedla odpada. Grantu nie składamy w aplikacji. | US-13. Liczby publicznych zgłoszeń z 7 dni, z podziałem na typy, bez danych osób i bez punktów gry. Wniosek i kwota zostają poza produktem. Pokaz z 28 listopada nadal opisuje starą hipotezę zarządcy. |
+| Finansowanie raczej z grantu miejskiego, nie od zarządu osiedla. | Zmieniamy hipotezę płatnika. Zakup przez zarządcę osiedla odpada. Grantu nie składamy w aplikacji. | US-13 liczy użycie pod wniosek. US-17 daje stopkę: znak Gdańska i hasło dnia, a zdanie o dofinansowaniu dopiero po wpisaniu nazwy grantu, który zespół dostał. |
 
 ### Propozycje zespołu
 
@@ -385,6 +415,7 @@ Ania, 3 grudnia 2026, w pracy nad backlogiem: lajki albo automatyczny eksport na
 | Lajki | Bierzemy jako potwierdzenie na miejscu. Punkt rośnie i dostaje do 30 minut, najwyżej do 4 godzin od zgłoszenia. | US-06, issue #2. |
 | Działanie jak Janosik, tylko nie na drodze | Potwierdzenie wzmacnia punkt. „Już tego nie ma” go osłabia i przy przewadze takich głosów zabiera go z mapy. Bez patrolu, rangi i alertu prędkości. | US-06 i US-11. |
 | Automatyczny eksport na Twittera | Świadomie pomijamy wysyłkę bez człowieka. Zostaje przygotowanie tekstu, które użytkownik sam zatwierdza. | US-16, issue #12. Bez zdjęcia, bez współrzędnych, bez punktów gry i bez klucza do konta Twittera w aplikacji. |
+| Stopka z logo miasta i informacją o grancie | Bierzemy. Znak Gdańska jest od razu. Zdanie o grancie wchodzi po wpisaniu nazwy, którą zespół naprawdę dostał. Do tego czasu jest hasło dnia. | US-17, issue #13. |
 
 ## Wywiad z prowadzącym w roli klienta
 
@@ -415,4 +446,4 @@ Wymiana na zajęciach. Pusto, dopóki drugi zespół nie odda co najmniej trzech
 | Paweł, 84469 | [#3](https://github.com/ABMeritoGdansk/safespot/issues/3) jedno zdjęcie | [#8](https://github.com/ABMeritoGdansk/safespot/issues/8) ciche godziny |
 | Michał, 86435 | [#4](https://github.com/ABMeritoGdansk/safespot/issues/4) kierunek i strzałka | [#5](https://github.com/ABMeritoGdansk/safespot/issues/5) notatka do 80 znaków |
 
-US-15 nie ma właściciela. To piąta historia Must: prywatna gra na zaproszenie, do 24 godzin. US-13, US-14 i US-16 wchodzą, gdy wywiad albo wolna godzina na zajęciach dadzą im pierwszeństwo przed Should.
+US-15 nie ma właściciela. To piąta historia Must: prywatna gra na zaproszenie, do 24 godzin. US-17 jest Should: stopka ze znakiem Gdańska i hasłem dnia. US-13, US-14 i US-16 wchodzą, gdy wywiad albo wolna godzina na zajęciach dadzą im pierwszeństwo przed Should.
