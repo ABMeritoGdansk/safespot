@@ -362,15 +362,14 @@ Hasło jest jedno na cały dzień i takie samo na każdym telefonie. Zestaw na s
 
 ## Wymagania niefunkcjonalne nowej rundy
 
-Obok istniejących NFR-01–NFR-08.
+Obok istniejących NFR-01–NFR-08. Tu są tylko cechy jakości: wydajność, bezpieczeństwo, dostępność i integralność czasu. Progi są wymaganiem tej rundy. Nie są wynikiem pomiaru, którego jeszcze nie było.
 
-| ID | Wymaganie | Jak poznać, że jest spełnione |
-| --- | --- | --- |
-| NFR-09 | Nadal nie ma konta. Nowe dane nie zawierają imienia, e-maila ani telefonu. Kod gry jest zaproszeniem, nie profilem osoby. | Zapis kategorii, kierunku, notatki, potwierdzenia, sygnału, zdjęcia i punktu gry przechodzi bez imienia, e-maila i telefonu. Reguły odrzucają dokument, który je zawiera. |
-| NFR-10 | Klient nie edytuje i nie usuwa cudzego zgłoszenia publicznego. Autor punktu gry może usunąć tylko swój punkt. | Próba zmiany publicznego zgłoszenia kończy się odmową. Usunięcie własnego punktu gry znika u zaproszonych i nie rusza publicznych punktów. |
-| NFR-11 | Zdjęcie jest dodatkiem. Pad magazynu zdjęć nie blokuje samej obserwacji. | Przy błędzie wysyłki pliku użytkownik kończy zgłoszenie bez zdjęcia i dostaje komunikat. Na mapie zostaje punkt. |
-| NFR-12 | Odświeżenie mapy kończy się wynikiem. | Po utracie sieci użytkownik widzi komunikat albo ostatnią znaną mapę z informacją, że może być nieświeża. Wskaźnik ładowania nie zostaje jedynym stanem ekranu. |
-| NFR-13 | Typu i czasu nie niesie sam kolor. | Przy dziku, zgubionym psie, psie bez smyczy, przeszkodzie, innym zagrożeniu i punkcie gry jest podpis słowny. |
+| ID | Cecha | Wymaganie | Jak poznać, że jest spełnione |
+| --- | --- | --- | --- |
+| NFR-09 | Wydajność | Po kompletnej odpowiedzi bazy klient w ciągu 2 sekund rysuje publiczne punkty albo pokazuje błąd. Dotyczy mapy z nowymi kategoriami, wiekiem punktu i rozmiarem pinezki. | Na telefonie testowym zespołu mierzymy od chwili kompletnej odpowiedzi do pinezek albo do komunikatu błędu. Wynik mieści się w 2 sekundach. Czas samej sieci do tego progu nie wchodzi. |
+| NFR-10 | Bezpieczeństwo | Punkt gry nie wraca w odczycie bez kodu zaproszenia. Tekst przygotowany do wysyłki na zewnątrz nie zawiera współrzędnych ani identyfikatora instalacji. | Odczyt punktów gry bez kodu jest pusty. W gotowym tekście US-16 nie ma pary współrzędnych ani identyfikatora instalacji. |
+| NFR-11 | Dostępność | Utrata sieci nie zostawia samego wskaźnika ładowania. Pad wysyłki zdjęcia nie blokuje zapisu zgłoszenia. | W ciągu 5 sekund od błędu sieci widać komunikat albo ostatnią mapę z informacją, że dane mogą być nieświeże. Przy błędzie magazynu zdjęć zgłoszenie zapisuje się bez pliku i użytkownik dostaje komunikat. |
+| NFR-12 | Integralność | Koniec życia publicznego punktu liczy serwer z czasu zgłoszenia oraz z liczby potwierdzeń i odwołań. Klient nie przysyła własnej daty końca. Sufit to 4 godziny od czasu zgłoszenia. | Zapis, w którym klient ustawia datę końca poza tym wzorem, jest odrzucony. Po trzech potwierdzeniach wyliczony koniec nie przekracza 4 godzin od czasu zgłoszenia. |
 
 ## Świadomie poza tą rundą
 
