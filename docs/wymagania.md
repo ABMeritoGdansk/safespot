@@ -18,7 +18,7 @@ Diagram przedstawia odpowiedzialności i zależności. Nie stanowi dowodu dział
 - Osoby spacerujące z psami i spędzające czas na zewnątrz.
 - Pozostali piesi w mieście.
 
-Charakterystyki odbiorców i hipotezy wartości opisano w [personach SafeSpot](persony.md): P-01 sprawdza okolicę, P-02 dodaje obserwację, a P-03 rozważa pilotaż jako partner. Są to hipotezy projektowe, nie wyniki badań.
+Charakterystyki odbiorców i hipotezy wartości opisano w [personach SafeSpot](persony.md): P-01 sprawdza okolicę, P-02 dodaje obserwację, P-03 pomaga zaprosić mieszkańców i nie jest płatnikiem, P-04 prowadzi grę na zaproszenie. Są to hipotezy projektowe, nie wyniki badań. Persony opisują też decyzje rundy po inwestorze. Te decyzje nie są częścią wymagań pierwszej wersji poniżej.
 
 Pierwsza wersja nie wymaga rejestracji. Brak konta nie oznacza pełnej anonimowości: zgłoszenia zawierają czas, współrzędne i identyfikator powiązany z instalacją.
 

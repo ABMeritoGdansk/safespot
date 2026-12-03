@@ -1,9 +1,10 @@
 {
   "produkt": "SafeSpot Gdańsk",
-  "zakres": "MVP Android, zgłoszenia dzików",
+  "zakres": "MVP Android oraz decyzje rundy po inwestorze. Kod tych decyzji jeszcze nie powstał.",
   "status": "proto-persony bez wywiadów",
   "zrodla": [
     "wymagania.md",
+    "backlog-po-rundzie.md",
     "projekt.md",
     "weryfikacja.md"
   ],
