@@ -77,7 +77,7 @@ Właściciel w tabeli jest propozycją podziału. Zespół może zamienić osoby
 | --- | --- | --- | --- |
 | US-05 | Oliwia | Zgubiony pies i inne świeże zagrożenia na publicznej mapie. | „Co poza dzikami?”. |
 | US-15 | wolne | Prywatna gra na zaproszenie, punkt żyje najwyżej 24 godziny. | Harcerze i dłuższe szukanie psa. |
-| US-06 | Anna | Sąsiad na miejscu może raz potwierdzić cudzy punkt. | „Czy to nie jest zmyślone?”. |
+| US-06 | Anna | Potwierdzenie na miejscu wzmacnia punkt, a „już nie ma” go osłabia. | „Czy to jeszcze tam jest?”. |
 | US-07 | Paweł | Do zgłoszenia można dodać jedno zdjęcie, które żyje tyle, co punkt. | „Jak to wyglądało?”. |
 | US-08 | Michał | Zgłaszający podaje kierunek, w którym zwierzę poszło. | „Punkt stoi, zwierzę nie”. |
 
@@ -110,26 +110,33 @@ Typy na liście:
 
 **Poza tą historią:** gra na zaproszenie, czas do 24 godzin, zdjęcie, kontakt do właściciela, zgłoszenie dziury w jezdni do urzędu.
 
-### US-06 Też to widzę
+### US-06 Potwierdzenie wzmacnia punkt
 
-**Priorytet:** Must. **Właściciel:** Anna.
+**Priorytet:** Must. **Właściciel:** Anna. **Issue:** [#2](https://github.com/ABMeritoGdansk/safespot/issues/2).
 
-Jako sąsiad, który jest przy cudzym zgłoszeniu, chcę jednym stuknięciem dać lajka „też to widzę”, aby kolejna osoba widziała, że punkt ma więcej niż jedno źródło.
+Jako sąsiad, który jest przy cudzym zgłoszeniu, chcę jednym stuknięciem potwierdzić, że to nadal tam jest, aby punkt stał się wyraźniejszy i pożył trochę dłużej.
 
-Lajk jest tym potwierdzeniem. Widać go jako liczbę na pinezce i w szczegółach. Telefon musi stać w promieniu 50 m. Lajk z kanapy, bez bycia przy punkcie, nie wchodzi: podbiłby zaufanie do zgłoszenia, którego autor wcale nie sprawdził. Potwierdzenie nie jest werdyktem służb i nie przedłuża życia punktu.
+Tak działa gest znany z aplikacji drogowych w rodzaju Janosika: potwierdzenie podtrzymuje zgłoszenie, a informacja, że zdarzenia już nie ma, je gasi. Tu nie ma drogi, patrolu ani mandatu. Chodzi o dzika, psa albo przeszkodę na spacerze.
+
+W poradniku [Jak korzystać z Yanosika](https://smartopia.pl/jak-korzystac-z-yanosika-w-telefonie-nawigacja-i-zglaszanie-zagrozen/) stoją zdania: „potwierdzenie wydłuża czas jego widoczności w systemie” oraz „odwołanie skraca czas wyświetlania alertu”. Strona pomocy producenta Yanosika tego nie opisuje. Janosik i Yanosik to dwie aplikacje. Liczby poniżej są regułą SafeSpot.
+
+Potwierdzenie nie jest werdyktem służb. Pusta mapa nadal nie oznacza bezpiecznego terenu. Nie ma rang użytkowników.
 
 **Kryteria akceptacji**
 
-- **Given** aktywne zgłoszenie i telefon innej instalacji stoi w promieniu 50 m od punktu, **when** ta osoba otwiera szczegóły, **then** widzi akcję „Też to widzę”.
-- **Given** telefon stoi dalej niż 50 m albo zgłoszenie wygasło, **when** otwiera szczegóły, **then** akcji nie ma.
-- **Given** instalacja, która dodała zgłoszenie, **when** otwiera własne szczegóły, **then** nie może potwierdzić własnego punktu.
-- **Given** instalacja już raz potwierdziła ten punkt, **when** stuka ponownie, **then** licznik się nie zwiększa i widać, że jej głos już jest zapisany.
-- **Given** trzy inne instalacje potwierdziły punkt, **when** ktoś patrzy na mapę albo otwiera szczegóły, **then** na pinezce i w szczegółach widzi liczbę 3 oraz zdanie, że są to głosy innych telefonów na miejscu, a nie weryfikacja służb.
-- **Given** potwierdzenie zostało zapisane, **when** ktoś próbuje je wycofać albo zmienić treść zgłoszenia, **then** aplikacja na to nie pozwala.
+- **Given** aktywne publiczne zgłoszenie i telefon innej instalacji w promieniu 50 m, **when** ta osoba wybiera „Też to widzę”, **then** powstaje jedno potwierdzenie z tej instalacji.
+- **Given** telefon jest dalej niż 50 m albo zgłoszenie wygasło, **when** otwiera szczegóły, **then** potwierdzenia nie da się dodać.
+- **Given** instalacja, która dodała zgłoszenie, **when** otwiera własne szczegóły, **then** nie potwierdza własnego punktu i nie zgłasza, że go już nie ma.
+- **Given** instalacja już raz potwierdziła ten punkt, **when** stuka ponownie, **then** licznik się nie zwiększa.
+- **Given** zero potwierdzeń, **when** mapa rysuje punkt, **then** pinezka ma zwykły rozmiar i znika po 120 minutach.
+- **Given** jedno, dwa albo trzy i więcej potwierdzeń, **when** mapa rysuje punkt, **then** pinezka jest kolejno większa, a na niej widać liczbę potwierdzeń. Powyżej trzech potwierdzeń rozmiar już nie rośnie.
+- **Given** nowe potwierdzenie, **when** liczy się koniec widoczności, **then** punkt dostaje dodatkowe 30 minut, ale nie dalej niż 4 godziny od chwili zgłoszenia.
+- **Given** potwierdzenia i sygnały „już nie ma”, **when** ktoś czyta szczegóły, **then** widzi obie liczby i zdanie, że to głosy telefonów na miejscu, a nie weryfikacja służb.
+- **Given** punkt prywatnej gry, **when** ktoś go ogląda, **then** nie ma potwierdzenia ani wzmocnienia. Obowiązuje czas ustawiony w grze, do 24 godzin.
 
-**Poza tą historią:** lajk bez obecności przy punkcie, automatyczne ukrywanie punktu poniżej progu, ranga użytkownika, konto, przedłużanie `expiresAt` po potwierdzeniu.
+**Poza tą historią:** lajk z kanapy, ranga użytkownika, konto, punkt żyjący dłużej niż 4 godziny, alert na drodze.
 
-**Granica obecnego MVP:** klient nie edytuje dokumentu zgłoszenia. Potwierdzenie jest osobnym zapisem, nie poprawką cudzego punktu.
+**Granica zapisu:** klient nie poprawia cudzego zgłoszenia. Potwierdzenie i „już nie ma” są osobnymi zapisami. Czas końca wylicza się z chwili zgłoszenia oraz tych dwóch liczb.
 
 ### US-07 Jedno zdjęcie obok punktu
 
@@ -203,7 +210,7 @@ Nie ma konta. Zaproszenie to kod, który prowadzący pokazuje albo wysyła swoim
 | --- | --- | --- |
 | US-09 | Michał, razem z formularzem US-08 | Krótka notatka. |
 | US-10 | Oliwia, na mapie US-05 | Wiek punktu bez wchodzenia w szczegóły. |
-| US-11 | Anna, tym samym gestem co US-06 | Sygnał „to nie wygląda na prawdziwe”. |
+| US-11 | Anna, tym samym gestem co US-06 | „Już tego nie ma” osłabia punkt. |
 | US-12 | Paweł, obok istniejącego przełącznika powiadomień | Ciche godziny. |
 
 ### US-09 Jedno zdanie przy zgłoszeniu
@@ -235,18 +242,22 @@ Jako mieszkanka chcę przy punkcie zobaczyć, sprzed ilu minut jest zgłoszenie,
 - **Given** zgłoszenie wygasło, **when** mapa rysuje aktywne punkty, **then** tego punktu i jego wieku nie ma.
 - **Given** kilka punktów blisko siebie, **when** napisy wieku się nakładają, **then** da się stuknąć wybrany punkt i otworzyć jego szczegóły.
 
-### US-11 To nie wygląda na prawdziwe
+### US-11 Już tego nie ma
 
-**Priorytet:** Should. **Właściciel propozycji:** Anna.
+**Priorytet:** Should. **Właściciel propozycji:** Anna. **Issue:** [#7](https://github.com/ABMeritoGdansk/safespot/issues/7).
 
-Jako osoba przy zgłoszeniu chcę oznaczyć, że punkt nie wygląda na prawdziwą obserwację, aby inni zobaczyli spór, a pojedynczy telefon nie mógł punktu skasować.
+Jako osoba przy zgłoszeniu chcę powiedzieć „już tego nie ma”, aby punkt zrobił się słabszy, a przy wyraźnej przewadze takich głosów zniknął z mapy.
+
+Jeden telefon nie kasuje punktu, który inni właśnie potwierdzili.
 
 **Kryteria akceptacji**
 
-- **Given** aktywne cudze zgłoszenie i telefon w promieniu 50 m, **when** użytkownik wybiera tę akcję, **then** powstaje jeden sygnał z tej instalacji.
+- **Given** aktywne cudze zgłoszenie publiczne i telefon w promieniu 50 m, **when** użytkownik wybiera „Już tego nie ma”, **then** powstaje jeden taki sygnał z tej instalacji.
 - **Given** sygnał zapisany, **when** ta sama instalacja wybiera akcję drugi raz, **then** licznik się nie zmienia.
-- **Given** dowolna liczba sygnałów, **when** ktoś ogląda mapę i szczegóły, **then** punkt zostaje widoczny. Liczba sygnałów jest w szczegółach, obok zdania, że nie usuwa to zgłoszenia.
-- **Given** autor zgłoszenia, **when** otwiera własny punkt, **then** nie oznacza go jako fałszywego.
+- **Given** jeden sygnał „już nie ma” i co najmniej jedno potwierdzenie, **when** mapa rysuje punkt, **then** punkt zostaje. Jest mniejszy niż sam wynik potwierdzeń i jego koniec jest o 30 minut wcześniej.
+- **Given** co najmniej dwa sygnały „już nie ma” i jest ich więcej niż potwierdzeń, **when** mapa rysuje aktywne punkty, **then** tego punktu nie ma.
+- **Given** autor zgłoszenia, **when** otwiera własny punkt, **then** nie oznacza go jako nieaktualnego.
+- **Given** punkt prywatnej gry, **when** ktoś otwiera szczegóły, **then** akcji „już tego nie ma” nie ma. Autor usuwa własny punkt gry tak, jak w US-15.
 
 ### US-12 Ciche godziny powiadomień
 
@@ -335,7 +346,8 @@ Obok istniejących NFR-01–NFR-08.
 | Automatyczny eksport na Twittera | Fałszywe zgłoszenie wyszłoby samo, a zdjęcie albo punkt gry mogłyby wyjść razem z nim. Zostaje US-16: człowiek ogląda tekst i sam go wysyła. |
 | Zgłoszenie usterki do urzędu i numer telefonu właściciela psa | Przeszkoda na ścieżce ostrzega spacerowicza przez 120 minut. Nie otwiera sprawy w urzędzie. Kontakt do właściciela zostaje w rozmowie ludzi, poza aplikacją. |
 | Publiczna obserwacja dłuższa niż czas workspace | 24 godziny dotyczą tylko punktu w grze na zaproszenie. Dzik i zgubiony pies na wspólnej mapie dalej żyją 120 minut. |
-| Panel moderacji, który kasuje punkty | Jeden telefon nie może zetrzeć cudzej obserwacji. US-11 tylko liczy sygnały. |
+| Panel, w którym jeden telefon kasuje cudzy punkt | Samo „już nie ma” nie ściera punktu, który ma więcej potwierdzeń. Punkt schodzi z mapy, gdy takich głosów jest co najmniej dwa i więcej niż potwierdzeń. |
+| Ranga użytkownika jak w aplikacji drogowej | Głosy są równe. Nie ma punktów zaufania ani nicku przy zgłoszeniu. |
 | Rozpoznawanie gatunku z modelu | Zdjęcie ogląda człowiek. Modelu, który mówi „to na pewno dzik”, nie dokładamy. |
 | Śledzenie zwierzęcia i propozycja trasy | Kierunek jest jednorazowym wyborem przy zapisie. |
 | iOS | Osobny etap, już odłożony przy wydaniu Androida. |
@@ -370,7 +382,8 @@ Ania, 3 grudnia 2026, w pracy nad backlogiem: lajki albo automatyczny eksport na
 
 | Propozycja | Decyzja | Skutek |
 | --- | --- | --- |
-| Lajki | Bierzemy jako nazwę i licznik przy „też to widzę”. Tylko telefon w promieniu 50 m. Lajk z kanapy odpada. | US-06, issue #2. Liczba jest na pinezce i w szczegółach. |
+| Lajki | Bierzemy jako potwierdzenie na miejscu. Punkt rośnie i dostaje do 30 minut, najwyżej do 4 godzin od zgłoszenia. | US-06, issue #2. |
+| Działanie jak Janosik, tylko nie na drodze | Potwierdzenie wzmacnia punkt. „Już tego nie ma” go osłabia i przy przewadze takich głosów zabiera go z mapy. Bez patrolu, rangi i alertu prędkości. | US-06 i US-11. |
 | Automatyczny eksport na Twittera | Świadomie pomijamy wysyłkę bez człowieka. Zostaje przygotowanie tekstu, które użytkownik sam zatwierdza. | US-16, issue #12. Bez zdjęcia, bez współrzędnych, bez punktów gry i bez klucza do konta Twittera w aplikacji. |
 
 ## Wywiad z prowadzącym w roli klienta
@@ -398,7 +411,7 @@ Wymiana na zajęciach. Pusto, dopóki drugi zespół nie odda co najmniej trzech
 | Osoba | Must, własny commit później | Should w tym samym miejscu ekranu |
 | --- | --- | --- |
 | Oliwia, 83302 | [#1](https://github.com/ABMeritoGdansk/safespot/issues/1) zgubiony pies i inne zagrożenia | [#6](https://github.com/ABMeritoGdansk/safespot/issues/6) wiek przy punkcie |
-| Anna, 85508 | [#2](https://github.com/ABMeritoGdansk/safespot/issues/2) „Też to widzę” | [#7](https://github.com/ABMeritoGdansk/safespot/issues/7) sygnał, że punkt nie wygląda na prawdziwy |
+| Anna, 85508 | [#2](https://github.com/ABMeritoGdansk/safespot/issues/2) potwierdzenie wzmacnia punkt | [#7](https://github.com/ABMeritoGdansk/safespot/issues/7) „Już tego nie ma” |
 | Paweł, 84469 | [#3](https://github.com/ABMeritoGdansk/safespot/issues/3) jedno zdjęcie | [#8](https://github.com/ABMeritoGdansk/safespot/issues/8) ciche godziny |
 | Michał, 86435 | [#4](https://github.com/ABMeritoGdansk/safespot/issues/4) kierunek i strzałka | [#5](https://github.com/ABMeritoGdansk/safespot/issues/5) notatka do 80 znaków |
 
