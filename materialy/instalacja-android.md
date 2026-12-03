@@ -5,13 +5,13 @@ Wydanie APK dotyczy wyłącznie Androida. Wersja iOS powstaje osobno. Nie trzeba
 ## Pliki
 - `SafeSpot-0.1-android.apk`: podpisana wersja beta, pakiet `pl.safespot`, wersja 0.1 / kod 1, około 60 MB.
 - `SHA256SUMS.txt`: suma SHA-256 pliku APK, do sprawdzenia integralności pobrania.
-- Prywatne repozytorium: [ABMeritoGdansk/safespot](https://github.com/ABMeritoGdansk/safespot). APK jest załącznikiem do wydania Android w sekcji Releases.
+- Repozytorium publiczne: [ABMeritoGdansk/safespot](https://github.com/ABMeritoGdansk/safespot). APK jest załącznikiem do wydania Android w sekcji Releases.
 
 ## Status dostępu do danych
 APK jest podpisany i zbudowany. Test instalacji i pracy z Firestore na fizycznym telefonie nie został jeszcze wykonany. Konfigurację App Check dla dystrybucji spoza Google Play zatwierdzono i zastosowano 28 listopada 2026 r. Zarejestrowano certyfikat tego APK, dopuszczono wersję spoza sklepu i ustawiono wymóg `MEETS_DEVICE_INTEGRITY`. Odczyt API potwierdził utrzymanie `ENFORCED` dla Firestore. Nie należy przedstawiać tego pliku jako w pełni sprawdzonego na telefonach grupy: fizyczne urządzenie musi jeszcze przejść własną atestację i test dostępu do danych.
 
 ## Instalacja przez uczestnika grupy
-1. Przyjmij zaproszenie do prywatnego repozytorium i zaloguj się w przeglądarce telefonu na własne konto GitHub.
+1. Otwórz publiczne repozytorium ABMeritoGdansk/safespot. Zaproszenie nie jest potrzebne, żeby je zobaczyć.
 2. Otwórz sekcję Releases repozytorium, wybierz wydanie Android i pobierz plik APK z Assets. Nie pobieraj archiwum kodu Source code.
 3. Otwórz pobrany APK. Android może poprosić o zgodę na instalację z użytej przeglądarki lub menedżera plików. Zezwól tylko tej aplikacji na czas instalacji, a po niej cofnij tę zgodę. Nazwy ekranów zależą od modelu telefonu.
 4. Nie wyłączaj Play Protect ani ogólnych zabezpieczeń telefonu. Jeśli instalację blokuje polityka urządzenia, zapisz dokładny komunikat i model telefonu.
