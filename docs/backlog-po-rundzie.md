@@ -22,12 +22,13 @@ Issues są wolne. Propozycja właściciela stoi w treści issue. Osoba, która b
 | US-12 | [#8](https://github.com/ABMeritoGdansk/safespot/issues/8) | Should |
 | US-13 | [#9](https://github.com/ABMeritoGdansk/safespot/issues/9) | Could |
 | US-14 | [#10](https://github.com/ABMeritoGdansk/safespot/issues/10) | Could |
+| US-15 | [#11](https://github.com/ABMeritoGdansk/safespot/issues/11) | Must |
 
 ## Dlaczego akurat te cztery
 
 Na pokazie inwestorskim zespół sam zostawił luki, które da się zamknąć produktem. Na rundzie padło wprost pytanie o rozszerzenie: co poza dzikami.
 
-1. W produkcie jest tylko dzik, choć ekran już zapowiada kolejne typy. To pytanie zamyka US-05.
+1. W produkcie jest tylko dzik. Na rundzie padło pytanie, co poza dzikami. Publiczna mapa dostaje zgubionego psa i inne świeże zagrożenia na spacerze (US-05). Osobno da się założyć prywatną grę na zaproszenie i trzymać jej punkty do 24 godzin (US-15).
 2. Fałszywe zgłoszenie odróżnia od prawdziwego tylko limit pięciu zapisów na godzinę.
 3. Punkt mówi, gdzie telefon stał, i milczy o tym, w którą stronę zwierzę poszło oraz jak wyglądało.
 
@@ -73,28 +74,40 @@ Właściciel w tabeli jest propozycją podziału. Zespół może zamienić osoby
 
 | ID | Właściciel | Historia w jednym zdaniu | Zamyka lukę |
 | --- | --- | --- | --- |
-| US-05 | Oliwia | Więcej niż jeden typ obserwacji na tym samym formularzu. | „Tylko dzik”. |
+| US-05 | Oliwia | Zgubiony pies i inne świeże zagrożenia na publicznej mapie. | „Co poza dzikami?”. |
+| US-15 | wolne | Prywatna gra na zaproszenie, punkt żyje najwyżej 24 godziny. | Harcerze i dłuższe szukanie psa. |
 | US-06 | Anna | Sąsiad na miejscu może raz potwierdzić cudzy punkt. | „Czy to nie jest zmyślone?”. |
 | US-07 | Paweł | Do zgłoszenia można dodać jedno zdjęcie, które żyje tyle, co punkt. | „Jak to wyglądało?”. |
 | US-08 | Michał | Zgłaszający podaje kierunek, w którym zwierzę poszło. | „Punkt stoi, zwierzę nie”. |
 
-### US-05 Kolejne typy tej samej obserwacji
+### US-05 Zgubiony pies i inne zagrożenia na spacerze
 
-**Priorytet:** Must. **Właściciel:** Oliwia.
+**Priorytet:** Must. **Właściciel:** Oliwia. **Issue:** [#1](https://github.com/ABMeritoGdansk/safespot/issues/1).
 
-Jako osoba wychodząca na spacer chcę zgłosić i zobaczyć także inne świeże spotkanie ze zwierzęciem, nie tylko dzika, aby jeden rzut oka mówił, co sąsiad widział.
+Jako osoba na spacerze chcę zgłosić i zobaczyć nie tylko dzika, ale też zgubionego psa, psa bez smyczy, przeszkodę na ścieżce albo inne świeże zagrożenie, aby sąsiad wiedział, na co uważać w najbliższych dwóch godzinach.
 
-Nazwy do potwierdzenia na wywiadzie z prowadzącym: **lis** i **sarna**. Obie są tym samym rodzajem zdarzenia co dzik: zwierzę widziane teraz, w miejscu telefonu, informacja szybko się starzeje. Uszkodzony chodnik, latarnia i dziura w jezdni mają inny czas życia i innego odbiorcę. Zostają poza tą rundą.
+To są publiczne obserwacje. Żyją tyle, ile workspace, dziś 120 minut. Miejsce bierze telefon. Pusta mapa nadal nie oznacza bezpiecznego terenu. Zgłoszenie do urzędu, numer telefonu właściciela psa i punkt stawiany palcem zostają poza tą historią. Dłuższe szukanie psa albo gra, którą widać tylko na zaproszenie, jest w US-15.
+
+Typy na liście:
+
+- Dzik. Zostaje wybrany na starcie.
+- Zgubiony pies. Sąsiad widział psa, który wygląda na bez opiekuna.
+- Pies bez smyczy. Pies jest zagrożeniem dla spaceru, a nie ogłoszeniem „szukam Azora”.
+- Przeszkoda na ścieżce. Coś leży albo blokuje przejście teraz: drzewo, ślisko, zamknięte przejście.
+- Inne zagrożenie. Własna nazwa w jednym zdaniu, na przykład „rój os przy ławce” albo „sarna na jezdni”.
 
 **Kryteria akceptacji**
 
-- **Given** użytkownik otwiera Dodaj w Gdańsku, **when** wybiera typ, **then** widzi dzika, lisa i sarnę. Dzik zostaje tym, który jest wybrany na starcie.
-- **Given** użytkownik wybrał lisa albo sarnę i zatwierdza zapis, **when** zapis się udaje, **then** na mapie jest punkt tego typu, w kolorze własnym dla typu, z obszarem 50 m i czasem zgłoszenia.
-- **Given** w Moje typy zgłoszeń lis jest wyłączony, **when** mapa rysuje punkty, **then** zgłoszenia lisa pozostają w bazie i nie są narysowane.
-- **Given** ktoś próbuje zapisać typ spoza listy, **when** zapis dochodzi do bazy, **then** baza go odrzuca.
-- **Given** nowe typy są włączone, **when** użytkownik czyta ekran startowy albo szczegóły, **then** nadal widzi, że obserwacja jest niepotwierdzona i że pusta mapa nie oznacza bezpiecznego terenu.
+- **Given** użytkownik otwiera Dodaj w Gdańsku, **when** wybiera typ, **then** widzi pięć typów z listy powyżej. Dzik jest wybrany na starcie.
+- **Given** użytkownik wybiera zgubionego psa, psa bez smyczy albo przeszkodę i zatwierdza zapis, **when** zapis się udaje, **then** na mapie jest punkt tego typu, z własnym kolorem, obszarem 50 m i czasem zgłoszenia. Znika po 120 minutach, tak jak dzik.
+- **Given** użytkownik wybiera „inne zagrożenie” i zostawia puste zdanie, **when** zatwierdza, **then** zapis nie wychodzi i widać, że ten typ potrzebuje jednego zdania do 80 znaków.
+- **Given** zdanie przy „innym zagrożeniu” ma od 1 do 80 znaków, **when** zapis się udaje, **then** szczegóły pokazują to zdanie jako nazwę zagrożenia.
+- **Given** w Moje typy zgłoszeń zgubiony pies jest wyłączony, **when** mapa rysuje punkty, **then** te zgłoszenia zostają w bazie i nie są narysowane.
+- **Given** ktoś próbuje zapisać typ spoza listy albo czas inny niż czas workspace, **when** zapis dochodzi do bazy, **then** baza go odrzuca.
+- **Given** na mapie jest zgubiony pies, **when** ktoś czyta szczegóły, **then** widzi, że to niepotwierdzona obserwacja. Nie ma pola na telefon ani imię właściciela.
+- **Given** formularz publiczny, **when** użytkownik chce postawić punkt palcem w innym miejscu niż telefon, **then** nie ma takiej możliwości.
 
-**Poza tą historią:** inne miasta, inne czasy wygaśnięcia per typ, ikona z aparatu, rozpoznawanie gatunku.
+**Poza tą historią:** gra na zaproszenie, czas do 24 godzin, zdjęcie, kontakt do właściciela, zgłoszenie dziury w jezdni do urzędu.
 
 ### US-06 Też to widzę
 
@@ -153,8 +166,35 @@ Kierunek jest wspomnieniem zgłaszającego z tej chwili. Nie jest śladem ruchu 
 - **Given** zapisany jest konkretny kierunek, **when** mapa rysuje punkt, **then** przy punkcie widać strzałkę tego kierunku.
 - **Given** zapisane jest „stoi w miejscu” albo „nie wiem”, **when** mapa rysuje punkt, **then** strzałki nie ma.
 - **Given** punkt już istnieje, **when** zgłaszający albo ktoś inny chce zmienić kierunek, **then** aplikacja na to nie pozwala.
+- **Given** typ to przeszkoda na ścieżce, **when** użytkownik wypełnia formularz, **then** wyboru kierunku nie ma, a zapis zostaje przy „nie wiem”.
 
 **Poza tą historią:** śledzenie zwierzęcia, rysowanie trasy, przewidywanie gdzie będzie za dziesięć minut, obowiązkowy kierunek.
+
+### US-15 Prywatna gra na zaproszenie
+
+**Priorytet:** Must. **Właściciel:** wolne. Bierze osoba, która chce tę historię. **Issue:** [#11](https://github.com/ABMeritoGdansk/safespot/issues/11).
+
+Jako prowadzący grę, na przykład drużynowy harcerzy, chcę założyć prywatne punkty widoczne tylko dla osób z zaproszeniem i ustawić im czas do 24 godzin, aby grupa mogła rozstawić zadania na jeden dzień.
+
+Ta sama historia służy rodzinie, która szuka psa dłużej niż dwie godziny. Zakłada grę „szukamy Azora”, zaprasza ludzi kodem i stawia punkty, które widzą tylko oni. Publiczna mapa dzików, zgubionych psów i przeszkód zostaje osobno i dalej żyje 120 minut.
+
+Nie ma konta. Zaproszenie to kod, który prowadzący pokazuje albo wysyła swoim kanałem. Telefon i imię nie wchodzą do aplikacji.
+
+**Kryteria akceptacji**
+
+- **Given** użytkownik zakłada grę, **when** zapis się udaje, **then** dostaje kod zaproszenia i sam widzi tę grę.
+- **Given** druga osoba wpisuje ten kod na swoim telefonie, **when** kod jest aktualny, **then** widzi punkty tej gry. Osoba bez kodu tych punktów nie widzi.
+- **Given** formularz punktu w grze, **when** użytkownik wybiera czas, **then** może ustawić co najwyżej 24 godziny. Próba 25 godzin albo pustego czasu nie przechodzi.
+- **Given** punkt gry ustawiony na 24 godziny, **when** ten czas minie, **then** punkt znika u wszystkich, którzy mają kod.
+- **Given** publiczne zgłoszenie dzika albo zgubionego psa, **when** ktoś patrzy na formularz publiczny, **then** nie ma wyboru 24 godzin. Obowiązuje 120 minut workspace i widać je bez kodu.
+- **Given** punkt w grze, **when** prowadzący stawia go na mapie Gdańska, **then** może wskazać miejsce palcem. Publiczne zgłoszenie nadal powstaje tylko w miejscu telefonu.
+- **Given** punkt poza granicą Gdańska, **when** ktoś próbuje go zapisać w grze, **then** zapis nie przechodzi.
+- **Given** punkt gry, **when** mapa go rysuje, **then** widać podpis „gra”, krótką nazwę punktu i czas końca. Nie używa pinezki dzika.
+- **Given** autor punktu gry, **when** usuwa swój punkt, **then** znika on u zaproszonych. Nie może usunąć cudzego punktu ani publicznego zgłoszenia.
+- **Given** ktoś ma włączone publiczne powiadomienie o okolicy, **when** w tym kole powstaje punkt gry, **then** push o tym punkcie nie wychodzi.
+- **Given** jedna gra, **when** zaproszeni dodają punkty, **then** mogą dodać ich do 30. Publiczny limit 5 zgłoszeń na godzinę zostaje przy publicznych obserwacjach.
+
+**Poza tą historią:** konto i lista znajomych, gra poza Gdańskiem, punkt gry dłuższy niż 24 godziny, powiadomienia push do uczestników gry, telefon właściciela psa.
 
 ## Should — ten sam ekran, druga osoba może to dociągnąć
 
@@ -169,7 +209,9 @@ Kierunek jest wspomnieniem zgłaszającego z tej chwili. Nie jest śladem ruchu 
 
 **Priorytet:** Should. **Właściciel propozycji:** Michał.
 
-Jako mieszkaniec chcę dodać jedno krótkie zdanie, na przykład „z warchlakami” albo „przebiegł przez jezdnię”, aby sąsiad dostał szczegół, którego nie niesie sam typ i kierunek.
+Jako mieszkaniec chcę dodać jedno krótkie zdanie, na przykład „z warchlakami”, „przebiegł przez jezdnię” albo „czarny pies, czerwona obroża”, aby sąsiad dostał szczegół, którego nie niesie sam typ i kierunek.
+
+Przy typie „inne zagrożenie” to zdanie jest obowiązkowe i powstaje już w US-05. Przy pozostałych typach zostaje dobrowolne.
 
 **Kryteria akceptacji**
 
@@ -254,20 +296,21 @@ Obok istniejących NFR-01–NFR-08.
 
 | ID | Wymaganie | Jak poznać, że jest spełnione |
 | --- | --- | --- |
-| NFR-09 | Nadal nie ma konta. Nowe dane nie zawierają imienia, e-maila ani telefonu. | Zapis kategorii, kierunku, notatki, potwierdzenia, sygnału i zdjęcia przechodzi bez tych pól. Reguły odrzucają dokument, który je zawiera. |
-| NFR-10 | Klient nie edytuje i nie usuwa cudzego zgłoszenia. Nowe akcje dokładają własne zapisy. | Próba zmiany kierunku, notatki, zdjęcia albo licznika na dokumencie zgłoszenia kończy się odmową bazy. |
+| NFR-09 | Nadal nie ma konta. Nowe dane nie zawierają imienia, e-maila ani telefonu. Kod gry jest zaproszeniem, nie profilem osoby. | Zapis kategorii, kierunku, notatki, potwierdzenia, sygnału, zdjęcia i punktu gry przechodzi bez imienia, e-maila i telefonu. Reguły odrzucają dokument, który je zawiera. |
+| NFR-10 | Klient nie edytuje i nie usuwa cudzego zgłoszenia publicznego. Autor punktu gry może usunąć tylko swój punkt. | Próba zmiany publicznego zgłoszenia kończy się odmową. Usunięcie własnego punktu gry znika u zaproszonych i nie rusza publicznych punktów. |
 | NFR-11 | Zdjęcie jest dodatkiem. Pad magazynu zdjęć nie blokuje samej obserwacji. | Przy błędzie wysyłki pliku użytkownik kończy zgłoszenie bez zdjęcia i dostaje komunikat. Na mapie zostaje punkt. |
 | NFR-12 | Odświeżenie mapy kończy się wynikiem. | Po utracie sieci użytkownik widzi komunikat albo ostatnią znaną mapę z informacją, że może być nieświeża. Wskaźnik ładowania nie zostaje jedynym stanem ekranu. |
-| NFR-13 | Typu i czasu nie niesie sam kolor. | Przy lisie, sarnie i dziku jest podpis słowny. Wiek punktu albo czas w szczegółach da się przeczytać w trybie po zmroku, jeśli US-14 wejdzie. |
+| NFR-13 | Typu i czasu nie niesie sam kolor. | Przy dziku, zgubionym psie, psie bez smyczy, przeszkodzie, innym zagrożeniu i punkcie gry jest podpis słowny. |
 
 ## Świadomie poza tą rundą
 
 | Temat | Dlaczego nie teraz |
 | --- | --- |
 | Obietnica „tu jest bezpiecznie” albo alert służb | Zespół na pokazie powiedział, że aplikacja tego nie robi. Nowe historie tego zdania nie odwołują. |
-| Stawianie punktu palcem w dowolnym miejscu mapy | Łatwiej wtedy zgłosić zwierzę, którego się nie widzi. Osoba, która odeszła od miejsca, zostaje przy dzisiejszej zasadzie: punkt powstaje tam, gdzie jest telefon. |
-| Konta, profile, lajki, znajomi | Potwierdzenie i sygnał działają na instalacji, bez rejestracji. |
-| Uszkodzona infrastruktura i zgłoszenia do urzędu | Inny czas życia informacji i inny odbiorca niż spacerowicz. Osobny produkt. |
+| Stawianie publicznego punktu palcem w dowolnym miejscu mapy | Publiczna obserwacja powstaje tam, gdzie jest telefon. Palec na mapie jest tylko w prywatnej grze, US-15. |
+| Konta, profile, lajki, znajomi | Zaproszenie do gry jest kodem. Potwierdzenie i sygnał działają na instalacji. |
+| Zgłoszenie usterki do urzędu i numer telefonu właściciela psa | Przeszkoda na ścieżce ostrzega spacerowicza przez 120 minut. Nie otwiera sprawy w urzędzie. Kontakt do właściciela zostaje w rozmowie ludzi, poza aplikacją. |
+| Publiczna obserwacja dłuższa niż czas workspace | 24 godziny dotyczą tylko punktu w grze na zaproszenie. Dzik i zgubiony pies na wspólnej mapie dalej żyją 120 minut. |
 | Panel moderacji, który kasuje punkty | Jeden telefon nie może zetrzeć cudzej obserwacji. US-11 tylko liczy sygnały. |
 | Rozpoznawanie gatunku z modelu | Zdjęcie ogląda człowiek. Modelu, który mówi „to na pewno dzik”, nie dokładamy. |
 | Śledzenie zwierzęcia i propozycja trasy | Kierunek jest jednorazowym wyborem przy zapisie. |
@@ -294,7 +337,7 @@ Ania, 3 grudnia 2026: na rundzie padło pytanie o rozszerzenie, co poza dzikami.
 
 | Pytanie, które padło | Decyzja | Nowa historia albo powód pominięcia |
 | --- | --- | --- |
-| Co poza dzikami? | Zmieniamy produkt. Zostaje ten sam rodzaj zdarzenia: świeże spotkanie ze zwierzęciem na spacerze w Gdańsku, miejsce telefonu i czas życia 120 minut. | US-05. Lis i sarna są propozycją nazw do potwierdzenia na wywiadzie. Usterki miasta zostają poza tą rundą, bo żyją dłużej niż zwierzę na spacerze i mają innego odbiorcę. |
+| Co poza dzikami? | Zmieniamy produkt w dwóch warstwach. Publicznie: zgubiony pies, pies bez smyczy, przeszkoda na ścieżce i inne zagrożenie, nadal 120 minut i miejsce telefonu. Prywatnie: gra na zaproszenie, czas punktu do 24 godzin. | US-05 i US-15. Lis i sarna odpadają jako osobne typy. Sarna albo lis mieści się w „innym zagrożeniu” z jednym zdaniem. Zgłoszenie do urzędu i telefon właściciela zostają poza aplikacją. |
 
 ## Wywiad z prowadzącym w roli klienta
 
@@ -320,9 +363,9 @@ Wymiana na zajęciach. Pusto, dopóki drugi zespół nie odda co najmniej trzech
 
 | Osoba | Must, własny commit później | Should w tym samym miejscu ekranu |
 | --- | --- | --- |
-| Oliwia, 83302 | [#1](https://github.com/ABMeritoGdansk/safespot/issues/1) typy lisa i sarny | [#6](https://github.com/ABMeritoGdansk/safespot/issues/6) wiek przy punkcie |
+| Oliwia, 83302 | [#1](https://github.com/ABMeritoGdansk/safespot/issues/1) zgubiony pies i inne zagrożenia | [#6](https://github.com/ABMeritoGdansk/safespot/issues/6) wiek przy punkcie |
 | Anna, 85508 | [#2](https://github.com/ABMeritoGdansk/safespot/issues/2) „Też to widzę” | [#7](https://github.com/ABMeritoGdansk/safespot/issues/7) sygnał, że punkt nie wygląda na prawdziwy |
 | Paweł, 84469 | [#3](https://github.com/ABMeritoGdansk/safespot/issues/3) jedno zdjęcie | [#8](https://github.com/ABMeritoGdansk/safespot/issues/8) ciche godziny |
 | Michał, 86435 | [#4](https://github.com/ABMeritoGdansk/safespot/issues/4) kierunek i strzałka | [#5](https://github.com/ABMeritoGdansk/safespot/issues/5) notatka do 80 znaków |
 
-US-13 i US-14 nie mają właściciela. Wchodzą, gdy wywiad albo wolna godzina na zajęciach dadzą im pierwszeństwo przed Should.
+US-15 nie ma właściciela. To piąta historia Must: prywatna gra na zaproszenie, do 24 godzin. US-13 i US-14 wchodzą, gdy wywiad albo wolna godzina na zajęciach dadzą im pierwszeństwo przed Should.
