@@ -8,6 +8,21 @@
 
 Cztery historie Must są pomyślane tak, żeby każda osoba z zespołu miała później własny kawałek do zbudowania i do commita. Zadanie 1 samo jest wspólnym dokumentem.
 
+Issues są wolne. Propozycja właściciela stoi w treści issue. Osoba, która bierze historię, przypisuje się do niej.
+
+| ID | Issue | Priorytet |
+| --- | --- | --- |
+| US-05 | [#1](https://github.com/ABMeritoGdansk/safespot/issues/1) | Must |
+| US-06 | [#2](https://github.com/ABMeritoGdansk/safespot/issues/2) | Must |
+| US-07 | [#3](https://github.com/ABMeritoGdansk/safespot/issues/3) | Must |
+| US-08 | [#4](https://github.com/ABMeritoGdansk/safespot/issues/4) | Must |
+| US-09 | [#5](https://github.com/ABMeritoGdansk/safespot/issues/5) | Should |
+| US-10 | [#6](https://github.com/ABMeritoGdansk/safespot/issues/6) | Should |
+| US-11 | [#7](https://github.com/ABMeritoGdansk/safespot/issues/7) | Should |
+| US-12 | [#8](https://github.com/ABMeritoGdansk/safespot/issues/8) | Should |
+| US-13 | [#9](https://github.com/ABMeritoGdansk/safespot/issues/9) | Could |
+| US-14 | [#10](https://github.com/ABMeritoGdansk/safespot/issues/10) | Could |
+
 ## Dlaczego akurat te cztery
 
 Na pokazie inwestorskim zespół sam zostawił luki, które da się zamknąć produktem. Na rundzie padło wprost pytanie o rozszerzenie: co poza dzikami.
@@ -305,9 +320,9 @@ Wymiana na zajęciach. Pusto, dopóki drugi zespół nie odda co najmniej trzech
 
 | Osoba | Must, własny commit później | Should w tym samym miejscu ekranu |
 | --- | --- | --- |
-| Oliwia, 83302 | US-05 typy lisa i sarny, kolory, filtr, odrzucenie obcego typu | US-10 wiek przy punkcie |
-| Anna, 85508 | US-06 „Też to widzę” jako osobny zapis, bez edycji zgłoszenia | US-11 sygnał, że punkt nie wygląda na prawdziwy |
-| Paweł, 84469 | US-07 jedno zdjęcie, limit 1 MB, zgłoszenie da się skończyć bez pliku | US-12 ciche godziny przy obecnym powiadomieniu |
-| Michał, 86435 | US-08 kierunek i strzałka, domyślnie „nie wiem” | US-09 notatka do 80 znaków |
+| Oliwia, 83302 | [#1](https://github.com/ABMeritoGdansk/safespot/issues/1) typy lisa i sarny | [#6](https://github.com/ABMeritoGdansk/safespot/issues/6) wiek przy punkcie |
+| Anna, 85508 | [#2](https://github.com/ABMeritoGdansk/safespot/issues/2) „Też to widzę” | [#7](https://github.com/ABMeritoGdansk/safespot/issues/7) sygnał, że punkt nie wygląda na prawdziwy |
+| Paweł, 84469 | [#3](https://github.com/ABMeritoGdansk/safespot/issues/3) jedno zdjęcie | [#8](https://github.com/ABMeritoGdansk/safespot/issues/8) ciche godziny |
+| Michał, 86435 | [#4](https://github.com/ABMeritoGdansk/safespot/issues/4) kierunek i strzałka | [#5](https://github.com/ABMeritoGdansk/safespot/issues/5) notatka do 80 znaków |
 
 US-13 i US-14 nie mają właściciela. Wchodzą, gdy wywiad albo wolna godzina na zajęciach dadzą im pierwszeństwo przed Should.
