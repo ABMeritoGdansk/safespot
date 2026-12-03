@@ -88,5 +88,3 @@ Mapa: [OpenFreeMap](https://openfreemap.org/), OpenMapTiles i [OpenStreetMap con
 [Dokumenty, analiza, prezentacje i film](https://github.com/ABMeritoGdansk/safespot/blob/main/materialy/README.md). [Architektura Structurizr z ADR i diagramami](architektura-safespot/podglad.md).
 
 [Persony i propozycja wartości](docs/persony.md) — hipotezy odbiorców, mapowanie potrzeb i plan walidacji.
-
-[Notatki przedmiotu](przedmiot/README.md) — kopia briefu, dziennika, ustaleń i instrukcji. Oryginały zostają obok repozytorium.
