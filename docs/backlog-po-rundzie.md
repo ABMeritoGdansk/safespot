@@ -32,7 +32,7 @@ Na pokazie inwestorskim zespół sam zostawił luki, które da się zamknąć pr
 2. Fałszywe zgłoszenie odróżnia od prawdziwego tylko limit pięciu zapisów na godzinę.
 3. Punkt mówi, gdzie telefon stał, i milczy o tym, w którą stronę zwierzę poszło oraz jak wyglądało.
 
-Czwarta luka z pokazu — czy ktoś tego używa i czy zarządca zapłaci — zostaje pytaniem do sprawdzenia, nie płatnym panelem.
+Czwarta luka z pokazu brzmiała: czy ktoś tego używa i kto za to zapłaci. Na pokazie hipotezą płatnika był zarządca osiedla. Uwaga z rundy, 3 grudnia 2026, stawia w tym miejscu grant miejski. Aplikacja nie składa wniosku i nie ma cennika. Daje tylko liczby użycia, które da się wpisać do wniosku (US-13).
 
 ## Już zrobione w MVP
 
@@ -264,19 +264,22 @@ Cisza dotyczy wysyłki. Zgłoszenia na mapie zostają.
 
 ## Could — bierzemy je, gdy wywiad je podniesie
 
-### US-13 Czy pilotaż w ogóle żyje
+### US-13 Liczby użycia pod grant miejski
 
-**Priorytet:** Could. **Właściciel:** wolne.
+**Priorytet:** Could. **Właściciel:** wolne. **Issue:** [#9](https://github.com/ABMeritoGdansk/safespot/issues/9).
 
-Jako zarządczyni osiedla chcę zobaczyć, ile zgłoszeń powstało w ostatnich 7 dniach i w ilu dniach ktoś w ogóle coś dodał, aby ocenić, czy warto namawiać mieszkańców dalej.
+Jako osoba z zespołu, która przygotowuje wniosek o grant miejski, chcę zobaczyć liczby publicznych zgłoszeń z ostatnich 7 dni, aby wpisać je do wniosku bez danych mieszkańców.
+
+Zarząd osiedla nie jest w tej historii płatnikiem. Może pomóc zaprosić ludzi, ale zakup przez zarządcę odpadł po uwadze z rundy. Wniosek, budżet i pismo do urzędu powstają poza aplikacją.
 
 **Kryteria akceptacji**
 
-- **Given** baza ma zgłoszenia z ostatnich 7 dni, **when** otwiera podsumowanie, **then** widzi liczbę zgłoszeń i liczbę dni z co najmniej jednym zgłoszeniem.
-- **Given** podsumowanie, **when** je czyta, **then** nie ma imion, telefonów, tokenów ani identyfikatorów instalacji.
-- **Given** podsumowanie, **when** szuka akcji, **then** nie może stamtąd usuwać zgłoszeń ani pisać do mieszkańców.
+- **Given** w ostatnich 7 dniach są publiczne zgłoszenia, **when** otwiera się podsumowanie, **then** widać ich liczbę, liczbę dni z co najmniej jednym zgłoszeniem oraz liczbę każdego publicznego typu: dzik, zgubiony pies, pies bez smyczy, przeszkoda na ścieżce, inne zagrożenie.
+- **Given** w tym czasie są też punkty prywatnej gry, **when** czyta się liczby do wniosku, **then** punkty gry nie wchodzą do licznika publicznych zgłoszeń. Gra harcerska nie jest sygnałem dla miasta.
+- **Given** podsumowanie, **when** ktoś je czyta, **then** nie ma imion, telefonów, tokenów ani identyfikatorów instalacji.
+- **Given** podsumowanie, **when** szuka akcji, **then** nie może stamtąd usuwać zgłoszeń, pisać do mieszkańców ani wysłać wniosku.
 
-To nie jest panel urzędu i nie jest cennikiem. Ceny i umowy zostają poza aplikacją.
+Cennika i formularza grantu w aplikacji nie ma.
 
 ### US-14 Czytelniej po zmroku
 
@@ -315,7 +318,7 @@ Obok istniejących NFR-01–NFR-08.
 | Rozpoznawanie gatunku z modelu | Zdjęcie ogląda człowiek. Modelu, który mówi „to na pewno dzik”, nie dokładamy. |
 | Śledzenie zwierzęcia i propozycja trasy | Kierunek jest jednorazowym wyborem przy zapisie. |
 | iOS | Osobny etap, już odłożony przy wydaniu Androida. |
-| Cena, umowa i kwota inwestycji | Rozmowa o pilotażu. W aplikacji jest co najwyżej licznik z US-13. |
+| Cena, umowa i kwota grantu | Rozmowa o wniosku. W aplikacji są co najwyżej liczby z US-13. |
 
 ## Pytania, na które pokaz nie miał mocnej odpowiedzi
 
@@ -326,18 +329,19 @@ Obok istniejących NFR-01–NFR-08.
 | Czy aplikacja zapewnia bezpieczeństwo? | Świadomie zostawiamy obecną obietnicę. | US-01. Żadna nowa historia nie dodaje statusu „bezpieczne”. US-06 mówi wprost, że licznik nie jest weryfikacją. |
 | Czy działa na fizycznym telefonie? | Sprawdzamy fakt. To test, nie funkcja. | US-04 zostaje. Brak nowego story. |
 | Czy film dowodzi jakości końcowego APK? | Sprawdzamy fakt na buildzie, który idzie na telefon. | Poza backlogiem funkcji. |
-| Czy są klienci albo przychody? | Sprawdzamy w rozmowie z zarządcą. Produkt nie dostaje cennika. | US-13 jako Could. |
+| Czy są klienci albo przychody? | Hipoteza z pokazu wskazywała zarządcę osiedla. Uwaga z rundy ją zastępuje: finansowanie z grantu miejskiego. Produkt nie dostaje cennika ani formularza wniosku. | US-13 jako Could. Liczy publiczne użycie pod wniosek. |
 | Dlaczego nie podajemy kwoty inwestycji? | Świadomie nie robimy z tego funkcji. | Brak story. |
 | Co z fałszywymi zgłoszeniami? | Zmieniamy produkt w wąskim zakresie. | US-06, US-07, US-11. Limit 5 na godzinę zostaje. |
 | Czy mieszkańcy wracają i czy informacja jest świeża? | Sprawdzamy fakt użycia. W produkcie widać wiek punktu. | US-10. |
 
 ### Pytania z prawdziwej rundy, których nie ma w scenariuszu
 
-Ania, 3 grudnia 2026: na rundzie padło pytanie o rozszerzenie, co poza dzikami. Pytanie nie nazwało gatunków.
+Ania, 3 grudnia 2026: na rundzie padło pytanie o rozszerzenie, co poza dzikami. Pytanie nie nazwało gatunków. Tego samego dnia zespół dostał uwagę, że finansowanie raczej dałby grant miejski, a nie zarząd osiedla.
 
-| Pytanie, które padło | Decyzja | Nowa historia albo powód pominięcia |
+| Pytanie albo uwaga | Decyzja | Nowa historia albo powód pominięcia |
 | --- | --- | --- |
 | Co poza dzikami? | Zmieniamy produkt w dwóch warstwach. Publicznie: zgubiony pies, pies bez smyczy, przeszkoda na ścieżce i inne zagrożenie, nadal 120 minut i miejsce telefonu. Prywatnie: gra na zaproszenie, czas punktu do 24 godzin. | US-05 i US-15. Lis i sarna odpadają jako osobne typy. Sarna albo lis mieści się w „innym zagrożeniu” z jednym zdaniem. Zgłoszenie do urzędu i telefon właściciela zostają poza aplikacją. |
+| Finansowanie raczej z grantu miejskiego, nie od zarządu osiedla. | Zmieniamy hipotezę płatnika. Zakup przez zarządcę osiedla odpada. Grantu nie składamy w aplikacji. | US-13. Liczby publicznych zgłoszeń z 7 dni, z podziałem na typy, bez danych osób i bez punktów gry. Wniosek i kwota zostają poza produktem. Pokaz z 28 listopada nadal opisuje starą hipotezę zarządcy. |
 
 ## Wywiad z prowadzącym w roli klienta
 
