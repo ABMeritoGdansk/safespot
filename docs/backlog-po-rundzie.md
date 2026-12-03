@@ -23,6 +23,7 @@ Issues są wolne. Propozycja właściciela stoi w treści issue. Osoba, która b
 | US-13 | [#9](https://github.com/ABMeritoGdansk/safespot/issues/9) | Could |
 | US-14 | [#10](https://github.com/ABMeritoGdansk/safespot/issues/10) | Could |
 | US-15 | [#11](https://github.com/ABMeritoGdansk/safespot/issues/11) | Must |
+| US-16 | [#12](https://github.com/ABMeritoGdansk/safespot/issues/12) | Could |
 
 ## Dlaczego akurat te cztery
 
@@ -113,9 +114,9 @@ Typy na liście:
 
 **Priorytet:** Must. **Właściciel:** Anna.
 
-Jako sąsiad, który jest przy cudzym zgłoszeniu, chcę jednym stuknięciem powiedzieć „też to widzę”, aby kolejna osoba widziała, że punkt ma więcej niż jedno źródło.
+Jako sąsiad, który jest przy cudzym zgłoszeniu, chcę jednym stuknięciem dać lajka „też to widzę”, aby kolejna osoba widziała, że punkt ma więcej niż jedno źródło.
 
-Potwierdzenie jest licznikiem telefonów. Nie zmienia zgłoszenia w informację służb i nie przedłuża jego życia.
+Lajk jest tym potwierdzeniem. Widać go jako liczbę na pinezce i w szczegółach. Telefon musi stać w promieniu 50 m. Lajk z kanapy, bez bycia przy punkcie, nie wchodzi: podbiłby zaufanie do zgłoszenia, którego autor wcale nie sprawdził. Potwierdzenie nie jest werdyktem służb i nie przedłuża życia punktu.
 
 **Kryteria akceptacji**
 
@@ -123,10 +124,10 @@ Potwierdzenie jest licznikiem telefonów. Nie zmienia zgłoszenia w informację 
 - **Given** telefon stoi dalej niż 50 m albo zgłoszenie wygasło, **when** otwiera szczegóły, **then** akcji nie ma.
 - **Given** instalacja, która dodała zgłoszenie, **when** otwiera własne szczegóły, **then** nie może potwierdzić własnego punktu.
 - **Given** instalacja już raz potwierdziła ten punkt, **when** stuka ponownie, **then** licznik się nie zwiększa i widać, że jej głos już jest zapisany.
-- **Given** trzy inne instalacje potwierdziły punkt, **when** ktoś otwiera szczegóły, **then** widzi liczbę 3 i zdanie, że są to potwierdzenia innych telefonów, a nie weryfikacja służb.
+- **Given** trzy inne instalacje potwierdziły punkt, **when** ktoś patrzy na mapę albo otwiera szczegóły, **then** na pinezce i w szczegółach widzi liczbę 3 oraz zdanie, że są to głosy innych telefonów na miejscu, a nie weryfikacja służb.
 - **Given** potwierdzenie zostało zapisane, **when** ktoś próbuje je wycofać albo zmienić treść zgłoszenia, **then** aplikacja na to nie pozwala.
 
-**Poza tą historią:** automatyczne ukrywanie punktu poniżej progu, ranga użytkownika, konto, przedłużanie `expiresAt` po potwierdzeniu.
+**Poza tą historią:** lajk bez obecności przy punkcie, automatyczne ukrywanie punktu poniżej progu, ranga użytkownika, konto, przedłużanie `expiresAt` po potwierdzeniu.
 
 **Granica obecnego MVP:** klient nie edytuje dokumentu zgłoszenia. Potwierdzenie jest osobnym zapisem, nie poprawką cudzego punktu.
 
@@ -293,6 +294,24 @@ Jako osoba na wieczornym spacerze chcę większych punktów i czytelnego czasu, 
 - **Given** tryb po zmroku, **when** użytkownik czyta szczegóły, **then** tekst kategorii i czasu da się odczytać bez zgadywania koloru ikony.
 - **Given** wyłączony tryb, **when** mapa się rysuje, **then** zostaje dotychczasowy wygląd.
 
+### US-16 Przygotuj wpis, wyślij go sam
+
+**Priorytet:** Could. **Właściciel:** wolne. **Issue:** [#12](https://github.com/ABMeritoGdansk/safespot/issues/12).
+
+Jako mieszkaniec chcę z publicznego zgłoszenia przygotować krótki wpis i sam zdecydować, czy wysłać go dalej, na przykład na Twittera, aby ostrzeżenie mogło wyjść poza aplikację bez automatycznej publikacji.
+
+Aplikacja nie ma konta na Twitterze i nie wysyła wpisu sama. Nowe zgłoszenie nie pojawia się w sieci, dopóki człowiek nie zatwierdzi wysyłki w systemie telefonu. Gotowy tekst nie zawiera zdjęcia, dokładnych współrzędnych, telefonu ani imienia. Jest w nim typ, słowo „Gdańsk”, czas zgłoszenia i zdanie, że obserwacja jest niepotwierdzona.
+
+**Kryteria akceptacji**
+
+- **Given** aktywne publiczne zgłoszenie, **when** użytkownik wybiera przygotowanie wpisu, **then** widzi tekst przed wysłaniem i może go poprawić albo zrezygnować.
+- **Given** użytkownik rezygnuje, **when** zamyka przygotowanie, **then** nic nie wychodzi z telefonu.
+- **Given** gotowy tekst, **when** ktoś go czyta, **then** nie ma w nim zdjęcia, współrzędnych, identyfikatora instalacji, telefonu ani imienia. Jest typ, Gdańsk, czas i informacja, że zgłoszenie jest niepotwierdzone.
+- **Given** punkt prywatnej gry, **when** ktoś otwiera jego szczegóły, **then** przygotowania wpisu nie ma.
+- **Given** nowe publiczne zgłoszenie, **when** nikt nie wybiera wysyłki, **then** aplikacja nie publikuje go na Twitterze ani w innej sieci.
+
+**Poza tą historią:** automatyczny eksport każdego zgłoszenia, klucz do konta Twittera w aplikacji, dołączanie zdjęcia do wpisu.
+
 ## Wymagania niefunkcjonalne nowej rundy
 
 Obok istniejących NFR-01–NFR-08.
@@ -311,7 +330,9 @@ Obok istniejących NFR-01–NFR-08.
 | --- | --- |
 | Obietnica „tu jest bezpiecznie” albo alert służb | Zespół na pokazie powiedział, że aplikacja tego nie robi. Nowe historie tego zdania nie odwołują. |
 | Stawianie publicznego punktu palcem w dowolnym miejscu mapy | Publiczna obserwacja powstaje tam, gdzie jest telefon. Palec na mapie jest tylko w prywatnej grze, US-15. |
-| Konta, profile, lajki, znajomi | Zaproszenie do gry jest kodem. Potwierdzenie i sygnał działają na instalacji. |
+| Konta, profile i znajomi | Zaproszenie do gry jest kodem. Lajk z US-06 działa na instalacji i tylko w promieniu 50 m. |
+| Lajk z dowolnego miejsca | Głos bez obecności przy punkcie wyglądałby jak potwierdzenie. Zostaje lajk na miejscu. |
+| Automatyczny eksport na Twittera | Fałszywe zgłoszenie wyszłoby samo, a zdjęcie albo punkt gry mogłyby wyjść razem z nim. Zostaje US-16: człowiek ogląda tekst i sam go wysyła. |
 | Zgłoszenie usterki do urzędu i numer telefonu właściciela psa | Przeszkoda na ścieżce ostrzega spacerowicza przez 120 minut. Nie otwiera sprawy w urzędzie. Kontakt do właściciela zostaje w rozmowie ludzi, poza aplikacją. |
 | Publiczna obserwacja dłuższa niż czas workspace | 24 godziny dotyczą tylko punktu w grze na zaproszenie. Dzik i zgubiony pies na wspólnej mapie dalej żyją 120 minut. |
 | Panel moderacji, który kasuje punkty | Jeden telefon nie może zetrzeć cudzej obserwacji. US-11 tylko liczy sygnały. |
@@ -343,6 +364,15 @@ Ania, 3 grudnia 2026: na rundzie padło pytanie o rozszerzenie, co poza dzikami.
 | Co poza dzikami? | Zmieniamy produkt w dwóch warstwach. Publicznie: zgubiony pies, pies bez smyczy, przeszkoda na ścieżce i inne zagrożenie, nadal 120 minut i miejsce telefonu. Prywatnie: gra na zaproszenie, czas punktu do 24 godzin. | US-05 i US-15. Lis i sarna odpadają jako osobne typy. Sarna albo lis mieści się w „innym zagrożeniu” z jednym zdaniem. Zgłoszenie do urzędu i telefon właściciela zostają poza aplikacją. |
 | Finansowanie raczej z grantu miejskiego, nie od zarządu osiedla. | Zmieniamy hipotezę płatnika. Zakup przez zarządcę osiedla odpada. Grantu nie składamy w aplikacji. | US-13. Liczby publicznych zgłoszeń z 7 dni, z podziałem na typy, bez danych osób i bez punktów gry. Wniosek i kwota zostają poza produktem. Pokaz z 28 listopada nadal opisuje starą hipotezę zarządcy. |
 
+### Propozycje zespołu
+
+Ania, 3 grudnia 2026, w pracy nad backlogiem: lajki albo automatyczny eksport na Twittera.
+
+| Propozycja | Decyzja | Skutek |
+| --- | --- | --- |
+| Lajki | Bierzemy jako nazwę i licznik przy „też to widzę”. Tylko telefon w promieniu 50 m. Lajk z kanapy odpada. | US-06, issue #2. Liczba jest na pinezce i w szczegółach. |
+| Automatyczny eksport na Twittera | Świadomie pomijamy wysyłkę bez człowieka. Zostaje przygotowanie tekstu, które użytkownik sam zatwierdza. | US-16, issue #12. Bez zdjęcia, bez współrzędnych, bez punktów gry i bez klucza do konta Twittera w aplikacji. |
+
 ## Wywiad z prowadzącym w roli klienta
 
 15 minut. Jeszcze się nie odbył. Wierszy nie wolno wypełniać z domysłu.
@@ -372,4 +402,4 @@ Wymiana na zajęciach. Pusto, dopóki drugi zespół nie odda co najmniej trzech
 | Paweł, 84469 | [#3](https://github.com/ABMeritoGdansk/safespot/issues/3) jedno zdjęcie | [#8](https://github.com/ABMeritoGdansk/safespot/issues/8) ciche godziny |
 | Michał, 86435 | [#4](https://github.com/ABMeritoGdansk/safespot/issues/4) kierunek i strzałka | [#5](https://github.com/ABMeritoGdansk/safespot/issues/5) notatka do 80 znaków |
 
-US-15 nie ma właściciela. To piąta historia Must: prywatna gra na zaproszenie, do 24 godzin. US-13 i US-14 wchodzą, gdy wywiad albo wolna godzina na zajęciach dadzą im pierwszeństwo przed Should.
+US-15 nie ma właściciela. To piąta historia Must: prywatna gra na zaproszenie, do 24 godzin. US-13, US-14 i US-16 wchodzą, gdy wywiad albo wolna godzina na zajęciach dadzą im pierwszeństwo przed Should.
