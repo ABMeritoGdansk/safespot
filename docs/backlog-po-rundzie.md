@@ -312,17 +312,24 @@ Jako osoba na wieczornym spacerze chcę większych punktów i czytelnego czasu, 
 
 Jako mieszkaniec chcę z publicznego zgłoszenia przygotować krótki wpis i sam zdecydować, czy wysłać go dalej, na przykład na Twittera, aby ostrzeżenie mogło wyjść poza aplikację bez automatycznej publikacji.
 
-Aplikacja nie ma konta na Twitterze i nie wysyła wpisu sama. Nowe zgłoszenie nie pojawia się w sieci, dopóki człowiek nie zatwierdzi wysyłki w systemie telefonu. Gotowy tekst nie zawiera zdjęcia, dokładnych współrzędnych, telefonu ani imienia. Jest w nim typ, słowo „Gdańsk”, czas zgłoszenia i zdanie, że obserwacja jest niepotwierdzona.
+Aplikacja nie ma konta na Twitterze i nie wysyła wpisu sama. Nowe zgłoszenie nie pojawia się w sieci, dopóki człowiek nie zatwierdzi wysyłki w systemie telefonu. Gotowy tekst nie zawiera zdjęcia, współrzędnych, ulicy, numeru domu, telefonu ani imienia. Jest w nim typ, nazwa dzielnicy albo osiedla, czas zgłoszenia i zdanie, że obserwacja jest niepotwierdzona.
+
+Adres bierze się z miejsca telefonu. Użytkownik go nie wpisuje. Najpierw sprawdzane jest osiedle, potem dzielnica. Lista dzielnic jest już w wymaganiach: 35 nazw z podziału administracyjnego Gdańska. Osiedle wygrywa, gdy jego obrys jest w aplikacji i zawiera punkt. Pierwsze takie osiedle to Morena, wewnątrz Piecek-Migowa. Dopóki tego obrysu nie ma, punkt w tym miejscu dostaje nazwę Piecki-Migowo.
+
+Przykłady adresu: Olszynka, Piecki-Migowo, Morena, Wzgórze Mickiewicza, Chełm. To samo zdanie jest linią adresu przy publicznym zgłoszeniu. Pinezka dalej stoi w punkcie. Do wpisu idzie nazwa, nie współrzędne.
 
 **Kryteria akceptacji**
 
 - **Given** aktywne publiczne zgłoszenie, **when** użytkownik wybiera przygotowanie wpisu, **then** widzi tekst przed wysłaniem i może go poprawić albo zrezygnować.
 - **Given** użytkownik rezygnuje, **when** zamyka przygotowanie, **then** nic nie wychodzi z telefonu.
-- **Given** gotowy tekst, **when** ktoś go czyta, **then** nie ma w nim zdjęcia, współrzędnych, identyfikatora instalacji, telefonu ani imienia. Jest typ, Gdańsk, czas i informacja, że zgłoszenie jest niepotwierdzone.
+- **Given** gotowy tekst, **when** ktoś go czyta, **then** nie ma w nim zdjęcia, współrzędnych, ulicy, numeru domu, identyfikatora instalacji, telefonu ani imienia. Jest typ, nazwa dzielnicy albo osiedla, czas i informacja, że zgłoszenie jest niepotwierdzone.
+- **Given** punkt w Olszynce, na Chełmie albo na Wzgórzu Mickiewicza, **when** powstaje tekst, **then** adresem jest ta dzielnica.
+- **Given** punkt w obrysie Moreny, **when** powstaje tekst, **then** adresem jest Morena. Bez tego obrysu adresem jest Piecki-Migowo.
+- **Given** publiczne zgłoszenie na mapie, **when** użytkownik czyta jego adres, **then** widzi tę samą nazwę, która weszłaby do wpisu.
 - **Given** punkt prywatnej gry, **when** ktoś otwiera jego szczegóły, **then** przygotowania wpisu nie ma.
 - **Given** nowe publiczne zgłoszenie, **when** nikt nie wybiera wysyłki, **then** aplikacja nie publikuje go na Twitterze ani w innej sieci.
 
-**Poza tą historią:** automatyczny eksport każdego zgłoszenia, klucz do konta Twittera w aplikacji, dołączanie zdjęcia do wpisu.
+**Poza tą historią:** automatyczny eksport każdego zgłoszenia, klucz do konta Twittera w aplikacji, dołączanie zdjęcia do wpisu, ulica i numer domu, ręczne wpisanie adresu.
 
 ### US-17 Stopka: znak Gdańska, hasło dnia, potem grant
 
@@ -415,6 +422,7 @@ Ania, 3 grudnia 2026, w pracy nad backlogiem: lajki albo automatyczny eksport na
 | Lajki | Bierzemy jako potwierdzenie na miejscu. Punkt rośnie i dostaje do 30 minut, najwyżej do 4 godzin od zgłoszenia. | US-06, issue #2. |
 | Działanie jak Janosik, tylko nie na drodze | Potwierdzenie wzmacnia punkt. „Już tego nie ma” go osłabia i przy przewadze takich głosów zabiera go z mapy. Bez patrolu, rangi i alertu prędkości. | US-06 i US-11. |
 | Automatyczny eksport na Twittera | Świadomie pomijamy wysyłkę bez człowieka. Zostaje przygotowanie tekstu, które użytkownik sam zatwierdza. | US-16, issue #12. Bez zdjęcia, bez współrzędnych, bez punktów gry i bez klucza do konta Twittera w aplikacji. |
+| Adres przy zgłoszeniu i we wpisie | Bierzemy jako nazwę dzielnicy albo osiedla. Ulicy i numeru nie ma. | US-16. Przykłady: Olszynka, Piecki-Migowo, Morena, Wzgórze Mickiewicza, Chełm. Morena jest osiedlem w Pieckach-Migowie. |
 | Stopka z logo miasta i informacją o grancie | Bierzemy. Znak Gdańska jest od razu. Zdanie o grancie wchodzi po wpisaniu nazwy, którą zespół naprawdę dostał. Do tego czasu jest hasło dnia. | US-17, issue #13. |
 
 ## Wywiad z prowadzącym w roli klienta
