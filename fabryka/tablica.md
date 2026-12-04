@@ -10,14 +10,15 @@ Stan: 4 grudnia 2026. Kolejka pochodzi z raportu drugiego zespołu. Jeden bilet 
 - [Minifikacja wydania release (SS-AUD-004)](zadania/SS-AUD-004-minifikacja.md) — odebrane przez Anię 4.12.2026.
 - [Informacja o danych i usunięcie obserwacji (SS-AUD-005)](zadania/SS-AUD-005-dane-i-usuniecie.md) — odebrane przez Anię 4.12.2026.
 - [Nieużywane napisy i stała opisu (SS-AUD-006)](zadania/SS-AUD-006-martwy-kod.md) — odebrane przez Anię 4.12.2026.
+- [Wspólny adres mapy i kanał powiadomień (SS-AUD-007)](zadania/SS-AUD-007-duplikaty.md) — odebrane przez Anię 4.12.2026.
 
 ## Aktywne
 
-- [Wspólny adres mapy i kanał powiadomień (SS-AUD-007)](zadania/SS-AUD-007-duplikaty.md)
+- [package-lock funkcji i atrybucja mapy (SS-AUD-008)](zadania/SS-AUD-008-zaleznosci-i-atrybucja.md)
 
 ## Planowane
 
-- [package-lock funkcji i atrybucja mapy (SS-AUD-008)](zadania/SS-AUD-008-zaleznosci-i-atrybucja.md)
+Kolejka z raportu jest pusta.
 
 ## Decyzje
 

@@ -27,6 +27,8 @@
     <string name="write_rejected">Zapis odrzucony. Sprawdź App Check albo limit 5 zgłoszeń na 60 minut.</string>
     <string name="workspace_missing">W Firestore nie ma workspace „Dziki w Gdańsku”.</string>
     <string name="map_failed">Nie udało się wczytać mapy. Sprawdź połączenie.</string>
+    <string name="osm_credit">© OpenStreetMap</string>
+    <string name="osm_credit_url">https://www.openstreetmap.org/copyright</string>
     <string name="network">Nie udało się pobrać zgłoszeń. Sprawdź połączenie.</string>
     <string name="saved">Zgłoszenie jest na mapie.</string>
     <string name="close">Zamknij</string>

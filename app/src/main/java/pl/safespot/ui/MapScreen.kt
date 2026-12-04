@@ -78,6 +78,8 @@ import org.maplibre.compose.map.MaplibreMap
 import org.maplibre.compose.map.MapEvent
 import org.maplibre.compose.map.RenderStats
 import org.maplibre.compose.map.rememberMapState
+import org.maplibre.compose.overlay.MapOverlay
+import org.maplibre.compose.overlay.include
 import org.maplibre.compose.sources.GeoJsonData
 import org.maplibre.compose.style.BaseStyle
 import org.maplibre.compose.sources.rememberGeoJsonSource
@@ -313,7 +315,12 @@ fun MapScreen(viewModel: MapViewModel, onInfo: () -> Unit) {
                     .fillMaxWidth()
                     .weight(1f),
                 state = mapState,
-            )
+            ) {
+                include(MapOverlay.Default)
+                OpenStreetMapCredit(
+                    Modifier.align(Alignment.BottomCenter).padding(8.dp),
+                )
+            }
             val emptyText = when {
                 state.visibleCategories.isEmpty() -> stringResource(R.string.empty_no_type)
                 shown.isEmpty() && state.sightings.isNotEmpty() -> stringResource(R.string.empty_filter)

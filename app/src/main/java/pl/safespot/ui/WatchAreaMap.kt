@@ -1,8 +1,10 @@
 package pl.safespot.ui
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -14,6 +16,8 @@ import org.maplibre.compose.layers.FillLayer
 import org.maplibre.compose.layers.LineLayer
 import org.maplibre.compose.map.MaplibreMap
 import org.maplibre.compose.map.rememberMapState
+import org.maplibre.compose.overlay.MapOverlay
+import org.maplibre.compose.overlay.include
 import org.maplibre.compose.sources.GeoJsonData
 import org.maplibre.compose.sources.rememberGeoJsonSource
 import org.maplibre.compose.style.BaseStyle
@@ -78,7 +82,12 @@ fun WatchAreaMap(
             ),
         )
     }
-    MaplibreMap(modifier = modifier, state = mapState)
+    MaplibreMap(modifier = modifier, state = mapState) {
+        include(MapOverlay.Default)
+        OpenStreetMapCredit(
+            Modifier.align(Alignment.BottomCenter).padding(8.dp),
+        )
+    }
 }
 
 private fun watchZoom(latitude: Double, radiusMeters: Int): Double {

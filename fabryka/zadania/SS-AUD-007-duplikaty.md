@@ -3,7 +3,7 @@
 ## Metryka
 
 - ID: SS-AUD-007
-- Stan: aktywny
+- Stan: zrobione (odebrane przez Anię 4.12.2026)
 - Waga w raporcie: drobny
 - Zgłoszenie: https://github.com/ABMeritoGdansk/safespot/issues/23
 
@@ -23,3 +23,5 @@ Adres stylu OpenFreeMap jest w jednym miejscu. Kanał powiadomień `sightings` z
 ## Sprawdzenie
 
 4.12.2026, z katalogu `safespot/`, polecenie z warunku „gotowe, gdy”. Kod wyjścia 0.
+
+4.12.2026 Ania odebrała bilet i kazała wziąć następny.
