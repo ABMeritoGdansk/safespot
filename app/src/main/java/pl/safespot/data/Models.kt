@@ -12,6 +12,10 @@ const val MAX_DESCRIPTION_LENGTH = 280
 const val SIGHTINGS_PER_HOUR = 5
 const val WINDOW_MILLIS = 60L * 60L * 1000L
 
+const val DIRECTION_UNKNOWN = "UNKNOWN"
+const val DIRECTION_STANDING = "STANDING_STILL"
+val SIGHTING_DIRECTIONS = listOf("N", "NE", "E", "SE", "S", "SW", "W", "NW")
+
 data class Sighting(
     val id: String,
     val category: String,
@@ -20,11 +24,25 @@ data class Sighting(
     val submittedAt: Timestamp,
     val expiresAt: Timestamp,
     val description: String,
+    val direction: String,
 )
 
 fun categoryLabel(category: String): String = when (category) {
     CATEGORY_WILD_BOAR -> "Dzik"
     else -> category
+}
+
+fun directionLabel(direction: String): String = when (direction) {
+    "N" -> "Północ"
+    "NE" -> "Północny wschód"
+    "E" -> "Wschód"
+    "SE" -> "Południowy wschód"
+    "S" -> "Południe"
+    "SW" -> "Południowy zachód"
+    "W" -> "Zachód"
+    "NW" -> "Północny zachód"
+    DIRECTION_STANDING -> "Stoi w miejscu"
+    else -> "Nie wiem"
 }
 
 fun formatSubmitted(timestamp: Timestamp): String {
