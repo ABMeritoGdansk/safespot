@@ -27,6 +27,7 @@ class UnusedCopyTest {
         assertFalse(strings.contains("name=\"send\""))
         assertFalse(strings.contains("name=\"cancel\""))
         assertFalse(models.contains("MAX_DESCRIPTION_LENGTH"))
-        assertTrue(submit.contains("\"description\" to \"\""))
+        assertTrue(submit.contains("\"description\" to cleanDescription"))
+        assertTrue(submit.contains("category != CATEGORY_OTHER_DANGERS && cleanDescription.isNotEmpty()"))
     }
 }

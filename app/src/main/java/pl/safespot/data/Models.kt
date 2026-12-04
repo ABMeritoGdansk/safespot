@@ -29,7 +29,7 @@ data class Sighting(
     val submittedAt: Timestamp,
     val expiresAt: Timestamp,
     val description: String,
-    val direction: String,
+    val direction: String = DIRECTION_UNKNOWN,
 )
 
 fun categoryLabel(category: String): String = when (category) {

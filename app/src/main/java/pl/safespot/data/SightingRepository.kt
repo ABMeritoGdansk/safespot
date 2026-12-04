@@ -14,6 +14,11 @@ class RateLimitException : Exception()
 class WorkspaceMissingException : Exception()
 class RejectedWriteException : Exception()
 
+data class SubmittedSighting(
+    val sightingId: String,
+    val expiresAt: Timestamp,
+)
+
 class SightingRepository(
     private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance(),
     private val installationId: String,
@@ -43,7 +48,7 @@ class SightingRepository(
         category: String,
         description: String = "",
         direction: String = DIRECTION_UNKNOWN,
-    ) {
+    ): SubmittedSighting {
         if (category !in setOf(
                 CATEGORY_WILD_BOAR,
                 CATEGORY_MISSING_DOG,
@@ -83,6 +88,7 @@ class SightingRepository(
             }
         }
         issue(sightingId, now)
+        val expiresAt = Timestamp(now.seconds + minutes * 60, now.nanoseconds)
         val payload = mapOf(
             "id" to sightingId,
             "workspaceId" to WORKSPACE_ID,
@@ -91,7 +97,7 @@ class SightingRepository(
             "longitude" to longitude,
             "observedAt" to now,
             "reportedAt" to now,
-            "expiresAt" to Timestamp(now.seconds + minutes * 60, now.nanoseconds),
+            "expiresAt" to expiresAt,
             "description" to cleanDescription,
             "direction" to storedDirection,
         )
@@ -102,6 +108,7 @@ class SightingRepository(
         } catch (error: FirebaseNetworkException) {
             throw error
         }
+        return SubmittedSighting(sightingId = sightingId, expiresAt = expiresAt)
     }
 
     private fun activeQuery(): Query {

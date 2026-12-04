@@ -108,11 +108,11 @@ service cloud.firestore {
       let minutes = get(/databases/$(database)/documents/workspaces/dziki-w-gdansku).data.expirationMinutes;
       return data.keys().hasOnly([
           'id', 'workspaceId', 'category', 'latitude', 'longitude',
-          'observedAt', 'reportedAt', 'expiresAt', 'description'
+          'observedAt', 'reportedAt', 'expiresAt', 'description', 'direction'
         ])
         && data.id == sightingId
         && data.workspaceId == 'dziki-w-gdansku'
-        && data.category == 'WILD_BOAR'
+        && data.category in ['WILD_BOAR', 'MISSING_DOG', 'DOG_WITHOUT_LEASH', 'OBSTACLE_ON_PATH', 'OTHER_DANGERS']
         && data.latitude is number
         && data.longitude is number
         && data.latitude >= 54.27
@@ -120,7 +120,19 @@ service cloud.firestore {
         && data.longitude >= 18.42
         && data.longitude <= 19.08
         && data.description is string
-        && data.description.size() <= 280
+        && (
+          (data.category == 'OTHER_DANGERS'
+            && data.description.size() >= 1
+            && data.description.size() <= 80
+            && data.description.matches('^[^\\r\\n]*$'))
+          || (data.category != 'OTHER_DANGERS' && data.description.size() == 0)
+        )
+        && data.direction is string
+        && (
+          (data.category == 'OBSTACLE_ON_PATH' && data.direction == 'UNKNOWN')
+          || (data.category != 'OBSTACLE_ON_PATH'
+            && data.direction in ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW', 'STANDING_STILL', 'UNKNOWN'])
+        )
         && data.observedAt == data.reportedAt
         && nearNow(data.observedAt)
         && data.expiresAt == data.observedAt + duration.value(minutes, 'm')
@@ -133,6 +145,28 @@ service cloud.firestore {
       allow update, delete: if false;
       allow create: if sightingId.matches('^[0-9a-f]{32}_[0-9a-f]{32}$')
         && validSighting(sightingId);
+    }
+
+    function validPhoto(sightingId) {
+      let data = request.resource.data;
+      let sighting = get(/databases/$(database)/documents/sightings/$(sightingId)).data;
+      return data.keys().hasOnly(['sightingId', 'image', 'createdAt', 'expiresAt'])
+        && data.sightingId == sightingId
+        && data.image is bytes
+        && data.image.size() > 0
+        && data.image.size() <= 1000000
+        && nearNow(data.createdAt)
+        && data.createdAt <= sighting.reportedAt + duration.value(5, 'm')
+        && data.expiresAt == sighting.expiresAt
+        && sighting.expiresAt > request.time;
+    }
+
+    match /sightingPhotos/{sightingId} {
+      allow get: if get(/databases/$(database)/documents/sightings/$(sightingId)).data.expiresAt > request.time;
+      allow list, update, delete: if false;
+      allow create: if sightingId.matches('^[0-9a-f]{32}_[0-9a-f]{32}$')
+        && exists(/databases/$(database)/documents/sightings/$(sightingId))
+        && validPhoto(sightingId);
     }
 
     function validWatch(installId) {

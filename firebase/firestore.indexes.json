@@ -9,5 +9,17 @@
       ]
     }
   ],
-  "fieldOverrides": []
+  "fieldOverrides": [
+    {
+      "collectionGroup": "sightingPhotos",
+      "fieldPath": "image",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "sightingPhotos",
+      "fieldPath": "expiresAt",
+      "ttl": true,
+      "indexes": []
+    }
+  ]
 }

@@ -1,10 +1,15 @@
 package pl.safespot.ui
 
 import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
@@ -17,6 +22,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -37,6 +43,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
@@ -49,13 +56,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -65,6 +77,7 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
 import androidx.core.content.ContextCompat
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.util.Locale
@@ -95,8 +108,10 @@ import pl.safespot.data.CATEGORY_MISSING_DOG
 import pl.safespot.data.CATEGORY_DOG_WITHOUT_LEASH
 import pl.safespot.data.CATEGORY_OBSTACLE_ON_PATH
 import pl.safespot.data.CATEGORY_OTHER_DANGERS
+import pl.safespot.data.CameraCaptureFile
 import pl.safespot.data.GeoPoint
 import pl.safespot.data.Sighting
+import pl.safespot.data.SightingPhotoState
 import pl.safespot.data.categoryLabel
 import pl.safespot.data.formatSubmitted
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -144,6 +159,23 @@ fun MapScreen(viewModel: MapViewModel, onInfo: () -> Unit) {
         ActivityResultContracts.RequestPermission(),
     ) { granted ->
         viewModel.onNotificationPermission(granted)
+    }
+
+    var cameraCaptureUri by rememberSaveable { mutableStateOf<Uri?>(null) }
+    val takePicture = rememberLauncherForActivityResult(
+        ActivityResultContracts.TakePicture(),
+    ) { pictureSaved ->
+        val capturedUri = cameraCaptureUri
+        if (pictureSaved && capturedUri != null) {
+            viewModel.onPhotoChosen(capturedUri)
+        }
+    }
+    val pickPhoto = rememberLauncherForActivityResult(
+        ActivityResultContracts.PickVisualMedia(),
+    ) { pickedUri ->
+        if (pickedUri != null) {
+            viewModel.onPhotoChosen(pickedUri)
+        }
     }
 
     LaunchedEffect(state.requestNotification) {
@@ -422,7 +454,11 @@ fun MapScreen(viewModel: MapViewModel, onInfo: () -> Unit) {
                 )
             }
             state.openSighting?.let { sighting ->
-                DetailsCard(sighting, onClose = viewModel::closeSighting)
+                DetailsCard(
+                    sighting = sighting,
+                    photoState = state.openSightingPhoto,
+                    onClose = viewModel::closeSighting,
+                )
             }
         }
     }
@@ -464,13 +500,32 @@ fun MapScreen(viewModel: MapViewModel, onInfo: () -> Unit) {
                     description = state.description,
                     selectedDirection = state.selectedDirection,
                     canSend = state.selectedCategory != null &&
-                        state.userLocation != null && !state.submitting &&
+                        state.userLocation != null &&
+                        !state.submitting &&
+                        !state.preparingPhoto &&
                         (state.selectedCategory != CATEGORY_OTHER_DANGERS ||
                             state.description.trim().length in 1..MAX_OTHER_HAZARD_LENGTH),
+                    photoPreview = state.reportPhoto?.previewBitmap,
+                    preparingPhoto = state.preparingPhoto,
                     onSelect = viewModel::selectCategory,
                     onDescriptionChange = viewModel::setDescription,
                     onSelectDirection = viewModel::selectDirection,
                     onSend = viewModel::submit,
+                    onTakePhoto = {
+                        val captureUri = CameraCaptureFile.createUri(context)
+                        cameraCaptureUri = captureUri
+                        try {
+                            takePicture.launch(captureUri)
+                        } catch (error: ActivityNotFoundException) {
+                            viewModel.onCameraUnavailable()
+                        }
+                    },
+                    onPickPhoto = {
+                        pickPhoto.launch(
+                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+                        )
+                    },
+                    onRemovePhoto = viewModel::removePhoto,
                 )
                 AppSheet.Settings -> SettingsSheet(onRefresh = viewModel::refresh)
             }
@@ -744,13 +799,20 @@ private fun ReportBar(
     description: String,
     selectedDirection: String,
     canSend: Boolean,
+    photoPreview: Bitmap?,
+    preparingPhoto: Boolean,
     onSelect: (String) -> Unit,
     onDescriptionChange: (String) -> Unit,
     onSelectDirection: (String) -> Unit,
     onSend: () -> Unit,
+    onTakePhoto: () -> Unit,
+    onPickPhoto: () -> Unit,
+    onRemovePhoto: () -> Unit,
 ) {
     Column(
-        modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
+        modifier = Modifier
+            .padding(start = 24.dp, end = 24.dp, bottom = 32.dp)
+            .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(stringResource(R.string.add_report), style = MaterialTheme.typography.titleLarge)
@@ -810,6 +872,13 @@ private fun ReportBar(
                 DirectionChip(R.string.direction_unknown, DIRECTION_UNKNOWN, selectedDirection, onSelectDirection)
             }
         }
+        PhotoSection(
+            photoPreview = photoPreview,
+            preparingPhoto = preparingPhoto,
+            onTakePhoto = onTakePhoto,
+            onPickPhoto = onPickPhoto,
+            onRemovePhoto = onRemovePhoto,
+        )
         Text(stringResource(R.string.report_place), style = MaterialTheme.typography.bodySmall)
         Button(onClick = onSend, enabled = canSend) {
             Text(stringResource(R.string.add))
@@ -828,6 +897,58 @@ private fun DirectionChip(
         selected = selected == value,
         onClick = { onSelect(value) },
         label = { Text(stringResource(labelRes)) },
+    )
+}
+
+@Composable
+private fun PhotoSection(
+    photoPreview: Bitmap?,
+    preparingPhoto: Boolean,
+    onTakePhoto: () -> Unit,
+    onPickPhoto: () -> Unit,
+    onRemovePhoto: () -> Unit,
+) {
+    Text(stringResource(R.string.photo_optional), style = MaterialTheme.typography.titleSmall)
+    when {
+        preparingPhoto -> Text(
+            stringResource(R.string.photo_preparing),
+            style = MaterialTheme.typography.bodySmall,
+        )
+        photoPreview != null -> {
+            PhotoImage(
+                photoBitmap = photoPreview,
+                contentDescription = stringResource(R.string.photo_preview_description),
+                maximumHeight = 220.dp,
+            )
+            Text(
+                stringResource(R.string.photo_visibility_notice),
+                style = MaterialTheme.typography.bodySmall,
+            )
+            TextButton(onClick = onRemovePhoto) {
+                Text(stringResource(R.string.photo_remove))
+            }
+        }
+        else -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = onTakePhoto) {
+                Text(stringResource(R.string.photo_take))
+            }
+            OutlinedButton(onClick = onPickPhoto) {
+                Text(stringResource(R.string.photo_pick))
+            }
+        }
+    }
+}
+
+@Composable
+private fun PhotoImage(photoBitmap: Bitmap, contentDescription: String, maximumHeight: Dp) {
+    val imageBitmap = remember(photoBitmap) { photoBitmap.asImageBitmap() }
+    Image(
+        bitmap = imageBitmap,
+        contentDescription = contentDescription,
+        contentScale = ContentScale.Fit,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(max = maximumHeight),
     )
 }
 
@@ -933,7 +1054,7 @@ private fun directionArrowsJson(sightings: List<Sighting>): String {
 private fun fmt(value: Double): String = String.format(Locale.US, "%.6f", value)
 
 @Composable
-private fun DetailsCard(sighting: Sighting, onClose: () -> Unit) {
+private fun DetailsCard(sighting: Sighting, photoState: SightingPhotoState?, onClose: () -> Unit) {
     Card(modifier = Modifier.padding(16.dp)) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -950,6 +1071,18 @@ private fun DetailsCard(sighting: Sighting, onClose: () -> Unit) {
             Text(stringResource(R.string.direction_label) + ": " + directionLabel(sighting.direction))
             if (sighting.description.isNotBlank()) {
                 Text(sighting.description)
+            }
+            when (val matchingPhotoState = photoState?.takeIf { candidate -> candidate.sightingId == sighting.id }) {
+                is SightingPhotoState.Loaded -> PhotoImage(
+                    photoBitmap = matchingPhotoState.photoBitmap,
+                    contentDescription = stringResource(R.string.photo_details_description),
+                    maximumHeight = 180.dp,
+                )
+                is SightingPhotoState.Failed -> Text(
+                    stringResource(R.string.photo_load_failed),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                null -> Unit
             }
             Text(stringResource(R.string.details_disclaimer), style = MaterialTheme.typography.bodySmall)
         }
