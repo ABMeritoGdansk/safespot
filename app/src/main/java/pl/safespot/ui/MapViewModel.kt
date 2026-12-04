@@ -21,7 +21,11 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.tasks.await
 import pl.safespot.R
-import pl.safespot.data.CATEGORY_WILD_BOAR
+import pl.safespot.data.CATEGORY_DOG_WITHOUT_LEASH
+import pl.safespot.data.CATEGORY_MISSING_DOG
+import pl.safespot.data.CATEGORY_OBSTACLE_ON_PATH
+import pl.safespot.data.CATEGORY_OTHER_DANGERS
+import pl.safespot.data.CATEGORY_WILD_BOAR\nimport pl.safespot.data.MAX_DESCRIPTION_LENGTH
 import pl.safespot.data.DeviceLocation
 import pl.safespot.data.GeoPoint
 import pl.safespot.data.GdanskBoundary
@@ -42,12 +46,25 @@ enum class AppSheet {
     Settings,
 }
 
+val availableCategories: Set<String> = setOf(CATEGORY_WILD_BOAR,
+    CATEGORY_MISSING_DOG,
+    CATEGORY_DOG_WITHOUT_LEASH,
+    CATEGORY_OBSTACLE_ON_PATH,
+    CATEGORY_OTHER_DANGERS
+)
+
 data class MapUiState(
     val sightings: List<Sighting> = emptyList(),
     val message: String? = null,
     val submitting: Boolean = false,
-    val selectedCategory: String? = null,
-    val visibleCategories: Set<String> = setOf(CATEGORY_WILD_BOAR),
+    val selectedCategory: String? = CATEGORY_WILD_BOAR,
+    val description: String = "",
+    val visibleCategories: Set<String> = setOf(CATEGORY_WILD_BOAR,
+        CATEGORY_MISSING_DOG,
+        CATEGORY_DOG_WITHOUT_LEASH,
+        CATEGORY_OBSTACLE_ON_PATH,
+        CATEGORY_OTHER_DANGERS
+    ),
     val sheet: AppSheet? = null,
     val openSighting: Sighting? = null,
     val mapLoaded: Boolean = false,
@@ -246,15 +263,18 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
         _state.update {
             it.copy(
                 sheet = sheet,
+                selectedCategory = if (sheet == AppSheet.Add) CATEGORY_WILD_BOAR else it.selectedCategory,
+                description = if (sheet == AppSheet.Add) "" else it.description,
                 openSighting = if (sheet == AppSheet.Add) null else it.openSighting,
             )
         }
+        if (sheet == AppSheet.Add) myLocation()
     }
 
     fun closeSheet() {
         _state.update {
             if (it.sheet == AppSheet.Add) {
-                it.copy(sheet = null, selectedCategory = null, message = null)
+                it.copy(sheet = null, selectedCategory = CATEGORY_WILD_BOAR, description = "", message = null)
             } else {
                 it.copy(sheet = null, message = null)
             }
@@ -262,7 +282,7 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun setCategoryVisible(category: String, visible: Boolean) {
-        if (category != CATEGORY_WILD_BOAR) {
+        if (category !in availableCategories) {
             return
         }
         _state.update {
@@ -274,12 +294,16 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun selectCategory(category: String) {
-        if (category != CATEGORY_WILD_BOAR) {
+        if (category !in availableCategories) {
             return
         }
-        _state.update { it.copy(selectedCategory = category, openSighting = null) }
+        _state.update { it.copy(selectedCategory = category, description = "", openSighting = null) }
         // Reacquire location when opening a report, including after moving.
         myLocation()
+    }
+
+    fun setDescription(value: String) {
+        _state.update { it.copy(description = value.take(MAX_DESCRIPTION_LENGTH)) }
     }
 
     fun openSighting(sighting: Sighting) {
@@ -296,6 +320,14 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
 
     fun submit() {
         val category = _state.value.selectedCategory ?: return
+        val description = _state.value.description.trim()
+        if (category == CATEGORY_OTHER_DANGERS &&
+            description.length !in 1..MAX_DESCRIPTION_LENGTH
+        ) {
+            _state.update { it.copy(message = "Opisz zagrożenie (1–80 znaków).") }
+            return
+        }
+        if (category != CATEGORY_OTHER_DANGERS && description.isNotEmpty()) return
         if (_state.value.submitting) return
         val app = getApplication<Application>()
         if (!deviceLocation.hasPermission()) {
@@ -320,11 +352,12 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
                     _state.update { it.copy(submitting = false, message = app.getString(R.string.outside)) }
                     return@launch
                 }
-                repository.submit(point.latitude, point.longitude, category)
+                repository.submit(point.latitude, point.longitude, category, description)
                 _state.update {
                     it.copy(
                         submitting = false,
-                        selectedCategory = null,
+                        selectedCategory = CATEGORY_WILD_BOAR,
+                        description = "",
                         sheet = null,
                         message = app.getString(R.string.saved),
                     )

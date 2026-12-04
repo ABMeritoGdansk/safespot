@@ -1,0 +1,92 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function validWorkspace() {
+      return get(/databases/$(database)/documents/workspaces/dziki-w-gdansku)
+        .data.expirationMinutes == 120;
+    }
+
+    function validSighting(data, sightingId) {
+      return data.keys().hasAll([
+          'id', 'workspaceId', 'category', 'latitude', 'longitude',
+          'observedAt', 'reportedAt', 'expiresAt', 'description'
+        ])
+        && data.keys().hasOnly([
+          'id', 'workspaceId', 'category', 'latitude', 'longitude',
+          'observedAt', 'reportedAt', 'expiresAt', 'description'
+        ])
+        && data.id == sightingId
+        && data.workspaceId == 'dziki-w-gdansku'
+        && data.category in [
+          'WILD_BOAR',
+          'MISSING_DOG',
+          'DOG_WITHOUT_LEASH',
+          'OBSTACLE_ON_PATH',
+          'OTHER_DANGERS'
+        ]
+        && data.latitude is number
+        && data.longitude is number
+        && data.latitude >= -90 && data.latitude <= 90
+        && data.longitude >= -180 && data.longitude <= 180
+        && data.observedAt == request.time
+        && data.reportedAt == request.time
+        // Allow a small clock-skew margin, while enforcing the workspace's 120-minute lifetime.
+        && data.expiresAt > request.time + duration.value(119, 'm')
+        && data.expiresAt < request.time + duration.value(121, 'm')
+        && data.description is string
+        && (
+          (data.category == 'OTHER_DANGERS'
+            && data.description.size() >= 1
+            && data.description.size() <= 80)
+          ||
+          (data.category != 'OTHER_DANGERS' && data.description == '')
+        );
+    }
+
+    match /workspaces/{workspaceId} {
+      allow read: if workspaceId == 'dziki-w-gdansku';
+      allow write: if false;
+    }
+
+    match /sightings/{sightingId} {
+      allow read: if resource.data.workspaceId == 'dziki-w-gdansku';
+      allow create: if validWorkspace()
+        && validSighting(request.resource.data, sightingId);
+      allow update, delete: if false;
+    }
+
+    // Existing installation-based rate-limit records used by the Android client.
+    match /installations/{installationId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['ids', 'ats'])
+        && request.resource.data.keys().hasAll(['ids', 'ats'])
+        && request.resource.data.ids is list
+        && request.resource.data.ats is list
+        && request.resource.data.ids.size() <= 5
+        && request.resource.data.ats.size() <= 5
+        && request.resource.data.ids.size() == request.resource.data.ats.size();
+      allow delete: if false;
+    }
+
+    // Device tokens and notification-area settings used by the existing watch feature.
+    match /watches/{installationId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().hasOnly([
+          'enabled', 'token', 'latitude', 'longitude', 'radiusMeters', 'updatedAt'
+        ])
+        && request.resource.data.enabled is bool
+        && request.resource.data.token is string
+        && request.resource.data.latitude is number
+        && request.resource.data.longitude is number
+        && request.resource.data.radiusMeters is int
+        && request.resource.data.radiusMeters >= 200
+        && request.resource.data.radiusMeters <= 5000;
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
