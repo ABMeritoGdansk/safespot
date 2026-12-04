@@ -663,7 +663,6 @@ private fun ComingCategories() {
     Text(text, style = MaterialTheme.typography.bodyMedium)
 }
 
-private const val OPENFREEMAP_LIBERTY = "https://tiles.openfreemap.org/styles/liberty"
 private const val GDANSK_LATITUDE = 54.37
 private const val GDANSK_LONGITUDE = 18.65
 private const val CITY_ZOOM = 10.5

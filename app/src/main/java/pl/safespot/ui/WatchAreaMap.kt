@@ -22,8 +22,6 @@ import pl.safespot.data.GeoPoint
 import kotlin.math.cos
 import kotlin.math.ln
 
-private const val LIBERTY = "https://tiles.openfreemap.org/styles/liberty"
-
 @Composable
 fun WatchAreaMap(
     center: GeoPoint,
@@ -43,7 +41,7 @@ fun WatchAreaMap(
         watchZoom(center.latitude, radiusMeters)
     }
     val mapState = rememberMapState(
-        baseStyle = BaseStyle.Uri(LIBERTY),
+        baseStyle = BaseStyle.Uri(OPENFREEMAP_LIBERTY),
         initialCameraPosition = CameraPosition(
             center = Position(latitude = center.latitude, longitude = center.longitude),
             zoom = zoom,

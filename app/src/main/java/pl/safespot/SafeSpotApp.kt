@@ -1,8 +1,6 @@
 package pl.safespot
 
 import android.app.Application
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.content.pm.ApplicationInfo
 import android.os.Build
 import com.google.firebase.FirebaseApp
@@ -12,7 +10,7 @@ class SafeSpotApp : Application() {
     override fun onCreate() {
         super.onCreate()
         FirebaseApp.initializeApp(this)
-        createSightingChannel()
+        ensureSightingChannel()
         val appCheck = FirebaseAppCheck.getInstance()
         installAppCheck(appCheck, useDebugAppCheck())
     }
@@ -29,21 +27,5 @@ class SafeSpotApp : Application() {
             || Build.HARDWARE.contains("goldfish")
             || Build.HARDWARE.contains("ranchu")
         return debuggable && emulator
-    }
-
-    private fun createSightingChannel() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-            return
-        }
-        val channel = NotificationChannel(
-            CHANNEL_ID,
-            getString(R.string.notification_channel),
-            NotificationManager.IMPORTANCE_HIGH,
-        )
-        getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
-    }
-
-    private companion object {
-        const val CHANNEL_ID = "sightings"
     }
 }

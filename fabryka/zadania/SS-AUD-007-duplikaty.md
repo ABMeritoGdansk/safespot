@@ -3,7 +3,7 @@
 ## Metryka
 
 - ID: SS-AUD-007
-- Stan: planowany
+- Stan: aktywny
 - Waga w raporcie: drobny
 - Zgłoszenie: https://github.com/ABMeritoGdansk/safespot/issues/23
 
@@ -14,3 +14,12 @@ Adres stylu OpenFreeMap jest w jednym miejscu. Kanał powiadomień `sightings` z
 ## Gotowe, gdy
 
 `./gradlew :app:testDebugUnitTest --tests pl.safespot.data.SharedMapAndChannelTest` z katalogu `safespot/` kończy się kodem 0.
+
+## Przebieg
+
+- 4.12.2026: bilet wzięty po odbiorze SS-AUD-006.
+- 4.12.2026: [recenzja](SS-AUD-007-recenzja.md). Kodu w tym kroku nie zmieniano.
+
+## Sprawdzenie
+
+4.12.2026, z katalogu `safespot/`, polecenie z warunku „gotowe, gdy”. Kod wyjścia 0.
