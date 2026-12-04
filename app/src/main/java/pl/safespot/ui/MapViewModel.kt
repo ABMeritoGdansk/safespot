@@ -25,7 +25,8 @@ import pl.safespot.data.CATEGORY_DOG_WITHOUT_LEASH
 import pl.safespot.data.CATEGORY_MISSING_DOG
 import pl.safespot.data.CATEGORY_OBSTACLE_ON_PATH
 import pl.safespot.data.CATEGORY_OTHER_DANGERS
-import pl.safespot.data.CATEGORY_WILD_BOAR\nimport pl.safespot.data.MAX_DESCRIPTION_LENGTH
+import pl.safespot.data.CATEGORY_WILD_BOAR
+import pl.safespot.data.MAX_DESCRIPTION_LENGTH
 import pl.safespot.data.DeviceLocation
 import pl.safespot.data.GeoPoint
 import pl.safespot.data.GdanskBoundary
