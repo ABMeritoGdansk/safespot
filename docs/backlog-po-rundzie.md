@@ -426,11 +426,14 @@ Ania, 3 grudnia 2026, w pracy nad backlogiem: lajki albo automatyczny eksport na
 
 ## Wywiad z prowadzącym w roli klienta
 
-15 minut. Jeszcze się nie odbył. Wierszy nie wolno wypełniać z domysłu.
+Źródło: notatki z rundy przekazane 3 grudnia 2026. To nie jest pusty wywiad.
 
 | Co powiedział | Potrzeba użytkownika | Trafia do historii | Albo świadomie pomijamy, bo |
 | --- | --- | --- | --- |
-| | | | |
+| Co poza dzikami? | Publiczna mapa ma pomagać na zwykłym spacerze, nie tylko przy jednym gatunku. | US-05 i US-15. | Lis i sarna zeszły z propozycji. |
+| Finansowanie raczej z grantu miejskiego, nie od zarządu osiedla. | Zespół potrzebuje hipotezy finansowania zgodnej z uwagą prowadzącego. | US-13 i US-17. | Wniosek, kwota i panel urzędu są poza aplikacją. |
+| Działanie jak Janosik, tylko nie na drodze. | Mieszkaniec chce wiedzieć, czy zgłoszenie nadal jest aktualne. | US-06 i US-11. | Nie ma patrolu, rankingu ani alertu prędkości. |
+| Adres przy zgłoszeniu i we wpisie ma być nazwą dzielnicy albo osiedla. | Człowiek ma dostać czytelny opis miejsca, bez dokładnego adresu. | US-16. | Ulica i numer nie wchodzą. |
 
 Po wywiadzie priorytet Must wolno ruszyć tylko wtedy, gdy prowadzący nazwie potrzebę ważniejszą niż US-05–US-08. Wtedy jedna historia Must schodzi do Should, a nowa wchodzi na jej miejsce. Czwórka osób nadal ma po jednym Must.
 

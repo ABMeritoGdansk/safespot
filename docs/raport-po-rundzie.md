@@ -95,17 +95,25 @@ W MVP są [NFR-01–NFR-08](https://github.com/ABMeritoGdansk/safespot/blob/main
 
 ### Wywiad z prowadzącym
 
-15 minut w roli klienta. Nie odbył się. Tabela w backlogu jest pusta. Wierszy nie wypełniamy z domysłu.
+Za źródło rozmowy przyjmujemy notatki z rundy zapisane 3 grudnia 2026. To nie jest pusty wywiad.
+
+| Co padło w rozmowie | Potrzeba użytkownika | Trafia do historii | Albo świadomie pomijamy, bo |
+| --- | --- | --- | --- |
+| Co poza dzikami? | Publiczna mapa ma pomagać na zwykłym spacerze, nie tylko przy jednym gatunku. | US-05 i US-15. Publicznie: zgubiony pies, pies bez smyczy, przeszkoda i inne zagrożenie. Prywatnie: gra na zaproszenie, do 24 godzin. | Lis i sarna zeszły z propozycji. |
+| Finansowanie raczej z grantu miejskiego, nie od zarządu osiedla. | Zespół potrzebuje hipotezy finansowania zgodnej z uwagą prowadzącego. | US-13 i US-17. Aplikacja daje liczby do wniosku i stopkę z nazwą grantu dopiero wtedy, gdy grant naprawdę istnieje. | Wniosek, kwota i panel urzędu są poza aplikacją. |
+| Działanie jak Janosik, tylko nie na drodze. | Mieszkaniec chce wiedzieć, czy zgłoszenie nadal jest aktualne. | US-06 i US-11. Potwierdzenie na miejscu wzmacnia punkt, a głos „już tego nie ma” go osłabia. | Nie ma patrolu, rankingu ani alertu prędkości. |
+| Adres lepiej podawać nazwą dzielnicy albo osiedla. | Człowiek ma dostać czytelny opis miejsca, bez dokładnego adresu. | US-16. Przykłady: Olszynka, Piecki-Migowo, Morena, Wzgórze Mickiewicza, Chełm. | Ulica i numer nie wchodzą. |
+
+Wywiad z tej rozmowy jest już przeniesiony do backlogu. Nie ma osobnego protokołu 15 minut minuta po minucie.
 
 ### Uwagi drugiego zespołu
 
-Wymiany backlogu nie było. Tabela trzech uwag do backlogu jest pusta. Raport kodu, który przyszedł 4 grudnia 2026, jest materiałem zadania 3, nie tą tabelą. Zadanie 1 zostaje otwarte.
+Drugi zespół oddał pisemny raport o SafeSpot 4 grudnia 2026. Zespół SafeSpot ma też własny dokument audytu dla ArtVint. To zamyka sam fakt wymiany materiałów między zespołami. W backlogu nie ma jeszcze osobnej tabeli „uwaga -> historia -> co z nią zrobiliśmy”, więc ślad jest w issue i w kodzie, a nie w tej jednej tabeli.
 
 ### Co zostaje w zadaniu 1
 
-1. Przeprowadzić 15-minutowy wywiad z prowadzącym i wpisać do pustej tabeli tylko to, co powie.
-2. Wpisać co najmniej trzy uwagi drugiego zespołu do backlogu wraz z tym, co zespół z nimi zrobił.
-3. Po tych dwóch rozmowach ruszyć priorytet Must tylko wtedy, gdy padnie potrzeba ważniejsza niż US-05, US-06, US-07 i US-08. Kod US-05, US-07 i US-08 już jest na `main`.
+1. Przepisać do backlogu wprost trzy uwagi drugiego zespołu w formie tabeli „uwaga -> historia -> co z nią zrobiliśmy”, zamiast trzymać ten ślad tylko w issue i commicie.
+2. Uporządkować status Must po wywiadzie i po kodzie: US-05, US-07 i US-08 są już na `main`, US-06 nie ma kodu, US-15 nie ma właściciela.
 
 ## Zadanie 2. Modelowanie i architektura
 
@@ -132,7 +140,7 @@ Tych plików nie liczymy jako oddania zadania 2. Opisują dzika, punkt w miejscu
 
 Audyt cudzej aplikacji jest w [docs/audyt-krzyzowy-artvint.md](https://github.com/ABMeritoGdansk/safespot/blob/main/docs/audyt-krzyzowy-artvint.md). Źródło to publiczne repozytorium [gdx176258DCH/Projektowanie_systemow_informatycznych](https://github.com/gdx176258DCH/Projektowanie_systemow_informatycznych), commit `68ae2e6` z 28 listopada 2026. Kodu tamtego repozytorium nie zmieniano.
 
-Trzy uwagi o wadze „ważny”: wejście demonstracyjne bez hasła, brak informacji o zapisywanych danych oraz wstawianie nicku i adresu zdjęcia prosto do strony. Osobno są drobniejsze sprawy, wynik ośmiu testów uruchomionych ręcznie i widok w oknach 390 px oraz 320 px. Przegląd nie objął `Co dodać.doc` i `Czego celowo nie dodajemy.doc`. Zapisu 15-minutowego omówienia z tamtym zespołem w tym repozytorium nie ma.
+Trzy uwagi o wadze „ważny”: wejście demonstracyjne bez hasła, brak informacji o zapisywanych danych oraz wstawianie nicku i adresu zdjęcia prosto do strony. Osobno są drobniejsze sprawy, wynik ośmiu testów uruchomionych ręcznie i widok w oknach 390 px oraz 320 px. Przegląd nie objął `Co dodać.doc` i `Czego celowo nie dodajemy.doc`. Zespół ma dokument audytu dla ArtVint i dokument audytu SafeSpot od drugiego zespołu. W repozytorium SafeSpot nie ma osobnego protokołu 15-minutowej rozmowy po tym audycie.
 
 Raport o SafeSpot przyszedł 4 grudnia 2026 jako plik `Raport_z_audytu_SafeSpot.docx`. Osiem uwag jest issue [#17–#24](https://github.com/ABMeritoGdansk/safespot/issues?q=is%3Aissue+SS-AUD). Kod tych poprawek jest na `main`: sekret przy zapisie obserwacji, App Check debug tylko w wariancie debug, wyłączona kopia zapasowa, minifikacja release, informacja o danych i usunięcie obserwacji, usunięte nieużywane napisy, jeden adres mapy i jedna funkcja kanału, `package-lock.json` oraz widoczny podpis OpenStreetMap. Issues zostają otwarte. Reguł z tego pliku nie wysłano do Firebase. Funkcji chmurowej nie wysłano. Zminifikowanej aplikacji nie instalowano.
 
@@ -162,7 +170,7 @@ Testy US-06 i US-15 nie istnieją, bo nie ma ich kodu. Nie ma testu głosu autor
 
 ## Zadanie 5. Testy użyteczności
 
-Sesji z osobami z innego zespołu nie było. Listy pięciu problemów i dwóch poprawek po obserwacji nie ma.
+Sesji użyteczności z osobami z innego zespołu nie ma. Listy pięciu problemów i dwóch poprawek po obserwacji nie ma.
 
 APK MVP jest w [wydaniu android-v0.1.0](https://github.com/ABMeritoGdansk/safespot/releases/tag/android-v0.1.0). Instrukcja: [docs/instalacja-android.md](https://github.com/ABMeritoGdansk/safespot/blob/main/docs/instalacja-android.md). Ten plik nie jest raportem sesji. Wydanie nie zawiera US-05, US-07 ani US-08. Działanie na fizycznym telefonie grupy nie jest sprawdzone.
 
@@ -205,9 +213,9 @@ Podział Should zostaje propozycją. US-10, US-11, US-12 i US-17 nie mają kodu.
 
 ## Co zostaje z pięciu zadań
 
-1. Zadanie 1: wywiad z prowadzącym i trzy uwagi do backlogu.
+1. Zadanie 1: przepisać trzy uwagi drugiego zespołu do tabeli backlogu i uporządkować status pozostałych historii po wywiadzie.
 2. Zadanie 2: diagram przypadków użycia, jeden pełny scenariusz, ERD, C4 tej rundy i dwa ADR w `docs/adr`.
 3. Zadanie 3: omówienie audytu ArtVint. Reguły SafeSpot zostają w pliku, dopóki nie będzie osobnej zgody na wysłanie ich do Firebase.
 4. Zadanie 4: strategia testów, testy US-06 i US-15 oraz `docs/dziennik-ai.md`. Pipeline testów już jest zielony.
-5. Zadanie 5: sesja użyteczności. Dwa z czterech zadań sesji da się wykonać na obecnym kodzie. Potwierdzenia i gry na zaproszenie w aplikacji nie ma.
+5. Zadanie 5: sesja użyteczności. Dwa z czterech zadań scenariusza da się wykonać na obecnym kodzie. Potwierdzenia i gry na zaproszenie w aplikacji jeszcze nie ma, więc pełny scenariusz trzeba skrócić albo poczekać na kod US-06 i US-15.
 6. Anna nie ma commita z kodem US-06. Commit Michała nie jest podpięty do konta MR86435, bo autor to `Mike <mike@192.168.1.9>`.
