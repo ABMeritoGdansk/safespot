@@ -1,6 +1,6 @@
 # Tablica
 
-Stan: 4 grudnia 2026. Kolejka pochodzi z raportu drugiego zespołu. Jeden bilet jest aktywny.
+Stan: 4 grudnia 2026. Kolejka z raportu drugiego zespołu jest pusta.
 
 ## Zrobione
 
@@ -11,10 +11,11 @@ Stan: 4 grudnia 2026. Kolejka pochodzi z raportu drugiego zespołu. Jeden bilet 
 - [Informacja o danych i usunięcie obserwacji (SS-AUD-005)](zadania/SS-AUD-005-dane-i-usuniecie.md) — odebrane przez Anię 4.12.2026.
 - [Nieużywane napisy i stała opisu (SS-AUD-006)](zadania/SS-AUD-006-martwy-kod.md) — odebrane przez Anię 4.12.2026.
 - [Wspólny adres mapy i kanał powiadomień (SS-AUD-007)](zadania/SS-AUD-007-duplikaty.md) — odebrane przez Anię 4.12.2026.
+- [package-lock funkcji i atrybucja mapy (SS-AUD-008)](zadania/SS-AUD-008-zaleznosci-i-atrybucja.md) — odebrane przez Anię 4.12.2026.
 
 ## Aktywne
 
-- [package-lock funkcji i atrybucja mapy (SS-AUD-008)](zadania/SS-AUD-008-zaleznosci-i-atrybucja.md)
+Brak.
 
 ## Planowane
 

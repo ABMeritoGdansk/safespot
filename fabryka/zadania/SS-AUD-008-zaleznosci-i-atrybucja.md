@@ -3,7 +3,7 @@
 ## Metryka
 
 - ID: SS-AUD-008
-- Stan: aktywny
+- Stan: zrobione (odebrane przez Anię 4.12.2026)
 - Waga w raporcie: drobny
 - Zgłoszenie: https://github.com/ABMeritoGdansk/safespot/issues/24
 
@@ -23,3 +23,5 @@ W `firebase/functions/` jest `package-lock.json` zgodny z `package.json`. Na map
 ## Sprawdzenie
 
 4.12.2026, w `firebase/functions/`, `npm ls --package-lock-only` zakończyło się kodem 0. Z katalogu `safespot/` test `pl.safespot.data.MapAttributionTest` też zakończył się kodem 0.
+
+4.12.2026 Ania odebrała bilet. Kolejka z raportu jest pusta.
