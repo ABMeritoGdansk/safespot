@@ -1,0 +1,25 @@
+# Tablica
+
+Stan: 4 grudnia 2026. Kolejka pochodzi z raportu drugiego zespołu. Jeden bilet jest aktywny.
+
+## Zrobione
+
+Brak. Odbioru Ani jeszcze nie ma.
+
+## Aktywne
+
+- [Zapis powiadomienia wymaga sekretu z telefonu (SS-AUD-001)](zadania/SS-AUD-001-zapis-powiadomienia.md)
+
+## Planowane
+
+- [Biblioteka debug App Check tylko w buildzie debug (SS-AUD-002)](zadania/SS-AUD-002-appcheck-debug.md)
+- [Kopia zapasowa Androida wyłączona (SS-AUD-003)](zadania/SS-AUD-003-kopia-zapasowa.md)
+- [Minifikacja wydania release (SS-AUD-004)](zadania/SS-AUD-004-minifikacja.md)
+- [Informacja o danych i usunięcie obserwacji (SS-AUD-005)](zadania/SS-AUD-005-dane-i-usuniecie.md)
+- [Nieużywane napisy i stała opisu (SS-AUD-006)](zadania/SS-AUD-006-martwy-kod.md)
+- [Wspólny adres mapy i kanał powiadomień (SS-AUD-007)](zadania/SS-AUD-007-duplikaty.md)
+- [package-lock funkcji i atrybucja mapy (SS-AUD-008)](zadania/SS-AUD-008-zaleznosci-i-atrybucja.md)
+
+## Decyzje
+
+- [Zapis powiadomienia bez konta](decyzje/0001-zapis-powiadomienia-bez-konta.md)

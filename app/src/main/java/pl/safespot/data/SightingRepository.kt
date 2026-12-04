@@ -17,6 +17,7 @@ class RejectedWriteException : Exception()
 class SightingRepository(
     private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance(),
     private val installationId: String,
+    private val watchProof: String,
 ) {
     fun listen(
         onSightings: (List<Sighting>) -> Unit,
@@ -43,6 +44,13 @@ class SightingRepository(
             throw RateLimitException()
         }
         val sightingId = installationId + "_" + UUID.randomUUID().toString().replace("-", "")
+        try {
+            ensureWatchProof(firestore, installationId, watchProof)
+        } catch (error: FirebaseFirestoreException) {
+            if (error.code != FirebaseFirestoreException.Code.PERMISSION_DENIED) {
+                throw error
+            }
+        }
         issue(sightingId, now)
         val payload = mapOf(
             "id" to sightingId,

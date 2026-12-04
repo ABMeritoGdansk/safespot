@@ -6,6 +6,7 @@ import kotlinx.coroutines.tasks.await
 
 class WatchRepository(
     private val installationId: String,
+    private val watchProof: String,
     private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance(),
 ) {
     suspend fun save(
@@ -15,10 +16,12 @@ class WatchRepository(
         longitude: Double,
         radiusMeters: Int,
     ) {
+        ensureWatchProof(firestore, installationId, watchProof)
         firestore.collection(WATCHES).document(installationId).set(
             mapOf(
                 "enabled" to enabled,
                 "token" to token,
+                "proof" to watchProof,
                 "latitude" to latitude,
                 "longitude" to longitude,
                 "radiusMeters" to radiusMeters.toLong(),

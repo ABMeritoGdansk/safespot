@@ -66,13 +66,16 @@ data class MapUiState(
 
 class MapViewModel(application: Application) : AndroidViewModel(application) {
     val boundary: GdanskBoundary = GdanskBoundary.load(application)
-    private val installationId = InstallationIdStore(application).get()
+    private val installation = InstallationIdStore(application)
+    private val installationId = installation.get()
+    private val watchProof = installation.getSecret()
     private val repository = SightingRepository(
         installationId = installationId,
+        watchProof = watchProof,
     )
     private val deviceLocation = DeviceLocation(application)
     private val watchPreference = WatchPreference(application)
-    private val watchRepository = WatchRepository(installationId)
+    private val watchRepository = WatchRepository(installationId, watchProof)
     private val _state = MutableStateFlow(MapUiState())
     val state: StateFlow<MapUiState> = _state
     private var registration: ListenerRegistration? = null

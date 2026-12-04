@@ -138,7 +138,11 @@ service cloud.firestore {
     function validWatch(installId) {
       let data = request.resource.data;
       return installId.matches('^[0-9a-f]{32}$')
-        && data.keys().hasOnly(['enabled', 'token', 'latitude', 'longitude', 'radiusMeters', 'updatedAt'])
+        && data.keys().hasOnly(['enabled', 'token', 'latitude', 'longitude', 'radiusMeters', 'updatedAt', 'proof'])
+        && data.proof is string
+        && data.proof.matches('^[0-9a-f]{64}$')
+        && exists(/databases/$(database)/documents/watchProofs/$(installId))
+        && get(/databases/$(database)/documents/watchProofs/$(installId)).data.secret == data.proof
         && data.enabled is bool
         && data.token is string
         && data.token.size() >= 20
@@ -153,6 +157,14 @@ service cloud.firestore {
         && data.radiusMeters >= 200
         && data.radiusMeters <= 5000
         && nearNow(data.updatedAt);
+    }
+
+    match /watchProofs/{installId} {
+      allow read, update, delete: if false;
+      allow create: if installId.matches('^[0-9a-f]{32}$')
+        && request.resource.data.keys().hasOnly(['secret'])
+        && request.resource.data.secret is string
+        && request.resource.data.secret.matches('^[0-9a-f]{64}$');
     }
 
     match /watches/{installId} {

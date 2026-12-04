@@ -46,7 +46,8 @@ class SpotMessagingService : FirebaseMessagingService() {
         if (!saved.enabled || center == null) {
             return
         }
-        val repository = WatchRepository(InstallationIdStore(this).get())
+        val store = InstallationIdStore(this)
+        val repository = WatchRepository(store.get(), store.getSecret())
         scope.launch {
             runCatching {
                 repository.save(
