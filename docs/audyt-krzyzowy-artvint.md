@@ -6,9 +6,9 @@ Data odczytu: 4 grudnia 2026.
 
 ArtVint to strona z katalogiem prac, kontami, czatem i punktami odbioru paczek. Serwer jest w pliku `server.mjs`. Strona, którą otwiera użytkownik, jest w pliku `index.html`. Katalog prac zostaje w przeglądarce i nie jedzie na serwer.
 
-Kodu nie zmieniano. Aplikacji nie uruchamiano i testów nie odpalano. To nie jest ocena zaliczenia.
+Kodu w repozytorium nie zmieniano.
 
-## Trzy sprawy, które warto im oddać
+## Trzy uwagi o większej wadze
 
 ### 1. Na konto testowe wchodzi się bez hasła
 
@@ -16,7 +16,7 @@ W aplikacji jest wejście demonstracyjne. Wybiera się Piotrka, Martę albo admi
 
 To wejście jest na tym samym serwerze co prawdziwe konta. Konta testowe siedzą w osobnej, tymczasowej bazie i dostają inne ciasteczko niż zwykły użytkownik. To nie jest wejście na administratora utworzonego z pliku `.env`.
 
-Problem: drzwi są otwarte dla każdego, kto uruchomi serwer. Ekran może wyglądać jak panel administratora. Nie klikałam tego w przeglądarce, więc nie wiem, czy gość odróżni konto testowe od prawdziwego.
+Problem: drzwi są otwarte dla każdego, kto uruchomi serwer. Ekran może wyglądać jak panel administratora. W przeglądarce nie sprawdzono, czy osoba odwiedzająca odróżni to konto od prawdziwego administratora.
 
 Miejsce: `server.mjs`, adres `POST /api/demo/login`. Waga: ważny.
 
@@ -69,7 +69,7 @@ Potem przycisk przywracania przykładowych danych czyści tę próbę.
 
 ## Widok na telefonie
 
-Tego dnia serwer wstał na `http://127.0.0.1:3000`. Stronę otworzyłam w oknie 390 × 844 px i 320 × 700 px.
+Serwer uruchomiono lokalnie. Widok sprawdzono w oknie 390 × 844 px i 320 × 700 px.
 
 Na obu szerokościach strona nie wychodzi w bok. Karty katalogu stoją jedna pod drugą. Cena, tytuł i „Kup teraz” mieszczą się w karcie. Szczegóły „Światło w pracowni” otwierają się na cały ekran. Opis się zawija. Przyciski „Kup teraz”, „Negocjuj”, „Czat z twórcą” i „Zamów na wymiar” są widoczne i nie urywają się na krawędzi. Napis „Przymierz na ścianie” łamie się na dwie linie wewnątrz przycisku. Przy 320 px plakietka „Zweryfikowane” schodzi do następnej linii i nadal jest w całości.
 
@@ -87,6 +87,6 @@ Nie ma wywołania modelu językowego. Napis o przymierzeniu pracy na ścianie je
 
 Biblioteka `fast-xml-parser` jest w wersji 5.12.1 i tego dnia rejestr npm podaje tę samą. `nodemailer` w projekcie to 10.6.0, a rejestr podaje 10.6.3. Przy instalacji `npm` zgłosił 0 znanych podatności w tych pakietach.
 
-## Czego nie robiłam
+## Dokumenty zakresu
 
-Nie czytałam treści dwóch plików Word poza tym, że to dokumenty Word.
+Przegląd nie objął dwóch dokumentów o zakresie produktu. `Co dodać.doc` zbiera elementy w zakresie. `Czego celowo nie dodajemy.doc` zbiera elementy świadomie poza zakresem. Ich treści nie czytano, więc uwagi powyżej nie wynikają z tych dokumentów.
