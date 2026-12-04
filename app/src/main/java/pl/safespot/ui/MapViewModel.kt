@@ -170,17 +170,10 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
             return
         }
         radiusJob?.cancel()
-        val center = _state.value.watchCenter
-        val radius = _state.value.watchRadiusMeters
-        if (center == null) {
-            watchPreference.write(false, radius, null)
-            _state.update { it.copy(watchEnabled = false, pendingWatch = false) }
-            return
-        }
         viewModelScope.launch {
             _state.update { it.copy(watchSaving = true, pendingWatch = false) }
-            val saved = saveWatch(center, radius, enabled = false, announceError = true)
-            if (!saved) {
+            val removed = removeWatch()
+            if (!removed) {
                 _state.update { it.copy(watchSaving = false) }
             }
         }
@@ -386,6 +379,29 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
                 it.copy(userLocation = point, centerOnUser = it.centerOnUser + 1, showCity = false)
             }
             saveWatch(point, _state.value.watchRadiusMeters, enabled = true, announceError = true)
+        }
+    }
+
+    private suspend fun removeWatch(): Boolean {
+        return watchLock.withLock {
+            try {
+                watchRepository.delete()
+                val current = _state.value
+                watchPreference.write(false, current.watchRadiusMeters, current.watchCenter)
+                _state.update {
+                    it.copy(watchEnabled = false, watchSaving = false, pendingWatch = false)
+                }
+                true
+            } catch (error: Exception) {
+                _state.update { state ->
+                    state.copy(
+                        watchSaving = false,
+                        pendingWatch = false,
+                        message = messageFor(error),
+                    )
+                }
+                false
+            }
         }
     }
 

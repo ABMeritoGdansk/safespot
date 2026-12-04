@@ -168,7 +168,8 @@ service cloud.firestore {
     }
 
     match /watches/{installId} {
-      allow read, delete: if false;
+      allow read: if false;
+      allow delete: if installId.matches('^[0-9a-f]{32}$');
       allow create, update: if validWatch(installId);
     }
   }

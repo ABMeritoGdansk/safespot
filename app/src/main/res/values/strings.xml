@@ -37,6 +37,7 @@
     <string name="close">Zamknij</string>
     <string name="profile">Profil</string>
     <string name="profile_body">Aplikacja działa bez konta. Zgłoszenie nie zapisuje imienia, adresu e-mail ani telefonu.</string>
+    <string name="data_notice">Zgłoszenie zapisuje miejsce, w którym stoisz. Włączone powiadomienie zapisuje w chmurze token powiadomień, środek obserwowanego obszaru i promień. Wyłączenie powiadomień usuwa ten zapis.</string>
     <string name="profile_area">Obszar: %1$s</string>
     <string name="profile_notify">Chcę dostawać powiadomienia</string>
     <string name="profile_notify_body">Gdy w obserwowanym obszarze pojawi się zgłoszenie dzika, telefon dostanie powiadomienie.</string>

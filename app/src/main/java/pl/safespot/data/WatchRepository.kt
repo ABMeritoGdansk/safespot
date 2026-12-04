@@ -30,6 +30,10 @@ class WatchRepository(
         ).await()
     }
 
+    suspend fun delete() {
+        firestore.collection(WATCHES).document(installationId).delete().await()
+    }
+
     private companion object {
         const val WATCHES = "watches"
     }

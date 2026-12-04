@@ -506,6 +506,7 @@ private fun ProfileSheet(
     ) {
         Text(stringResource(R.string.profile), style = MaterialTheme.typography.titleLarge)
         Text(stringResource(R.string.profile_body))
+        Text(stringResource(R.string.data_notice), style = MaterialTheme.typography.bodySmall)
         Text(stringResource(R.string.profile_area, stringResource(R.string.workspace_name)))
         Text(stringResource(R.string.disclaimer), style = MaterialTheme.typography.bodySmall)
         Row(

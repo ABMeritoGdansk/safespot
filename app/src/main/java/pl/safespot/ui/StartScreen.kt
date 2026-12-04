@@ -72,6 +72,12 @@ fun StartScreen(continueLabel: Int, onContinue: () -> Unit) {
             style = MaterialTheme.typography.bodySmall,
             textAlign = TextAlign.Center,
         )
+        Spacer(modifier = Modifier.height(12.dp))
+        Text(
+            text = stringResource(R.string.data_notice),
+            style = MaterialTheme.typography.bodySmall,
+            textAlign = TextAlign.Center,
+        )
         Spacer(modifier = Modifier.height(28.dp))
         Button(
             onClick = onContinue,

@@ -3,7 +3,7 @@
 ## Metryka
 
 - ID: SS-AUD-004
-- Stan: aktywny
+- Stan: zrobione (odebrane przez Anię 4.12.2026)
 - Waga w raporcie: ważny
 - Zgłoszenie: https://github.com/ABMeritoGdansk/safespot/issues/20
 
@@ -23,3 +23,5 @@ Wydanie release ma `isMinifyEnabled = true` i plik reguł R8, który zostawia mo
 ## Sprawdzenie
 
 4.12.2026, z katalogu `safespot/`, `./gradlew :app:minifyReleaseWithR8`. Kod wyjścia 0. `BUILD SUCCESSFUL` w 1 min 16 s. Zadanie `:app:minifyReleaseWithR8` wykonało się. Zminifikowanej aplikacji nie instalowałam.
+
+4.12.2026 Ania odebrała bilet.

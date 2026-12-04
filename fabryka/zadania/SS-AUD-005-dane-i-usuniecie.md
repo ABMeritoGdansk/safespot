@@ -3,7 +3,7 @@
 ## Metryka
 
 - ID: SS-AUD-005
-- Stan: planowany
+- Stan: aktywny
 - Waga w raporcie: ważny
 - Zgłoszenie: https://github.com/ABMeritoGdansk/safespot/issues/21
 
@@ -14,3 +14,12 @@ Ekran startowy i profil mówią, że zgłoszenie niesie lokalizację, a włączo
 ## Gotowe, gdy
 
 `./gradlew :app:testDebugUnitTest --tests pl.safespot.data.WatchDeleteRuleTest` z katalogu `safespot/` kończy się kodem 0.
+
+## Przebieg
+
+- 4.12.2026: bilet wzięty po odbiorze SS-AUD-004.
+- 4.12.2026: [recenzja](SS-AUD-005-recenzja.md). Kodu w tym kroku nie zmieniano.
+
+## Sprawdzenie
+
+4.12.2026, z katalogu `safespot/`, polecenie z warunku „gotowe, gdy”. Kod wyjścia 0. Razem z nim przeszedł też `WatchWriteRuleTest`. Reguł nie wysłano do Firebase.
