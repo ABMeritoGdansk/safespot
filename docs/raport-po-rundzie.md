@@ -18,7 +18,7 @@ Reguły tych historii są w [firebase/firestore.rules](https://github.com/ABMeri
 | 2. Modelowanie i architektura | Diagramy i ADR wersji MVP w [architektura-safespot](https://github.com/ABMeritoGdansk/safespot/tree/main/architektura-safespot) | Diagramów i dwóch ADR tej rundy. Katalogu `docs/adr`. |
 | 3. Audyt krzyżowy | [Audyt ArtVint](https://github.com/ABMeritoGdansk/safespot/blob/main/docs/audyt-krzyzowy-artvint.md). Uwagi do SafeSpot jako [issues #17–#24](https://github.com/ABMeritoGdansk/safespot/issues?q=is%3Aissue+SS-AUD). Kod tych ośmiu poprawek jest na `main`. | Zapisu 15-minutowego omówienia. Treści dwóch dokumentów Word o zakresie ArtVint. Wysłania reguł do Firebase. Issues #17–#24 są otwarte. |
 | 4. Testy i jakość | Trzynaście testów w [app/src/test](https://github.com/ABMeritoGdansk/safespot/tree/main/app/src/test/java/pl/safespot/data). [Workflow](https://github.com/ABMeritoGdansk/safespot/blob/main/.github/workflows/testy.yml). Zielony przebieg [47428947980](https://github.com/ABMeritoGdansk/safespot/actions/runs/47428947980) na `6b557f0`. | Strategii testów. Testów US-06 i US-15. Pliku `docs/dziennik-ai.md`. |
-| 5. Testy użyteczności | Prototyp MVP, [wydanie APK](https://github.com/ABMeritoGdansk/safespot/releases/tag/android-v0.1.0). Nowszy kod jest na `main` i nie ma osobnego wydania. | Sesji z osobami z innego zespołu. Listy problemów z obserwacji. Poprawek po tej sesji. |
+| 5. Testy użyteczności | Prototyp MVP, [wydanie APK 0.1.0](https://github.com/ABMeritoGdansk/safespot/releases/tag/android-v0.1.0) i nowsze [wydanie APK 0.2.0](https://github.com/ABMeritoGdansk/safespot/releases/tag/android-v0.2.0). | Sesji z osobami z innego zespołu. Listy problemów z obserwacji. Poprawek po tej sesji. |
 
 ## Zadanie 1. Wymagania i backlog
 
@@ -172,7 +172,7 @@ Testy US-06 i US-15 nie istnieją, bo nie ma ich kodu. Nie ma testu głosu autor
 
 Sesji użyteczności z osobami z innego zespołu nie ma. Listy pięciu problemów i dwóch poprawek po obserwacji nie ma.
 
-APK MVP jest w [wydaniu android-v0.1.0](https://github.com/ABMeritoGdansk/safespot/releases/tag/android-v0.1.0). Instrukcja: [docs/instalacja-android.md](https://github.com/ABMeritoGdansk/safespot/blob/main/docs/instalacja-android.md). Ten plik nie jest raportem sesji. Wydanie nie zawiera US-05, US-07 ani US-08. Działanie na fizycznym telefonie grupy nie jest sprawdzone.
+Stare APK MVP jest w [wydaniu android-v0.1.0](https://github.com/ABMeritoGdansk/safespot/releases/tag/android-v0.1.0). Nowszy kod jest w [wydaniu android-v0.2.0](https://github.com/ABMeritoGdansk/safespot/releases/tag/android-v0.2.0), zbudowanym z `versionName 0.2.0` i `versionCode 2`. Instrukcja: [docs/instalacja-android.md](https://github.com/ABMeritoGdansk/safespot/blob/main/docs/instalacja-android.md). Ten plik nie jest raportem sesji. Działanie na fizycznym telefonie grupy nie jest sprawdzone.
 
 ### Co zostaje w zadaniu 5
 
