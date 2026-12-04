@@ -172,6 +172,8 @@ Testy US-06 i US-15 nie istnieją, bo nie ma ich kodu. Nie ma testu głosu autor
 
 Sesji użyteczności z osobami z innego zespołu nie ma. Listy pięciu problemów i dwóch poprawek po obserwacji nie ma.
 
+Decyzja zespołu w tym raporcie: nie wpisujemy sesji jako wykonanej i nie zastępujemy jej samym zbudowaniem APK. Zadanie 5 zostaje otwarte, dopóki taka sesja naprawdę się nie odbędzie.
+
 Stare APK MVP jest w [wydaniu android-v0.1.0](https://github.com/ABMeritoGdansk/safespot/releases/tag/android-v0.1.0). Nowszy kod jest w [wydaniu android-v0.2.0](https://github.com/ABMeritoGdansk/safespot/releases/tag/android-v0.2.0), zbudowanym z `versionName 0.2.0` i `versionCode 2`. Instrukcja: [docs/instalacja-android.md](https://github.com/ABMeritoGdansk/safespot/blob/main/docs/instalacja-android.md). Ten plik nie jest raportem sesji. Działanie na fizycznym telefonie grupy nie jest sprawdzone.
 
 ### Co zostaje w zadaniu 5
@@ -217,5 +219,5 @@ Podział Should zostaje propozycją. US-10, US-11, US-12 i US-17 nie mają kodu.
 2. Zadanie 2: diagram przypadków użycia, jeden pełny scenariusz, ERD, C4 tej rundy i dwa ADR w `docs/adr`.
 3. Zadanie 3: omówienie audytu ArtVint. Reguły SafeSpot zostają w pliku, dopóki nie będzie osobnej zgody na wysłanie ich do Firebase.
 4. Zadanie 4: strategia testów, testy US-06 i US-15 oraz `docs/dziennik-ai.md`. Pipeline testów już jest zielony.
-5. Zadanie 5: sesja użyteczności. Dwa z czterech zadań scenariusza da się wykonać na obecnym kodzie. Potwierdzenia i gry na zaproszenie w aplikacji jeszcze nie ma, więc pełny scenariusz trzeba skrócić albo poczekać na kod US-06 i US-15.
+5. Zadanie 5: sesja użyteczności. Decyzja jest prosta: sesji nie było, więc zadanie pozostaje otwarte. Dwa z czterech zadań scenariusza da się wykonać na obecnym kodzie. Potwierdzenia i gry na zaproszenie w aplikacji jeszcze nie ma, więc pełny scenariusz trzeba skrócić albo poczekać na kod US-06 i US-15.
 6. Anna nie ma commita z kodem US-06. Commit Michała nie jest podpięty do konta MR86435, bo autor to `Mike <mike@192.168.1.9>`.
