@@ -38,6 +38,27 @@ Jeśli w nicku albo w adresie zdjęcia są znaki, które przeglądarka czyta jak
 
 Miejsce: funkcja `renderArtworkCardHTML` w `index.html`. Waga: ważny.
 
+Formularz tego nie pokaże. Nick przy rejestracji może mieć tylko litery, cyfry, kropkę, myślnik i podkreślenie. Zdjęcie wybrane z dysku jest zamieniane na adres obrazka bez cudzysłowu. Żeby zobaczyć błąd, trzeba włożyć nick prosto do katalogu, który strona już trzyma w przeglądarce.
+
+Scenariusz na świeżym oknie przeglądarki:
+
+1. Otwórz `index.html`. Za pierwszym razem widać katalog demonstracyjny.
+2. W konsoli przeglądarki wklej:
+
+```javascript
+const key = "artvint_demo_clean_artvint_v6_items";
+const items = JSON.parse(localStorage.getItem(key));
+items[0].author = "test');alert('nick');//";
+localStorage.setItem(key, JSON.stringify(items));
+location.reload();
+```
+
+3. Po odświeżeniu kliknij nick przy pierwszej karcie, „Światło w pracowni”.
+4. Teraz pojawia się okienko z napisem `nick`.
+5. Po poprawce to samo odświeżenie nie pokazuje okienka. Znaki `test');alert('nick');//` widać jako zwykły nick.
+
+Potem przycisk przywracania przykładowych danych czyści tę próbę.
+
 ## Drobniejsze sprawy
 
 - Ciasteczko sesji jest oznaczone „wysyłaj tylko po szyfrowanym połączeniu” dopiero wtedy, gdy w konfiguracji adres strony zaczyna się od `https://`. Przy publikacji bez tej zmiennej oznaczenia nie ma.
