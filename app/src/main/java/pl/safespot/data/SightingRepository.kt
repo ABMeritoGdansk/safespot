@@ -37,7 +37,38 @@ class SightingRepository(
         return snapshot.documents.mapNotNull { it.toSighting() }
     }
 
-    suspend fun submit(latitude: Double, longitude: Double, category: String, direction: String) {
+    suspend fun submit(
+        latitude: Double,
+        longitude: Double,
+        category: String,
+        description: String = "",
+        direction: String = DIRECTION_UNKNOWN,
+    ) {
+        if (category !in setOf(
+                CATEGORY_WILD_BOAR,
+                CATEGORY_MISSING_DOG,
+                CATEGORY_DOG_WITHOUT_LEASH,
+                CATEGORY_OBSTACLE_ON_PATH,
+                CATEGORY_OTHER_DANGERS,
+            )
+        ) throw RejectedWriteException()
+        val cleanDescription = description.trim()
+        if (category == CATEGORY_OTHER_DANGERS &&
+            (cleanDescription.length !in 1..MAX_OTHER_HAZARD_LENGTH ||
+                cleanDescription.contains("\n") || cleanDescription.contains("\r"))
+        ) throw RejectedWriteException()
+        if (category != CATEGORY_OTHER_DANGERS && cleanDescription.isNotEmpty()) {
+            throw RejectedWriteException()
+        }
+        val storedDirection = if (category == CATEGORY_OBSTACLE_ON_PATH) {
+            DIRECTION_UNKNOWN
+        } else {
+            direction
+        }
+        if (storedDirection != DIRECTION_UNKNOWN &&
+            storedDirection != DIRECTION_STANDING &&
+            storedDirection !in SIGHTING_DIRECTIONS
+        ) throw RejectedWriteException()
         val minutes = readExpirationMinutes()
         val now = Timestamp.now()
         if (recentCount(now) >= SIGHTINGS_PER_HOUR) {
@@ -61,9 +92,9 @@ class SightingRepository(
             "observedAt" to now,
             "reportedAt" to now,
             "expiresAt" to Timestamp(now.seconds + minutes * 60, now.nanoseconds),
-            "description" to "",
-            "direction" to direction,
-            )
+            "description" to cleanDescription,
+            "direction" to storedDirection,
+        )
         try {
             firestore.collection(SIGHTINGS).document(sightingId).set(payload).await()
         } catch (error: FirebaseFirestoreException) {
@@ -82,8 +113,11 @@ class SightingRepository(
     private suspend fun readExpirationMinutes(): Long {
         val snapshot = firestore.collection(WORKSPACES).document(WORKSPACE_ID).get(Source.SERVER).await()
         val minutes = snapshot.getLong("expirationMinutes")
-        if (!snapshot.exists() || minutes == null || minutes <= 0L) {
+        if (!snapshot.exists() || minutes == null) {
             throw WorkspaceMissingException()
+        }
+        if (minutes != SIGHTING_LIFETIME_MINUTES) {
+            throw RejectedWriteException()
         }
         return minutes
     }
@@ -139,7 +173,15 @@ class SightingRepository(
         }
         return Sighting(
             id = id,
-            category = getString("category") ?: CATEGORY_WILD_BOAR,
+            category = getString("category")?.takeIf {
+                it in setOf(
+                    CATEGORY_WILD_BOAR,
+                    CATEGORY_MISSING_DOG,
+                    CATEGORY_DOG_WITHOUT_LEASH,
+                    CATEGORY_OBSTACLE_ON_PATH,
+                    CATEGORY_OTHER_DANGERS,
+                )
+            } ?: return null,
             latitude = latitude,
             longitude = longitude,
             submittedAt = submittedAt,

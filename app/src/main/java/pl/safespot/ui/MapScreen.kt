@@ -12,6 +12,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -36,6 +37,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SnackbarHost
@@ -88,12 +90,16 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import pl.safespot.R
 import pl.safespot.data.CATEGORY_WILD_BOAR
+import pl.safespot.data.MAX_OTHER_HAZARD_LENGTH
+import pl.safespot.data.CATEGORY_MISSING_DOG
+import pl.safespot.data.CATEGORY_DOG_WITHOUT_LEASH
+import pl.safespot.data.CATEGORY_OBSTACLE_ON_PATH
+import pl.safespot.data.CATEGORY_OTHER_DANGERS
 import pl.safespot.data.GeoPoint
 import pl.safespot.data.Sighting
 import pl.safespot.data.categoryLabel
 import pl.safespot.data.formatSubmitted
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import pl.safespot.data.DIRECTION_STANDING
 import pl.safespot.data.DIRECTION_UNKNOWN
 import pl.safespot.data.directionLabel
@@ -177,25 +183,55 @@ fun MapScreen(viewModel: MapViewModel, onInfo: () -> Unit) {
     val shown = state.sightings.filter { it.category in state.visibleCategories }
     val boundaryJson = remember { boundaryGeoJson(viewModel.boundary.points) }
     val here = state.userLocation
-    val chosen = state.selectedCategory
-    val boarPoints = buildList {
-        if (CATEGORY_WILD_BOAR in state.visibleCategories) {
-            shown.forEach { sighting ->
-                if (sighting.category == CATEGORY_WILD_BOAR) {
-                    add(AreaPoint(sighting.latitude, sighting.longitude))
-                }
-            }
+    val chosen = state.selectedCategory.takeIf { state.sheet == AppSheet.Add }
+    fun pointsFor(category: String): List<AreaPoint> = buildList {
+        shown.filter { it.category == category }.forEach {
+            add(AreaPoint(it.latitude, it.longitude))
         }
-        if (here != null && chosen == CATEGORY_WILD_BOAR) {
+        if (here != null && chosen == category) {
             add(AreaPoint(here.latitude, here.longitude))
         }
     }
-    val areaJson = unionAreaGeoJson(boarPoints)
-    val markerJson = pointsGeoJson(
-        shown.map { sighting ->
-            sighting.id to AreaPoint(sighting.latitude, sighting.longitude)
-        },
-    )
+    val boarAreas = remember(shown, here, chosen, state.visibleCategories) {
+        unionAreaGeoJson(pointsFor(CATEGORY_WILD_BOAR))
+    }
+    val missingDogAreas = remember(shown, here, chosen, state.visibleCategories) {
+        unionAreaGeoJson(pointsFor(CATEGORY_MISSING_DOG))
+    }
+    val unleashedAreas = remember(shown, here, chosen, state.visibleCategories) {
+        unionAreaGeoJson(pointsFor(CATEGORY_DOG_WITHOUT_LEASH))
+    }
+    val obstacleAreas = remember(shown, here, chosen, state.visibleCategories) {
+        unionAreaGeoJson(pointsFor(CATEGORY_OBSTACLE_ON_PATH))
+    }
+    val otherAreas = remember(shown, here, chosen, state.visibleCategories) {
+        unionAreaGeoJson(pointsFor(CATEGORY_OTHER_DANGERS))
+    }
+    val boarMarkers = remember(shown) {
+        pointsGeoJson(shown.filter { it.category == CATEGORY_WILD_BOAR }.map {
+            it.id to AreaPoint(it.latitude, it.longitude)
+        })
+    }
+    val missingDogMarkers = remember(shown) {
+        pointsGeoJson(shown.filter { it.category == CATEGORY_MISSING_DOG }.map {
+            it.id to AreaPoint(it.latitude, it.longitude)
+        })
+    }
+    val unleashedMarkers = remember(shown) {
+        pointsGeoJson(shown.filter { it.category == CATEGORY_DOG_WITHOUT_LEASH }.map {
+            it.id to AreaPoint(it.latitude, it.longitude)
+        })
+    }
+    val obstacleMarkers = remember(shown) {
+        pointsGeoJson(shown.filter { it.category == CATEGORY_OBSTACLE_ON_PATH }.map {
+            it.id to AreaPoint(it.latitude, it.longitude)
+        })
+    }
+    val otherMarkers = remember(shown) {
+        pointsGeoJson(shown.filter { it.category == CATEGORY_OTHER_DANGERS }.map {
+            it.id to AreaPoint(it.latitude, it.longitude)
+        })
+    }
     val userJson = if (here == null) {
         pointsGeoJson(emptyList())
     } else {
@@ -222,34 +258,72 @@ fun MapScreen(viewModel: MapViewModel, onInfo: () -> Unit) {
             color = const(Color(0xFF1B5E20)),
             width = const(2.dp),
         )
-        val areas = rememberGeoJsonSource(GeoJsonData.JsonString(areaJson))
-        FillLayer(
-            id = "boar-area",
-            source = areas,
-            color = const(Color(0xFFE65100)),
-            opacity = const(0.28f),
-        )
-        LineLayer(
-            id = "boar-area-line",
-            source = areas,
-            color = const(Color(0xFFE65100)),
-            width = const(2.dp),
-        )
-        val markers = rememberGeoJsonSource(GeoJsonData.JsonString(markerJson))
+        val boarAreaSource = rememberGeoJsonSource(GeoJsonData.JsonString(boarAreas))
+        FillLayer(id = "boar-area", source = boarAreaSource, color = const(Color(0xFFE65100)), opacity = const(0.20f))
+        LineLayer(id = "boar-area-line", source = boarAreaSource, color = const(Color(0xFFE65100)), width = const(2.dp))
+        val boarMarkerSource = rememberGeoJsonSource(GeoJsonData.JsonString(boarMarkers))
         CircleLayer(
-            id = "sightings",
-            source = markers,
-            color = const(Color(0xFFE65100)),
-            radius = const(8.dp),
-            strokeColor = const(Color.White),
-            strokeWidth = const(2.dp),
-            hitPadding = 12.dp,
-            onClick = { features ->
+            id = "boar-markers", source = boarMarkerSource, color = const(Color(0xFFE65100)),
+            radius = const(8.dp), strokeColor = const(Color.White), strokeWidth = const(2.dp),
+            hitPadding = 12.dp, onClick = { features ->
                 val id = (features.firstOrNull()?.properties?.get("id") as? JsonPrimitive)?.contentOrNull
-                val sighting = shown.find { it.id == id }
-                if (sighting != null) {
-                    viewModel.openSighting(sighting)
-                }
+                shown.find { it.id == id }?.let(viewModel::openSighting)
+                ClickResult.Consume
+            },
+        )
+
+        val missingAreaSource = rememberGeoJsonSource(GeoJsonData.JsonString(missingDogAreas))
+        FillLayer(id = "missing-area", source = missingAreaSource, color = const(Color(0xFF1565C0)), opacity = const(0.20f))
+        LineLayer(id = "missing-area-line", source = missingAreaSource, color = const(Color(0xFF1565C0)), width = const(2.dp))
+        val missingMarkerSource = rememberGeoJsonSource(GeoJsonData.JsonString(missingDogMarkers))
+        CircleLayer(
+            id = "missing-markers", source = missingMarkerSource, color = const(Color(0xFF1565C0)),
+            radius = const(8.dp), strokeColor = const(Color.White), strokeWidth = const(2.dp),
+            hitPadding = 12.dp, onClick = { features ->
+                val id = (features.firstOrNull()?.properties?.get("id") as? JsonPrimitive)?.contentOrNull
+                shown.find { it.id == id }?.let(viewModel::openSighting)
+                ClickResult.Consume
+            },
+        )
+
+        val unleashedAreaSource = rememberGeoJsonSource(GeoJsonData.JsonString(unleashedAreas))
+        FillLayer(id = "unleashed-area", source = unleashedAreaSource, color = const(Color(0xFFF9A825)), opacity = const(0.20f))
+        LineLayer(id = "unleashed-area-line", source = unleashedAreaSource, color = const(Color(0xFFF9A825)), width = const(2.dp))
+        val unleashedMarkerSource = rememberGeoJsonSource(GeoJsonData.JsonString(unleashedMarkers))
+        CircleLayer(
+            id = "unleashed-markers", source = unleashedMarkerSource, color = const(Color(0xFFF9A825)),
+            radius = const(8.dp), strokeColor = const(Color.White), strokeWidth = const(2.dp),
+            hitPadding = 12.dp, onClick = { features ->
+                val id = (features.firstOrNull()?.properties?.get("id") as? JsonPrimitive)?.contentOrNull
+                shown.find { it.id == id }?.let(viewModel::openSighting)
+                ClickResult.Consume
+            },
+        )
+
+        val obstacleAreaSource = rememberGeoJsonSource(GeoJsonData.JsonString(obstacleAreas))
+        FillLayer(id = "obstacle-area", source = obstacleAreaSource, color = const(Color(0xFF6A1B9A)), opacity = const(0.20f))
+        LineLayer(id = "obstacle-area-line", source = obstacleAreaSource, color = const(Color(0xFF6A1B9A)), width = const(2.dp))
+        val obstacleMarkerSource = rememberGeoJsonSource(GeoJsonData.JsonString(obstacleMarkers))
+        CircleLayer(
+            id = "obstacle-markers", source = obstacleMarkerSource, color = const(Color(0xFF6A1B9A)),
+            radius = const(8.dp), strokeColor = const(Color.White), strokeWidth = const(2.dp),
+            hitPadding = 12.dp, onClick = { features ->
+                val id = (features.firstOrNull()?.properties?.get("id") as? JsonPrimitive)?.contentOrNull
+                shown.find { it.id == id }?.let(viewModel::openSighting)
+                ClickResult.Consume
+            },
+        )
+
+        val otherAreaSource = rememberGeoJsonSource(GeoJsonData.JsonString(otherAreas))
+        FillLayer(id = "other-area", source = otherAreaSource, color = const(Color(0xFFC62828)), opacity = const(0.20f))
+        LineLayer(id = "other-area-line", source = otherAreaSource, color = const(Color(0xFFC62828)), width = const(2.dp))
+        val otherMarkerSource = rememberGeoJsonSource(GeoJsonData.JsonString(otherMarkers))
+        CircleLayer(
+            id = "other-markers", source = otherMarkerSource, color = const(Color(0xFFC62828)),
+            radius = const(8.dp), strokeColor = const(Color.White), strokeWidth = const(2.dp),
+            hitPadding = 12.dp, onClick = { features ->
+                val id = (features.firstOrNull()?.properties?.get("id") as? JsonPrimitive)?.contentOrNull
+                shown.find { it.id == id }?.let(viewModel::openSighting)
                 ClickResult.Consume
             },
         )
@@ -376,12 +450,25 @@ fun MapScreen(viewModel: MapViewModel, onInfo: () -> Unit) {
                 AppSheet.Types -> TypesSheet(
                     boar = CATEGORY_WILD_BOAR in state.visibleCategories,
                     onBoar = { viewModel.setCategoryVisible(CATEGORY_WILD_BOAR, it) },
+                    missingDog = CATEGORY_MISSING_DOG in state.visibleCategories,
+                    onMissingDog = { viewModel.setCategoryVisible(CATEGORY_MISSING_DOG, it) },
+                    unleashedDog = CATEGORY_DOG_WITHOUT_LEASH in state.visibleCategories,
+                    onUnleashedDog = { viewModel.setCategoryVisible(CATEGORY_DOG_WITHOUT_LEASH, it) },
+                    obstacle = CATEGORY_OBSTACLE_ON_PATH in state.visibleCategories,
+                    onObstacle = { viewModel.setCategoryVisible(CATEGORY_OBSTACLE_ON_PATH, it) },
+                    other = CATEGORY_OTHER_DANGERS in state.visibleCategories,
+                    onOther = { viewModel.setCategoryVisible(CATEGORY_OTHER_DANGERS, it) },
                 )
                 AppSheet.Add -> ReportBar(
-                    selected = state.selectedCategory,
+                    selected = state.selectedCategory ?: CATEGORY_WILD_BOAR,
+                    description = state.description,
                     selectedDirection = state.selectedDirection,
-                    canSend = state.selectedCategory != null && state.userLocation != null && !state.submitting,
+                    canSend = state.selectedCategory != null &&
+                        state.userLocation != null && !state.submitting &&
+                        (state.selectedCategory != CATEGORY_OTHER_DANGERS ||
+                            state.description.trim().length in 1..MAX_OTHER_HAZARD_LENGTH),
                     onSelect = viewModel::selectCategory,
+                    onDescriptionChange = viewModel::setDescription,
                     onSelectDirection = viewModel::selectDirection,
                     onSend = viewModel::submit,
                 )
@@ -585,11 +672,23 @@ private fun formatRadius(meters: Int): String {
 private fun TypesSheet(
     boar: Boolean,
     onBoar: (Boolean) -> Unit,
+    missingDog: Boolean,
+    onMissingDog: (Boolean) -> Unit,
+    unleashedDog: Boolean,
+    onUnleashedDog: (Boolean) -> Unit,
+    obstacle: Boolean,
+    onObstacle: (Boolean) -> Unit,
+    other: Boolean,
+    onOther: (Boolean) -> Unit,
 ) {
     SheetColumn {
         Text(stringResource(R.string.my_types_title), style = MaterialTheme.typography.titleLarge)
         Text(stringResource(R.string.my_types_body))
         TypeRow(stringResource(R.string.category_boar), boar, onBoar)
+        TypeRow(stringResource(R.string.category_missing_dog), missingDog, onMissingDog)
+        TypeRow(stringResource(R.string.category_dog_without_leash), unleashedDog, onUnleashedDog)
+        TypeRow(stringResource(R.string.category_obstacle), obstacle, onObstacle)
+        TypeRow(stringResource(R.string.category_other), other, onOther)
         ComingCategories()
     }
 }
@@ -641,10 +740,12 @@ private fun Disclaimer() {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ReportBar(
-    selected: String?,
+    selected: String,
+    description: String,
     selectedDirection: String,
     canSend: Boolean,
     onSelect: (String) -> Unit,
+    onDescriptionChange: (String) -> Unit,
     onSelectDirection: (String) -> Unit,
     onSend: () -> Unit,
 ) {
@@ -654,26 +755,60 @@ private fun ReportBar(
     ) {
         Text(stringResource(R.string.add_report), style = MaterialTheme.typography.titleLarge)
         Text(stringResource(R.string.choose_type))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(
                 selected = selected == CATEGORY_WILD_BOAR,
                 onClick = { onSelect(CATEGORY_WILD_BOAR) },
                 label = { Text(stringResource(R.string.category_boar)) },
             )
+            FilterChip(
+                selected = selected == CATEGORY_MISSING_DOG,
+                onClick = { onSelect(CATEGORY_MISSING_DOG) },
+                label = { Text(stringResource(R.string.category_missing_dog)) },
+            )
+            FilterChip(
+                selected = selected == CATEGORY_DOG_WITHOUT_LEASH,
+                onClick = { onSelect(CATEGORY_DOG_WITHOUT_LEASH) },
+                label = { Text(stringResource(R.string.category_dog_without_leash)) },
+            )
+            FilterChip(
+                selected = selected == CATEGORY_OBSTACLE_ON_PATH,
+                onClick = { onSelect(CATEGORY_OBSTACLE_ON_PATH) },
+                label = { Text(stringResource(R.string.category_obstacle)) },
+            )
+            FilterChip(
+                selected = selected == CATEGORY_OTHER_DANGERS,
+                onClick = { onSelect(CATEGORY_OTHER_DANGERS) },
+                label = { Text(stringResource(R.string.category_other)) },
+            )
+        }
+        if (selected == CATEGORY_OTHER_DANGERS) {
+            OutlinedTextField(
+                value = description,
+                onValueChange = { onDescriptionChange(it.take(MAX_OTHER_HAZARD_LENGTH)) },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text(stringResource(R.string.other_hazard_label)) },
+                placeholder = { Text(stringResource(R.string.other_hazard_hint)) },
+                supportingText = { Text(stringResource(R.string.other_hazard_count, description.length)) },
+                singleLine = true,
+                isError = description.trim().isEmpty(),
+            )
         }
         ComingCategories()
-        Text(stringResource(R.string.direction_question), style = MaterialTheme.typography.titleMedium)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            DirectionChip(R.string.direction_n, "N", selectedDirection, onSelectDirection)
-            DirectionChip(R.string.direction_ne, "NE", selectedDirection, onSelectDirection)
-            DirectionChip(R.string.direction_e, "E", selectedDirection, onSelectDirection)
-            DirectionChip(R.string.direction_se, "SE", selectedDirection, onSelectDirection)
-            DirectionChip(R.string.direction_s, "S", selectedDirection, onSelectDirection)
-            DirectionChip(R.string.direction_sw, "SW", selectedDirection, onSelectDirection)
-            DirectionChip(R.string.direction_w, "W", selectedDirection, onSelectDirection)
-            DirectionChip(R.string.direction_nw, "NW", selectedDirection, onSelectDirection)
-            DirectionChip(R.string.direction_standing, DIRECTION_STANDING, selectedDirection, onSelectDirection)
-            DirectionChip(R.string.direction_unknown, DIRECTION_UNKNOWN, selectedDirection, onSelectDirection)
+        if (selected != CATEGORY_OBSTACLE_ON_PATH) {
+            Text(stringResource(R.string.direction_question), style = MaterialTheme.typography.titleMedium)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                DirectionChip(R.string.direction_n, "N", selectedDirection, onSelectDirection)
+                DirectionChip(R.string.direction_ne, "NE", selectedDirection, onSelectDirection)
+                DirectionChip(R.string.direction_e, "E", selectedDirection, onSelectDirection)
+                DirectionChip(R.string.direction_se, "SE", selectedDirection, onSelectDirection)
+                DirectionChip(R.string.direction_s, "S", selectedDirection, onSelectDirection)
+                DirectionChip(R.string.direction_sw, "SW", selectedDirection, onSelectDirection)
+                DirectionChip(R.string.direction_w, "W", selectedDirection, onSelectDirection)
+                DirectionChip(R.string.direction_nw, "NW", selectedDirection, onSelectDirection)
+                DirectionChip(R.string.direction_standing, DIRECTION_STANDING, selectedDirection, onSelectDirection)
+                DirectionChip(R.string.direction_unknown, DIRECTION_UNKNOWN, selectedDirection, onSelectDirection)
+            }
         }
         Text(stringResource(R.string.report_place), style = MaterialTheme.typography.bodySmall)
         Button(onClick = onSend, enabled = canSend) {
