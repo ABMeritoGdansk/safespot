@@ -14,6 +14,10 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Platforma Androida 37
+        run: sdkmanager --install "platforms;android-37"
       - name: Konfiguracja Firebase tylko do kompilacji
         run: |
           cat > app/google-services.json <<'EOF'
