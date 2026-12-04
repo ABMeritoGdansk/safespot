@@ -8,7 +8,6 @@ import java.util.TimeZone
 const val WORKSPACE_ID = "dziki-w-gdansku"
 const val CATEGORY_WILD_BOAR = "WILD_BOAR"
 const val AREA_RADIUS_METERS = 50.0
-const val MAX_DESCRIPTION_LENGTH = 280
 const val SIGHTINGS_PER_HOUR = 5
 const val WINDOW_MILLIS = 60L * 60L * 1000L
 

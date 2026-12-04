@@ -14,11 +14,7 @@
     <string name="choose_type">Wybierz typ zgłoszenia</string>
     <string name="add">Dodaj</string>
     <string name="report_place">Miejsce zgłoszenia to Twoja bieżąca lokalizacja.</string>
-    <string name="pick_place">Wskaż miejsce na mapie.</string>
     <string name="outside">To miejsce jest poza granicą Gdańska.</string>
-    <string name="description_hint">Krótki opis (opcjonalnie)</string>
-    <string name="send">Wyślij</string>
-    <string name="cancel">Anuluj</string>
     <string name="refresh">Odśwież</string>
     <string name="my_location">Moja lokalizacja</string>
     <string name="location_denied">Bez zgody na lokalizację mapa pokazuje cały Gdańsk.</string>
@@ -33,7 +29,6 @@
     <string name="map_failed">Nie udało się wczytać mapy. Sprawdź połączenie.</string>
     <string name="network">Nie udało się pobrać zgłoszeń. Sprawdź połączenie.</string>
     <string name="saved">Zgłoszenie jest na mapie.</string>
-    <string name="description_too_long">Opis może mieć najwyżej 280 znaków.</string>
     <string name="close">Zamknij</string>
     <string name="profile">Profil</string>
     <string name="profile_body">Aplikacja działa bez konta. Zgłoszenie nie zapisuje imienia, adresu e-mail ani telefonu.</string>

@@ -3,7 +3,7 @@
 ## Metryka
 
 - ID: SS-AUD-006
-- Stan: planowany
+- Stan: aktywny
 - Waga w raporcie: drobny
 - Zgłoszenie: https://github.com/ABMeritoGdansk/safespot/issues/22
 
@@ -14,3 +14,12 @@ Z kodu schodzą napisy i stała, których żaden plik aplikacji nie czyta: `MAX_
 ## Gotowe, gdy
 
 `./gradlew :app:testDebugUnitTest --tests pl.safespot.data.UnusedCopyTest` z katalogu `safespot/` kończy się kodem 0.
+
+## Przebieg
+
+- 4.12.2026: bilet wzięty po odbiorze SS-AUD-005.
+- 4.12.2026: [recenzja](SS-AUD-006-recenzja.md). Kodu w tym kroku nie zmieniano.
+
+## Sprawdzenie
+
+4.12.2026, z katalogu `safespot/`, polecenie z warunku „gotowe, gdy”. Kod wyjścia 0.
