@@ -3,7 +3,7 @@
 ## Metryka
 
 - ID: SS-AUD-003
-- Stan: aktywny
+- Stan: zrobione (odebrane przez Anię 4.12.2026)
 - Waga w raporcie: ważny
 - Zgłoszenie: https://github.com/ABMeritoGdansk/safespot/issues/19
 
@@ -23,3 +23,5 @@
 ## Sprawdzenie
 
 4.12.2026, z katalogu `safespot/`, polecenie z warunku „gotowe, gdy”. Kod wyjścia 0. `BUILD SUCCESSFUL`.
+
+4.12.2026 Ania odebrała bilet i kazała wziąć następny.
