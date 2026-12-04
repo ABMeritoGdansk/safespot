@@ -65,7 +65,15 @@ Potem przycisk przywracania przykładowych danych czyści tę próbę.
 - Klucz do punktów DPD jest doklejany do adresu zapytania. W tym pliku adres nie jest wypisywany, ale adres z kluczem może zostać w cudzym zapisie połączenia.
 - Plik `script.js` to starsza wersja strony. Serwer go nie wysyła. Łatwo poprawiać nie ten plik, który widzi użytkownik.
 - W teście `server.test.mjs` jest hasło administratora testowego. To nie jest hasło z pliku `.env`, ale repozytorium jest publiczne, więc hasło z testu też.
-- Testy są w repozytorium, ale nic ich nie uruchamia przy wysłaniu zmiany. Tego przeglądu ich nie odpalałam, więc nie wiem, czy dziś przechodzą.
+- Testy są w repozytorium, ale nic ich nie uruchamia przy wysłaniu zmiany. Uruchomione ręcznie 4 grudnia 2026: 8 testów, wszystkie przeszły.
+
+## Widok na telefonie
+
+Tego dnia serwer wstał na `http://127.0.0.1:3000`. Stronę otworzyłam w oknie 390 × 844 px i 320 × 700 px.
+
+Na obu szerokościach strona nie wychodzi w bok. Karty katalogu stoją jedna pod drugą. Cena, tytuł i „Kup teraz” mieszczą się w karcie. Szczegóły „Światło w pracowni” otwierają się na cały ekran. Opis się zawija. Przyciski „Kup teraz”, „Negocjuj”, „Czat z twórcą” i „Zamów na wymiar” są widoczne i nie urywają się na krawędzi. Napis „Przymierz na ścianie” łamie się na dwie linie wewnątrz przycisku. Przy 320 px plakietka „Zweryfikowane” schodzi do następnej linii i nadal jest w całości.
+
+Pierwszy ekran katalogu zajmują filtry. Pierwsza praca zaczyna się dopiero pod nimi.
 
 ## Czego nie znalazłam
 
@@ -77,8 +85,8 @@ Hasło prawdziwego konta na serwerze jest skracane, nie leży w bazie otwartym t
 
 Nie ma wywołania modelu językowego. Napis o przymierzeniu pracy na ścianie jest zwykłym elementem strony.
 
-Biblioteka `fast-xml-parser` jest w wersji 5.12.1 i tego dnia rejestr npm podaje tę samą. `nodemailer` w projekcie to 10.6.0, a rejestr podaje 10.6.3. Nie sprawdzałam, czy ta różnica ma znaną podatność.
+Biblioteka `fast-xml-parser` jest w wersji 5.12.1 i tego dnia rejestr npm podaje tę samą. `nodemailer` w projekcie to 10.6.0, a rejestr podaje 10.6.3. Przy instalacji `npm` zgłosił 0 znanych podatności w tych pakietach.
 
 ## Czego nie robiłam
 
-Nie uruchamiałam serwera, testów ani przeglądarki. Nie czytałam treści dwóch plików Word poza tym, że to dokumenty Word.
+Nie czytałam treści dwóch plików Word poza tym, że to dokumenty Word.
