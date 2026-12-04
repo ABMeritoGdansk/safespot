@@ -92,6 +92,11 @@ import pl.safespot.data.GeoPoint
 import pl.safespot.data.Sighting
 import pl.safespot.data.categoryLabel
 import pl.safespot.data.formatSubmitted
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import pl.safespot.data.DIRECTION_STANDING
+import pl.safespot.data.DIRECTION_UNKNOWN
+import pl.safespot.data.directionLabel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -196,6 +201,7 @@ fun MapScreen(viewModel: MapViewModel, onInfo: () -> Unit) {
     } else {
         pointsGeoJson(listOf("user" to AreaPoint(here.latitude, here.longitude)))
     }
+    val arrowsJson = directionArrowsJson(shown)
     val mapState = rememberMapState(
         baseStyle = BaseStyle.Uri(OPENFREEMAP_LIBERTY),
         initialCameraPosition = CameraPosition(
@@ -246,6 +252,13 @@ fun MapScreen(viewModel: MapViewModel, onInfo: () -> Unit) {
                 }
                 ClickResult.Consume
             },
+        )
+        val arrows = rememberGeoJsonSource(GeoJsonData.JsonString(arrowsJson))
+        LineLayer(
+            id = "direction-arrows",
+            source = arrows,
+            color = const(Color(0xFFB26A00)),
+            width = const(3.dp),
         )
         val user = rememberGeoJsonSource(GeoJsonData.JsonString(userJson))
         CircleLayer(
@@ -366,8 +379,10 @@ fun MapScreen(viewModel: MapViewModel, onInfo: () -> Unit) {
                 )
                 AppSheet.Add -> ReportBar(
                     selected = state.selectedCategory,
+                    selectedDirection = state.selectedDirection,
                     canSend = state.selectedCategory != null && state.userLocation != null && !state.submitting,
                     onSelect = viewModel::selectCategory,
+                    onSelectDirection = viewModel::selectDirection,
                     onSend = viewModel::submit,
                 )
                 AppSheet.Settings -> SettingsSheet(onRefresh = viewModel::refresh)
@@ -623,11 +638,14 @@ private fun Disclaimer() {
     )
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ReportBar(
     selected: String?,
+    selectedDirection: String,
     canSend: Boolean,
     onSelect: (String) -> Unit,
+    onSelectDirection: (String) -> Unit,
     onSend: () -> Unit,
 ) {
     Column(
@@ -644,11 +662,38 @@ private fun ReportBar(
             )
         }
         ComingCategories()
+        Text(stringResource(R.string.direction_question), style = MaterialTheme.typography.titleMedium)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            DirectionChip(R.string.direction_n, "N", selectedDirection, onSelectDirection)
+            DirectionChip(R.string.direction_ne, "NE", selectedDirection, onSelectDirection)
+            DirectionChip(R.string.direction_e, "E", selectedDirection, onSelectDirection)
+            DirectionChip(R.string.direction_se, "SE", selectedDirection, onSelectDirection)
+            DirectionChip(R.string.direction_s, "S", selectedDirection, onSelectDirection)
+            DirectionChip(R.string.direction_sw, "SW", selectedDirection, onSelectDirection)
+            DirectionChip(R.string.direction_w, "W", selectedDirection, onSelectDirection)
+            DirectionChip(R.string.direction_nw, "NW", selectedDirection, onSelectDirection)
+            DirectionChip(R.string.direction_standing, DIRECTION_STANDING, selectedDirection, onSelectDirection)
+            DirectionChip(R.string.direction_unknown, DIRECTION_UNKNOWN, selectedDirection, onSelectDirection)
+        }
         Text(stringResource(R.string.report_place), style = MaterialTheme.typography.bodySmall)
         Button(onClick = onSend, enabled = canSend) {
             Text(stringResource(R.string.add))
         }
     }
+}
+
+@Composable
+private fun DirectionChip(
+    labelRes: Int,
+    value: String,
+    selected: String,
+    onSelect: (String) -> Unit,
+) {
+    FilterChip(
+        selected = selected == value,
+        onClick = { onSelect(value) },
+        label = { Text(stringResource(labelRes)) },
+    )
 }
 
 @Composable
@@ -674,6 +719,83 @@ private const val GDANSK_LATITUDE = 54.37
 private const val GDANSK_LONGITUDE = 18.65
 private const val CITY_ZOOM = 10.5
 private const val USER_ZOOM = 15.0
+private const val ARROW_LENGTH_METERS = 80.0
+
+// AC: UNKNOWN i STANDING_STILL nie mają strzałki.
+private fun directionArrowsJson(sightings: List<Sighting>): String {
+    val features = sightings.flatMap { sighting ->
+        val bearing = when (sighting.direction) {
+            "N" -> 0.0
+            "NE" -> Math.PI / 4
+            "E" -> Math.PI / 2
+            "SE" -> 3 * Math.PI / 4
+            "S" -> Math.PI
+            "SW" -> 5 * Math.PI / 4
+            "W" -> 3 * Math.PI / 2
+            "NW" -> 7 * Math.PI / 4
+            else -> return@flatMap emptyList()
+        }
+
+        val startLon = sighting.longitude
+        val startLat = sighting.latitude
+
+        fun offset(
+            lon: Double,
+            lat: Double,
+            angle: Double,
+            distance: Double
+        ): Pair<Double, Double> {
+            val latRad = Math.toRadians(lat)
+            val dLat = distance * Math.cos(angle) / 111_320.0
+            val dLon = distance * Math.sin(angle) /
+                    (111_320.0 * Math.cos(latRad))
+
+            return Pair(lon + dLon, lat + dLat)
+        }
+
+        // Koniec strzałki
+        val (tipLon, tipLat) = offset(
+            startLon, startLat, bearing, ARROW_LENGTH_METERS
+        )
+
+        // Podstawa grotu
+        val headLength = ARROW_LENGTH_METERS * 0.15
+        val headWidth = ARROW_LENGTH_METERS * 0.06
+
+        val (baseLon, baseLat) = offset(
+            startLon,
+            startLat,
+            bearing,
+            ARROW_LENGTH_METERS - headLength
+        )
+
+        // Ramiona grotu
+        val (leftLon, leftLat) = offset(
+            baseLon, baseLat, bearing - Math.PI / 2, headWidth
+        )
+
+        val (rightLon, rightLat) = offset(
+            baseLon, baseLat, bearing + Math.PI / 2, headWidth
+        )
+
+        val from = "[${fmt(startLon)},${fmt(startLat)}]"
+        val tip = "[${fmt(tipLon)},${fmt(tipLat)}]"
+        val left = "[${fmt(leftLon)},${fmt(leftLat)}]"
+        val right = "[${fmt(rightLon)},${fmt(rightLat)}]"
+
+        listOf(
+            // Główna linia
+            """{"type":"Feature","geometry":{"type":"LineString","coordinates":[$from,$tip]},"properties":{}}""",
+
+            // Grot strzałki
+            """{"type":"Feature","geometry":{"type":"LineString","coordinates":[$left,$tip,$right]},"properties":{}}"""
+        )
+    }
+
+    return """{"type":"FeatureCollection","features":[${features.joinToString(",")}]}"""
+}
+
+private fun fmt(value: Double): String = String.format(Locale.US, "%.6f", value)
 
 @Composable
 private fun DetailsCard(sighting: Sighting, onClose: () -> Unit) {
@@ -688,8 +810,9 @@ private fun DetailsCard(sighting: Sighting, onClose: () -> Unit) {
             Text(stringResource(R.string.time_label) + ": " + formatSubmitted(sighting.submittedAt))
             Text(
                 stringResource(R.string.place_label) + ": " +
-                    "%.5f, %.5f".format(sighting.latitude, sighting.longitude),
+                        "%.5f, %.5f".format(sighting.latitude, sighting.longitude),
             )
+            Text(stringResource(R.string.direction_label) + ": " + directionLabel(sighting.direction))
             if (sighting.description.isNotBlank()) {
                 Text(sighting.description)
             }

@@ -37,7 +37,7 @@ class SightingRepository(
         return snapshot.documents.mapNotNull { it.toSighting() }
     }
 
-    suspend fun submit(latitude: Double, longitude: Double, category: String) {
+    suspend fun submit(latitude: Double, longitude: Double, category: String, direction: String) {
         val minutes = readExpirationMinutes()
         val now = Timestamp.now()
         if (recentCount(now) >= SIGHTINGS_PER_HOUR) {
@@ -62,7 +62,8 @@ class SightingRepository(
             "reportedAt" to now,
             "expiresAt" to Timestamp(now.seconds + minutes * 60, now.nanoseconds),
             "description" to "",
-        )
+            "direction" to direction,
+            )
         try {
             firestore.collection(SIGHTINGS).document(sightingId).set(payload).await()
         } catch (error: FirebaseFirestoreException) {
@@ -144,6 +145,7 @@ class SightingRepository(
             submittedAt = submittedAt,
             expiresAt = expiresAt,
             description = getString("description").orEmpty(),
+            direction = getString("direction") ?: DIRECTION_UNKNOWN,
         )
     }
 

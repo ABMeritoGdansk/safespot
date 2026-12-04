@@ -52,4 +52,16 @@
     <string name="add_report">Dodaj zgłoszenie</string>
     <string name="empty_filter">W wybranych typach nie ma aktywnych zgłoszeń. To nie znaczy, że teren jest bezpieczny.</string>
     <string name="empty_no_type">Żaden typ nie jest zaznaczony, więc mapa nie pokazuje zgłoszeń.</string>
+    <string name="direction_question">W którą stronę zwierzę poszło?</string>
+    <string name="direction_label">Kierunek</string>
+    <string name="direction_n">Północ</string>
+    <string name="direction_ne">Płn. wschód</string>
+    <string name="direction_e">Wschód</string>
+    <string name="direction_se">Płd. wschód</string>
+    <string name="direction_s">Południe</string>
+    <string name="direction_sw">Płd. zachód</string>
+    <string name="direction_w">Zachód</string>
+    <string name="direction_nw">Płn. zachód</string>
+    <string name="direction_standing">Stoi w miejscu</string>
+    <string name="direction_unknown">Nie wiem</string>
 </resources>

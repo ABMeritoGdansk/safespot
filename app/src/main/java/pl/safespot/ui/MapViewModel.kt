@@ -22,6 +22,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.tasks.await
 import pl.safespot.R
 import pl.safespot.data.CATEGORY_WILD_BOAR
+import pl.safespot.data.DIRECTION_UNKNOWN
 import pl.safespot.data.DeviceLocation
 import pl.safespot.data.GeoPoint
 import pl.safespot.data.GdanskBoundary
@@ -62,6 +63,7 @@ data class MapUiState(
     val watchCenter: GeoPoint? = null,
     val watchSaving: Boolean = false,
     val pendingWatch: Boolean = false,
+    val selectedDirection: String = DIRECTION_UNKNOWN,
 )
 
 class MapViewModel(application: Application) : AndroidViewModel(application) {
@@ -250,7 +252,7 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
     fun closeSheet() {
         _state.update {
             if (it.sheet == AppSheet.Add) {
-                it.copy(sheet = null, selectedCategory = null, message = null)
+                it.copy(sheet = null, selectedCategory = null, selectedDirection = DIRECTION_UNKNOWN, message = null)
             } else {
                 it.copy(sheet = null, message = null)
             }
@@ -290,6 +292,10 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
         _state.update { it.copy(message = null) }
     }
 
+    fun selectDirection(direction: String) {
+        _state.update { it.copy(selectedDirection = direction) }
+    }
+
     fun submit() {
         val category = _state.value.selectedCategory ?: return
         if (_state.value.submitting) return
@@ -316,11 +322,12 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
                     _state.update { it.copy(submitting = false, message = app.getString(R.string.outside)) }
                     return@launch
                 }
-                repository.submit(point.latitude, point.longitude, category)
+                repository.submit(point.latitude, point.longitude, category, _state.value.selectedDirection)
                 _state.update {
                     it.copy(
                         submitting = false,
                         selectedCategory = null,
+                        selectedDirection = DIRECTION_UNKNOWN,
                         sheet = null,
                         message = app.getString(R.string.saved),
                     )
