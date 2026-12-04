@@ -25,6 +25,10 @@
     <string name="location_unavailable">Nie udało się odczytać lokalizacji.</string>
     <string name="details_disclaimer">Niepotwierdzone zgłoszenie mieszkańców. To nie jest śledzenie zwierzęcia ani potwierdzenie, że teren jest bezpieczny.</string>
     <string name="category_boar">Dzik</string>
+    <string name="category_missing_dog">Zgubiony pies</string>
+    <string name="category_dog_without_leash">Pies bez smyczy</string>
+    <string name="category_obstacle">Przeszkoda na ścieżce</string>
+    <string name="category_other">Inne zagrożenie</string>
     <string name="time_label">Czas zgłoszenia</string>
     <string name="place_label">Miejsce</string>
     <string name="rate_limit">Z tej instalacji można wysłać 5 zgłoszeń na 60 minut.</string>
