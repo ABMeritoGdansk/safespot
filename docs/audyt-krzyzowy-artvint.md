@@ -71,7 +71,7 @@ Potem przycisk przywracania przykładowych danych czyści tę próbę.
 
 Serwer uruchomiono lokalnie. Widok sprawdzono w oknie 390 × 844 px i 320 × 700 px.
 
-Na obu szerokościach strona nie wychodzi w bok. Karty katalogu stoją jedna pod drugą. Cena, tytuł i „Kup teraz” mieszczą się w karcie. Szczegóły „Światło w pracowni” otwierają się na cały ekran. Opis się zawija. Przyciski „Kup teraz”, „Negocjuj”, „Czat z twórcą” i „Zamów na wymiar” są widoczne i nie urywają się na krawędzi. Napis „Przymierz na ścianie” łamie się na dwie linie wewnątrz przycisku. Przy 320 px plakietka „Zweryfikowane” schodzi do następnej linii i nadal jest w całości.
+Na obu szerokościach strona nie wychodzi w bok. Karty katalogu stoją jedna pod drugą. Cena, tytuł i „Kup teraz” mieszczą się w karcie. Szczegóły „Światło w pracowni” otwierają się na cały ekran. Opis się zawija. Przyciski „Kup teraz”, „Negocjuj”, „Czat z twórcą” i „Zamów na wymiar” są widoczne i nie urywają się na krawędzi. Przycisk „Przymierz na ścianie” łamie się na dwie linie. Przy 320 px plakietka „Zweryfikowane” schodzi do następnej linii i nadal jest w całości.
 
 Pierwszy ekran katalogu zajmują filtry. Pierwsza praca zaczyna się dopiero pod nimi.
 
@@ -83,7 +83,7 @@ Pytania do bazy nie sklejają tekstu użytkownika w treść zapytania.
 
 Hasło prawdziwego konta na serwerze jest skracane, nie leży w bazie otwartym tekstem.
 
-Nie ma wywołania modelu językowego. Napis o przymierzeniu pracy na ścianie jest zwykłym elementem strony.
+Nie ma wywołania modelu językowego. Przycisk „Przymierz na ścianie” jest zwykłym elementem strony.
 
 Biblioteka `fast-xml-parser` jest w wersji 5.12.1 i tego dnia rejestr npm podaje tę samą. `nodemailer` w projekcie to 10.6.0, a rejestr podaje 10.6.3. Przy instalacji `npm` zgłosił 0 znanych podatności w tych pakietach.
 
