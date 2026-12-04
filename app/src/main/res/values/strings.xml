@@ -54,4 +54,18 @@
     <string name="add_report">Dodaj zgłoszenie</string>
     <string name="empty_filter">W wybranych typach nie ma aktywnych zgłoszeń. To nie znaczy, że teren jest bezpieczny.</string>
     <string name="empty_no_type">Żaden typ nie jest zaznaczony, więc mapa nie pokazuje zgłoszeń.</string>
+    <string name="photo_optional">Zdjęcie (opcjonalnie)</string>
+    <string name="photo_take">Zrób zdjęcie</string>
+    <string name="photo_pick">Z galerii</string>
+    <string name="photo_remove">Usuń zdjęcie</string>
+    <string name="photo_preparing">Przygotowuję zdjęcie…</string>
+    <string name="photo_visibility_notice">Zdjęcie zobaczy każdy, kto otworzy to zgłoszenie, dopóki punkt jest na mapie (dziś do 2 godzin). Zdjęcie może pokazać dom, dziecko albo numer auta. Aplikacja nie zamazuje twarzy ani tablic.</string>
+    <string name="photo_preview_description">Wybrane zdjęcie do zgłoszenia</string>
+    <string name="photo_details_description">Zdjęcie dołączone do zgłoszenia</string>
+    <string name="photo_prepare_failed">Nie udało się przygotować zdjęcia do 1 MB. Możesz dodać zgłoszenie bez zdjęcia.</string>
+    <string name="photo_camera_unavailable">Na tym telefonie nie ma aplikacji aparatu. Wybierz zdjęcie z galerii.</string>
+    <string name="saved_photo_uploading">Zgłoszenie jest na mapie. Wysyłam zdjęcie.</string>
+    <string name="photo_uploaded">Zdjęcie jest dołączone do zgłoszenia.</string>
+    <string name="photo_upload_failed">Zgłoszenie jest na mapie, ale zdjęcia nie udało się wysłać.</string>
+    <string name="photo_load_failed">Nie udało się wczytać zdjęcia.</string>
 </resources>

@@ -14,6 +14,11 @@ class RateLimitException : Exception()
 class WorkspaceMissingException : Exception()
 class RejectedWriteException : Exception()
 
+data class SubmittedSighting(
+    val sightingId: String,
+    val expiresAt: Timestamp,
+)
+
 class SightingRepository(
     private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance(),
     private val installationId: String,
@@ -36,7 +41,7 @@ class SightingRepository(
         return snapshot.documents.mapNotNull { it.toSighting() }
     }
 
-    suspend fun submit(latitude: Double, longitude: Double, category: String) {
+    suspend fun submit(latitude: Double, longitude: Double, category: String): SubmittedSighting {
         val minutes = readExpirationMinutes()
         val now = Timestamp.now()
         if (recentCount(now) >= SIGHTINGS_PER_HOUR) {
@@ -44,6 +49,7 @@ class SightingRepository(
         }
         val sightingId = installationId + "_" + UUID.randomUUID().toString().replace("-", "")
         issue(sightingId, now)
+        val expiresAt = Timestamp(now.seconds + minutes * 60, now.nanoseconds)
         val payload = mapOf(
             "id" to sightingId,
             "workspaceId" to WORKSPACE_ID,
@@ -52,7 +58,7 @@ class SightingRepository(
             "longitude" to longitude,
             "observedAt" to now,
             "reportedAt" to now,
-            "expiresAt" to Timestamp(now.seconds + minutes * 60, now.nanoseconds),
+            "expiresAt" to expiresAt,
             "description" to "",
         )
         try {
@@ -62,6 +68,7 @@ class SightingRepository(
         } catch (error: FirebaseNetworkException) {
             throw error
         }
+        return SubmittedSighting(sightingId = sightingId, expiresAt = expiresAt)
     }
 
     private fun activeQuery(): Query {

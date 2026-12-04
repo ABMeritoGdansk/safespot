@@ -135,6 +135,28 @@ service cloud.firestore {
         && validSighting(sightingId);
     }
 
+    function validPhoto(sightingId) {
+      let data = request.resource.data;
+      let sighting = get(/databases/$(database)/documents/sightings/$(sightingId)).data;
+      return data.keys().hasOnly(['sightingId', 'image', 'createdAt', 'expiresAt'])
+        && data.sightingId == sightingId
+        && data.image is bytes
+        && data.image.size() > 0
+        && data.image.size() <= 1000000
+        && nearNow(data.createdAt)
+        && data.createdAt <= sighting.reportedAt + duration.value(5, 'm')
+        && data.expiresAt == sighting.expiresAt
+        && sighting.expiresAt > request.time;
+    }
+
+    match /sightingPhotos/{sightingId} {
+      allow get: if get(/databases/$(database)/documents/sightings/$(sightingId)).data.expiresAt > request.time;
+      allow list, update, delete: if false;
+      allow create: if sightingId.matches('^[0-9a-f]{32}_[0-9a-f]{32}$')
+        && exists(/databases/$(database)/documents/sightings/$(sightingId))
+        && validPhoto(sightingId);
+    }
+
     function validWatch(installId) {
       let data = request.resource.data;
       return installId.matches('^[0-9a-f]{32}$')

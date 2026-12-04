@@ -3,6 +3,7 @@ package pl.safespot.ui
 import android.Manifest
 import android.app.Application
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
@@ -11,6 +12,7 @@ import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.firestore.FirebaseFirestoreException
 import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.messaging.FirebaseMessaging
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,11 +28,16 @@ import pl.safespot.data.DeviceLocation
 import pl.safespot.data.GeoPoint
 import pl.safespot.data.GdanskBoundary
 import pl.safespot.data.InstallationIdStore
+import pl.safespot.data.PreparedPhoto
+import pl.safespot.data.ReportPhotoPreparer
 import pl.safespot.data.RateLimitException
 import pl.safespot.data.RejectedWriteException
 import pl.safespot.data.Sighting
 import pl.safespot.data.activeSightings
 import pl.safespot.data.SightingRepository
+import pl.safespot.data.SightingPhotoRepository
+import pl.safespot.data.SightingPhotoState
+import pl.safespot.data.SubmittedSighting
 import pl.safespot.data.WatchPreference
 import pl.safespot.data.WatchRepository
 import pl.safespot.data.WorkspaceMissingException
@@ -62,6 +69,9 @@ data class MapUiState(
     val watchCenter: GeoPoint? = null,
     val watchSaving: Boolean = false,
     val pendingWatch: Boolean = false,
+    val reportPhoto: PreparedPhoto? = null,
+    val preparingPhoto: Boolean = false,
+    val openSightingPhoto: SightingPhotoState? = null,
 )
 
 class MapViewModel(application: Application) : AndroidViewModel(application) {
@@ -73,10 +83,14 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
     private val deviceLocation = DeviceLocation(application)
     private val watchPreference = WatchPreference(application)
     private val watchRepository = WatchRepository(installationId)
+    private val photoRepository = SightingPhotoRepository()
+    private val photoPreparer = ReportPhotoPreparer(application)
     private val _state = MutableStateFlow(MapUiState())
     val state: StateFlow<MapUiState> = _state
     private var registration: ListenerRegistration? = null
     private var radiusJob: Job? = null
+    private var photoPrepareJob: Job? = null
+    private var photoLoadJob: Job? = null
     private val watchLock = Mutex()
 
     init {
@@ -252,9 +266,18 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun closeSheet() {
+        if (_state.value.sheet == AppSheet.Add) {
+            photoPrepareJob?.cancel()
+        }
         _state.update {
             if (it.sheet == AppSheet.Add) {
-                it.copy(sheet = null, selectedCategory = null, message = null)
+                it.copy(
+                    sheet = null,
+                    selectedCategory = null,
+                    message = null,
+                    reportPhoto = null,
+                    preparingPhoto = false,
+                )
             } else {
                 it.copy(sheet = null, message = null)
             }
@@ -283,11 +306,44 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun openSighting(sighting: Sighting) {
-        _state.update { it.copy(openSighting = sighting) }
+        _state.update { current -> current.copy(openSighting = sighting, openSightingPhoto = null) }
+        loadPhoto(sighting.id)
     }
 
     fun closeSighting() {
-        _state.update { it.copy(openSighting = null) }
+        photoLoadJob?.cancel()
+        _state.update { current -> current.copy(openSighting = null, openSightingPhoto = null) }
+    }
+
+    fun onPhotoChosen(photoUri: Uri) {
+        val application = getApplication<Application>()
+        photoPrepareJob?.cancel()
+        photoPrepareJob = viewModelScope.launch {
+            _state.update { current -> current.copy(preparingPhoto = true, message = null) }
+            val preparedPhoto = photoPreparer.prepare(photoUri)
+            _state.update { current ->
+                if (preparedPhoto == null) {
+                    current.copy(
+                        preparingPhoto = false,
+                        message = application.getString(R.string.photo_prepare_failed),
+                    )
+                } else {
+                    current.copy(preparingPhoto = false, reportPhoto = preparedPhoto)
+                }
+            }
+        }
+    }
+
+    fun removePhoto() {
+        photoPrepareJob?.cancel()
+        _state.update { current -> current.copy(reportPhoto = null, preparingPhoto = false) }
+    }
+
+    fun onCameraUnavailable() {
+        val application = getApplication<Application>()
+        _state.update { current ->
+            current.copy(message = application.getString(R.string.photo_camera_unavailable))
+        }
     }
 
     fun dismissMessage() {
@@ -297,6 +353,7 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
     fun submit() {
         val category = _state.value.selectedCategory ?: return
         if (_state.value.submitting) return
+        if (_state.value.preparingPhoto) return
         val app = getApplication<Application>()
         if (!deviceLocation.hasPermission()) {
             _state.update {
@@ -320,17 +377,60 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
                     _state.update { it.copy(submitting = false, message = app.getString(R.string.outside)) }
                     return@launch
                 }
-                repository.submit(point.latitude, point.longitude, category)
+                val submittedSighting = repository.submit(point.latitude, point.longitude, category)
+                val photoToUpload = _state.value.reportPhoto
+                val savedMessage = if (photoToUpload == null) R.string.saved else R.string.saved_photo_uploading
                 _state.update {
                     it.copy(
                         submitting = false,
                         selectedCategory = null,
                         sheet = null,
-                        message = app.getString(R.string.saved),
+                        reportPhoto = null,
+                        message = app.getString(savedMessage),
                     )
+                }
+                if (photoToUpload != null) {
+                    uploadPhoto(submittedSighting, photoToUpload)
                 }
             } catch (error: Exception) {
                 _state.update { it.copy(submitting = false, message = messageFor(error)) }
+            }
+        }
+    }
+
+    private fun uploadPhoto(submittedSighting: SubmittedSighting, preparedPhoto: PreparedPhoto) {
+        val application = getApplication<Application>()
+        viewModelScope.launch {
+            val resultMessage = try {
+                photoRepository.upload(submittedSighting, preparedPhoto)
+                application.getString(R.string.photo_uploaded)
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (error: Exception) {
+                application.getString(R.string.photo_upload_failed)
+            }
+            _state.update { current -> current.copy(message = resultMessage) }
+        }
+    }
+
+    private fun loadPhoto(sightingId: String) {
+        photoLoadJob?.cancel()
+        photoLoadJob = viewModelScope.launch {
+            val photoState: SightingPhotoState? = try {
+                photoRepository.load(sightingId)?.let { photoBitmap ->
+                    SightingPhotoState.Loaded(sightingId = sightingId, photoBitmap = photoBitmap)
+                }
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (error: Exception) {
+                SightingPhotoState.Failed(sightingId = sightingId)
+            }
+            _state.update { current ->
+                if (current.openSighting?.id == sightingId) {
+                    current.copy(openSightingPhoto = photoState)
+                } else {
+                    current
+                }
             }
         }
     }
