@@ -108,12 +108,11 @@ Wywiad z tej rozmowy jest już przeniesiony do backlogu. Nie ma osobnego protoko
 
 ### Uwagi drugiego zespołu
 
-Drugi zespół oddał pisemny raport o SafeSpot 4 grudnia 2026. Zespół SafeSpot ma też własny dokument audytu dla ArtVint. To zamyka sam fakt wymiany materiałów między zespołami. W backlogu nie ma jeszcze osobnej tabeli „uwaga -> historia -> co z nią zrobiliśmy”, więc ślad jest w issue i w kodzie, a nie w tej jednej tabeli.
+Drugi zespół oddał pisemny raport o SafeSpot 4 grudnia 2026. Zespół SafeSpot ma też własny dokument audytu dla ArtVint. To zamyka sam fakt wymiany materiałów między zespołami. Tabela uwag w backlogu jest już uzupełniona na podstawie tego raportu.
 
 ### Co zostaje w zadaniu 1
 
-1. Przepisać do backlogu wprost trzy uwagi drugiego zespołu w formie tabeli „uwaga -> historia -> co z nią zrobiliśmy”, zamiast trzymać ten ślad tylko w issue i commicie.
-2. Uporządkować status Must po wywiadzie i po kodzie: US-05, US-07 i US-08 są już na `main`, US-06 nie ma kodu, US-15 nie ma właściciela.
+1. Uporządkować status Must po wywiadzie i po kodzie: US-05, US-07 i US-08 są już na `main`, US-06 nie ma kodu, US-15 nie ma właściciela.
 
 ## Zadanie 2. Modelowanie i architektura
 
