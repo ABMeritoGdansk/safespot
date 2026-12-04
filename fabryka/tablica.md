@@ -4,15 +4,14 @@ Stan: 4 grudnia 2026. Kolejka pochodzi z raportu drugiego zespołu. Jeden bilet 
 
 ## Zrobione
 
-Brak. Odbioru Ani jeszcze nie ma.
+- [Zapis powiadomienia wymaga sekretu z telefonu (SS-AUD-001)](zadania/SS-AUD-001-zapis-powiadomienia.md) — odebrane przez Anię 4.12.2026. Reguły nie są wysłane do Firebase.
 
 ## Aktywne
 
-- [Zapis powiadomienia wymaga sekretu z telefonu (SS-AUD-001)](zadania/SS-AUD-001-zapis-powiadomienia.md)
+- [Biblioteka debug App Check tylko w buildzie debug (SS-AUD-002)](zadania/SS-AUD-002-appcheck-debug.md)
 
 ## Planowane
 
-- [Biblioteka debug App Check tylko w buildzie debug (SS-AUD-002)](zadania/SS-AUD-002-appcheck-debug.md)
 - [Kopia zapasowa Androida wyłączona (SS-AUD-003)](zadania/SS-AUD-003-kopia-zapasowa.md)
 - [Minifikacja wydania release (SS-AUD-004)](zadania/SS-AUD-004-minifikacja.md)
 - [Informacja o danych i usunięcie obserwacji (SS-AUD-005)](zadania/SS-AUD-005-dane-i-usuniecie.md)

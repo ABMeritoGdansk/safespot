@@ -3,7 +3,7 @@
 ## Metryka
 
 - ID: SS-AUD-002
-- Stan: planowany
+- Stan: aktywny
 - Waga w raporcie: ważny
 - Zgłoszenie: https://github.com/ABMeritoGdansk/safespot/issues/18
 
@@ -14,3 +14,12 @@ Zależność `firebase-appcheck-debug` jest `debugImplementation`. Wydanie relea
 ## Gotowe, gdy
 
 `./gradlew :app:compileReleaseKotlin` z katalogu `safespot/` kończy się kodem 0.
+
+## Przebieg
+
+- 4.12.2026: bilet wzięty po odbiorze SS-AUD-001.
+- 4.12.2026: [recenzja](SS-AUD-002-recenzja.md). Kodu w tym kroku nie zmieniano.
+
+## Sprawdzenie
+
+4.12.2026, z katalogu `safespot/`, `./gradlew :app:compileReleaseKotlin`. Kod wyjścia 0. Dodatkowo `compileDebugKotlin` też zakończył się kodem 0. Warunek biletu dotyczy wydania release. Emulatora nie uruchamiałam.

@@ -3,7 +3,7 @@
 ## Metryka
 
 - ID: SS-AUD-001
-- Stan: aktywny
+- Stan: zrobione (odebrane przez Anię 4.12.2026)
 - Waga w raporcie: krytyczny
 - Zgłoszenie: https://github.com/ABMeritoGdansk/safespot/issues/17
 - Źródło: raport z 4 grudnia 2026, sekcja o kolekcji `watches`
@@ -44,3 +44,5 @@ kończy się kodem 0.
 4.12.2026, z katalogu `safespot/`, polecenie z warunku „gotowe, gdy”. Kod wyjścia 0. `BUILD SUCCESSFUL`. Test `WatchWriteRuleTest` wszedł w `:app:testDebugUnitTest`.
 
 Nazwane sprawdzenie przeszło. Żywej bazy to nie rusza i nie mówię, że usługa w chmurze już tak działa.
+
+4.12.2026 Ania odebrała bilet i kazała wziąć następny.
