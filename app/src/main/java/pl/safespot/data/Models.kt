@@ -20,6 +20,7 @@ const val WINDOW_MILLIS = 60L * 60L * 1000L
 const val DIRECTION_UNKNOWN = "UNKNOWN"
 const val DIRECTION_STANDING = "STANDING_STILL"
 val SIGHTING_DIRECTIONS = listOf("N", "NE", "E", "SE", "S", "SW", "W", "NW")
+const val MAX_NOTE_LENGTH = 80
 
 data class Sighting(
     val id: String,

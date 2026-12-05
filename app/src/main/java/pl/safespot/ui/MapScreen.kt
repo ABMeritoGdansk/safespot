@@ -118,6 +118,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import pl.safespot.data.DIRECTION_STANDING
 import pl.safespot.data.DIRECTION_UNKNOWN
 import pl.safespot.data.directionLabel
+import pl.safespot.data.MAX_NOTE_LENGTH
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -503,6 +504,7 @@ fun MapScreen(viewModel: MapViewModel, onInfo: () -> Unit) {
                         state.userLocation != null &&
                         !state.submitting &&
                         !state.preparingPhoto &&
+                        state.description.length <= MAX_NOTE_LENGTH &&
                         (state.selectedCategory != CATEGORY_OTHER_DANGERS ||
                             state.description.trim().length in 1..MAX_OTHER_HAZARD_LENGTH),
                     photoPreview = state.reportPhoto?.previewBitmap,
@@ -844,18 +846,11 @@ private fun ReportBar(
                 label = { Text(stringResource(R.string.category_other)) },
             )
         }
-        if (selected == CATEGORY_OTHER_DANGERS) {
-            OutlinedTextField(
-                value = description,
-                onValueChange = { onDescriptionChange(it.take(MAX_OTHER_HAZARD_LENGTH)) },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text(stringResource(R.string.other_hazard_label)) },
-                placeholder = { Text(stringResource(R.string.other_hazard_hint)) },
-                supportingText = { Text(stringResource(R.string.other_hazard_count, description.length)) },
-                singleLine = true,
-                isError = description.trim().isEmpty(),
-            )
-        }
+        NoteField(
+            selected = selected,
+            description = description,
+            onDescriptionChange = onDescriptionChange,
+        )
         ComingCategories()
         if (selected != CATEGORY_OBSTACLE_ON_PATH) {
             Text(stringResource(R.string.direction_question), style = MaterialTheme.typography.titleMedium)
@@ -937,6 +932,33 @@ private fun PhotoSection(
             }
         }
     }
+}
+
+@Composable
+private fun NoteField(
+    selected: String,
+    description: String,
+    onDescriptionChange: (String) -> Unit,
+) {
+    val other = selected == CATEGORY_OTHER_DANGERS
+    OutlinedTextField(
+        value = description,
+        onValueChange = onDescriptionChange,
+        modifier = Modifier.fillMaxWidth(),
+        label = {
+            Text(stringResource(if (other) R.string.other_hazard_label else R.string.description_hint))
+        },
+        placeholder = if (other) {
+            { Text(stringResource(R.string.other_hazard_hint)) }
+        } else {
+            null
+        },
+        supportingText = {
+            Text(stringResource(R.string.note_count, description.length, MAX_NOTE_LENGTH))
+        },
+        singleLine = true,
+        isError = if (other) description.trim().isEmpty() else description.length > MAX_NOTE_LENGTH,
+    )
 }
 
 @Composable
@@ -1070,7 +1092,11 @@ private fun DetailsCard(sighting: Sighting, photoState: SightingPhotoState?, onC
             )
             Text(stringResource(R.string.direction_label) + ": " + directionLabel(sighting.direction))
             if (sighting.description.isNotBlank()) {
-                Text(sighting.description)
+                Text(
+                    stringResource(R.string.note_label) + ": " + sighting.description,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
+                )
             }
             when (val matchingPhotoState = photoState?.takeIf { candidate -> candidate.sightingId == sighting.id }) {
                 is SightingPhotoState.Loaded -> PhotoImage(

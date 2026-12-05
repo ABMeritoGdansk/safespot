@@ -47,6 +47,7 @@ import pl.safespot.data.SubmittedSighting
 import pl.safespot.data.WatchPreference
 import pl.safespot.data.WatchRepository
 import pl.safespot.data.WorkspaceMissingException
+import pl.safespot.data.MAX_NOTE_LENGTH
 
 enum class AppSheet {
     Profile,
@@ -334,7 +335,7 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun setDescription(value: String) {
-        _state.update { it.copy(description = value.take(MAX_OTHER_HAZARD_LENGTH)) }
+        _state.update { it.copy(description = value) }
     }
 
     fun openSighting(sighting: Sighting) {
@@ -392,13 +393,14 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
         if (_state.value.submitting) return
         if (_state.value.preparingPhoto) return
         val app = getApplication<Application>()
-        if (category == CATEGORY_OTHER_DANGERS &&
-            description.length !in 1..MAX_OTHER_HAZARD_LENGTH
-        ) {
+        if (category == CATEGORY_OTHER_DANGERS && description.isEmpty()) {
             _state.update { it.copy(message = app.getString(R.string.other_hazard_required)) }
             return
         }
-        if (category != CATEGORY_OTHER_DANGERS && description.isNotEmpty()) return
+        if (description.length > MAX_NOTE_LENGTH) {
+            _state.update { it.copy(message = app.getString(R.string.note_too_long)) }
+            return
+        }
         if (_state.value.submitting) return
         if (!deviceLocation.hasPermission()) {
             _state.update {

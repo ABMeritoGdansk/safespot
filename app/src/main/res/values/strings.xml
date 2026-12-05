@@ -86,4 +86,8 @@
     <string name="photo_uploaded">Zdjęcie jest dołączone do zgłoszenia.</string>
     <string name="photo_upload_failed">Zgłoszenie jest na mapie, ale zdjęcia nie udało się wysłać.</string>
     <string name="photo_load_failed">Nie udało się wczytać zdjęcia.</string>
+    <string name="description_hint">Krótki opis (opcjonalnie)</string>
+    <string name="note_count">%1$d/%2$d</string>
+    <string name="note_too_long">Notatka może mieć najwyżej 80 znaków.</string>
+    <string name="note_label">Notatka</string>
 </resources>

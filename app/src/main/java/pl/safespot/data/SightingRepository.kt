@@ -58,11 +58,13 @@ class SightingRepository(
             )
         ) throw RejectedWriteException()
         val cleanDescription = description.trim()
-        if (category == CATEGORY_OTHER_DANGERS &&
-            (cleanDescription.length !in 1..MAX_OTHER_HAZARD_LENGTH ||
-                cleanDescription.contains("\n") || cleanDescription.contains("\r"))
-        ) throw RejectedWriteException()
-        if (category != CATEGORY_OTHER_DANGERS && cleanDescription.isNotEmpty()) {
+        if (cleanDescription.contains("\n") || cleanDescription.contains("\r")) {
+            throw RejectedWriteException()
+        }
+        if (category == CATEGORY_OTHER_DANGERS && cleanDescription.length !in 1..MAX_OTHER_HAZARD_LENGTH) {
+            throw RejectedWriteException()
+        }
+        if (cleanDescription.length > MAX_NOTE_LENGTH) {
             throw RejectedWriteException()
         }
         val storedDirection = if (category == CATEGORY_OBSTACLE_ON_PATH) {
