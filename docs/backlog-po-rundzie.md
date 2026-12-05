@@ -439,13 +439,13 @@ Po wywiadzie priorytet Must wolno ruszyć tylko wtedy, gdy prowadzący nazwie po
 
 ## Uwagi drugiego zespołu
 
-Wymiana na zajęciach. Pusto, dopóki drugi zespół nie odda co najmniej trzech uwag na piśmie.
+Źródło: pisemny raport o SafeSpot oddany 4 grudnia 2026.
 
 | Uwaga | Której historii dotyczy | Co z nią zrobiliśmy |
 | --- | --- | --- |
-| | | |
-| | | |
-| | | |
+| Zapis obserwacji powiadomienia nie powinien dać obcemu telefonowi włączyć cudzego watcha. | MVP, obserwacja push. Poza backlogiem historii rundy. | Issue `#17`, poprawka w kodzie na `main`: sekret urządzenia przy zapisie obserwacji. Reguł nie wysłano do Firebase. |
+| Użytkownik ma dostać informację, jakie dane zapisuje aplikacja, i możliwość usunięcia obserwacji po wyłączeniu powiadomień. | MVP, ekran startowy i profil. Poza backlogiem historii rundy. | Issue `#21`, poprawka w kodzie na `main`: informacja o danych i usunięcie dokumentu obserwacji po wyłączeniu powiadomień. Reguł nie wysłano do Firebase. |
+| Wydanie release ma być zminifikowane, zależności funkcji zablokowane lockiem, a mapa ma pokazywać widoczną atrybucję OpenStreetMap. | MVP, jakość techniczna wydania. Poza backlogiem historii rundy. | Issues `#20` i `#24`, poprawki w kodzie na `main`: minifikacja release, `package-lock.json` i podpis OpenStreetMap. |
 
 ## Podział, żeby każdy miał co dodać
 
