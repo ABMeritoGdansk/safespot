@@ -3,6 +3,7 @@ const { initializeApp } = require("firebase-admin/app");
 const { getFirestore } = require("firebase-admin/firestore");
 const { getMessaging } = require("firebase-admin/messaging");
 const { logger } = require("firebase-functions");
+const { notificationFor, isQuietNow } = require("./push");
 
 initializeApp();
 
@@ -15,7 +16,11 @@ exports.onSightingCreated = onDocumentCreated(
   },
   async (event) => {
     const sighting = event.data?.data();
-    if (!sighting || sighting.workspaceId !== "dziki-w-gdansku" || sighting.category !== "WILD_BOAR") {
+    if (!sighting || sighting.workspaceId !== "dziki-w-gdansku") {
+      return;
+    }
+    const notification = notificationFor(sighting.category);
+    if (!notification) {
       return;
     }
     const latitude = sighting.latitude;
@@ -26,6 +31,8 @@ exports.onSightingCreated = onDocumentCreated(
     const authorId = String(event.params.sightingId).split("_")[0];
     const snapshot = await getFirestore().collection("watches").where("enabled", "==", true).get();
     const targets = [];
+    const now = new Date();
+    let quietSkipped = 0;
     snapshot.forEach((doc) => {
       if (doc.id === authorId) {
         return;
@@ -34,8 +41,15 @@ exports.onSightingCreated = onDocumentCreated(
       if (!insideWatch(latitude, longitude, watch)) {
         return;
       }
+      if (isQuietNow(watch, now)) {
+        quietSkipped += 1;
+        return;
+      }
       targets.push({ id: doc.id, token: watch.token });
     });
+    if (quietSkipped > 0) {
+      logger.info("Pominięto telefony w cichych godzinach", { skipped: quietSkipped });
+    }
     if (targets.length === 0) {
       return;
     }
@@ -44,10 +58,7 @@ exports.onSightingCreated = onDocumentCreated(
       const chunk = targets.slice(offset, offset + 500);
       const result = await messaging.sendEachForMulticast({
         tokens: chunk.map((target) => target.token),
-        notification: {
-          title: "Dzik w obserwowanym obszarze",
-          body: "W wybranym promieniu jest nowe zgłoszenie dzika.",
-        },
+        notification,
         android: {
           priority: "high",
           notification: {
