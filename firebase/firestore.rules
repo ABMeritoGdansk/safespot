@@ -120,12 +120,11 @@ service cloud.firestore {
         && data.longitude >= 18.42
         && data.longitude <= 19.08
         && data.description is string
+        && data.description.matches('^[^\\r\\n]*$')
+        && data.description.size() <= 80
         && (
-          (data.category == 'OTHER_DANGERS'
-            && data.description.size() >= 1
-            && data.description.size() <= 80
-            && data.description.matches('^[^\\r\\n]*$'))
-          || (data.category != 'OTHER_DANGERS' && data.description.size() == 0)
+          (data.category == 'OTHER_DANGERS' && data.description.size() >= 1)
+          || (data.category != 'OTHER_DANGERS')
         )
         && data.direction is string
         && (
