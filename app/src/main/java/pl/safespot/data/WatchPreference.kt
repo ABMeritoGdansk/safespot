@@ -6,7 +6,12 @@ data class WatchLocal(
     val enabled: Boolean,
     val radiusMeters: Int,
     val center: GeoPoint?,
-)
+    val quietHoursEnabled: Boolean = false,
+    val quietHours: QuietHours = QuietHours.DEFAULT,
+) {
+    val activeQuietHours: QuietHours?
+        get() = quietHours.takeIf { chosenHours -> quietHoursEnabled && !chosenHours.isEmpty }
+}
 
 class WatchPreference(context: Context) {
     private val preferences = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -20,6 +25,15 @@ class WatchPreference(context: Context) {
             enabled = preferences.getBoolean(ENABLED, false) && center != null,
             radiusMeters = radius,
             center = center,
+            quietHoursEnabled = preferences.getBoolean(QUIET_ENABLED, false),
+            quietHours = QuietHours(
+                startHour = QuietHours.normalizeHour(
+                    preferences.getInt(QUIET_START, QuietHours.DEFAULT.startHour),
+                ),
+                endHour = QuietHours.normalizeHour(
+                    preferences.getInt(QUIET_END, QuietHours.DEFAULT.endHour),
+                ),
+            ),
         )
     }
 
@@ -32,6 +46,14 @@ class WatchPreference(context: Context) {
             .apply()
     }
 
+    fun writeQuietHours(enabled: Boolean, quietHours: QuietHours) {
+        preferences.edit()
+            .putBoolean(QUIET_ENABLED, enabled)
+            .putInt(QUIET_START, quietHours.startHour)
+            .putInt(QUIET_END, quietHours.endHour)
+            .apply()
+    }
+
     companion object {
         const val MIN_RADIUS = 200
         const val MAX_RADIUS = 5_000
@@ -41,5 +63,8 @@ class WatchPreference(context: Context) {
         private const val RADIUS = "watch_radius"
         private const val LATITUDE = "watch_lat"
         private const val LONGITUDE = "watch_lng"
+        private const val QUIET_ENABLED = "watch_quiet_enabled"
+        private const val QUIET_START = "watch_quiet_start"
+        private const val QUIET_END = "watch_quiet_end"
     }
 }

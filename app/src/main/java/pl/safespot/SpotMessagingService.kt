@@ -54,6 +54,7 @@ class SpotMessagingService : FirebaseMessagingService() {
                     latitude = center.latitude,
                     longitude = center.longitude,
                     radiusMeters = saved.radiusMeters,
+                    quietHours = saved.activeQuietHours,
                 )
             }.onFailure { error ->
                 Log.w(TAG, "Nie udało się zapisać nowego tokenu powiadomień", error)

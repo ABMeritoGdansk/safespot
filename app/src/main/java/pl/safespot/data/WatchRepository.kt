@@ -15,6 +15,7 @@ class WatchRepository(
         latitude: Double,
         longitude: Double,
         radiusMeters: Int,
+        quietHours: QuietHours?,
     ) {
         ensureWatchProof(firestore, installationId, watchProof)
         firestore.collection(WATCHES).document(installationId).set(
@@ -26,12 +27,22 @@ class WatchRepository(
                 "longitude" to longitude,
                 "radiusMeters" to radiusMeters.toLong(),
                 "updatedAt" to Timestamp.now(),
-            ),
+            ) + quietHoursFields(quietHours),
         ).await()
     }
 
     suspend fun delete() {
         firestore.collection(WATCHES).document(installationId).delete().await()
+    }
+
+    private fun quietHoursFields(quietHours: QuietHours?): Map<String, Long> {
+        if (quietHours == null || quietHours.isEmpty) {
+            return emptyMap()
+        }
+        return mapOf(
+            "quietStartHour" to quietHours.startHour.toLong(),
+            "quietEndHour" to quietHours.endHour.toLong(),
+        )
     }
 
     private companion object {

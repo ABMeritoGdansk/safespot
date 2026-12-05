@@ -64,3 +64,6 @@ jobs:
       - name: Zgodność package-lock
         working-directory: firebase/functions
         run: npm ls --package-lock-only
+      - name: Testy funkcji
+        working-directory: firebase/functions
+        run: node --test push.test.js

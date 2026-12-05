@@ -32,6 +32,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
@@ -110,9 +112,11 @@ import pl.safespot.data.CATEGORY_OBSTACLE_ON_PATH
 import pl.safespot.data.CATEGORY_OTHER_DANGERS
 import pl.safespot.data.CameraCaptureFile
 import pl.safespot.data.GeoPoint
+import pl.safespot.data.QuietHours
 import pl.safespot.data.Sighting
 import pl.safespot.data.SightingPhotoState
 import pl.safespot.data.categoryLabel
+import pl.safespot.data.formatHour
 import pl.safespot.data.formatSubmitted
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import pl.safespot.data.DIRECTION_STANDING
@@ -482,6 +486,11 @@ fun MapScreen(viewModel: MapViewModel, onInfo: () -> Unit) {
                     onWatchEnabled = viewModel::setWatchEnabled,
                     onRadius = viewModel::setWatchRadius,
                     onMoveCenter = viewModel::moveWatchToMyLocation,
+                    quietHoursEnabled = state.quietHoursEnabled,
+                    quietHours = state.quietHours,
+                    onQuietHoursEnabled = viewModel::setQuietHoursEnabled,
+                    onShiftQuietStart = viewModel::shiftQuietHoursStart,
+                    onShiftQuietEnd = viewModel::shiftQuietHoursEnd,
                 )
                 AppSheet.Types -> TypesSheet(
                     boar = CATEGORY_WILD_BOAR in state.visibleCategories,
@@ -661,6 +670,11 @@ private fun ProfileSheet(
     onWatchEnabled: (Boolean) -> Unit,
     onRadius: (Int) -> Unit,
     onMoveCenter: () -> Unit,
+    quietHoursEnabled: Boolean,
+    quietHours: QuietHours,
+    onQuietHoursEnabled: (Boolean) -> Unit,
+    onShiftQuietStart: (Int) -> Unit,
+    onShiftQuietEnd: (Int) -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -709,6 +723,80 @@ private fun ProfileSheet(
             TextButton(onClick = onMoveCenter) {
                 Text(stringResource(R.string.watch_move))
             }
+            QuietHoursSection(
+                enabled = quietHoursEnabled,
+                quietHours = quietHours,
+                onEnabled = onQuietHoursEnabled,
+                onShiftStart = onShiftQuietStart,
+                onShiftEnd = onShiftQuietEnd,
+            )
+        }
+    }
+}
+
+@Composable
+private fun QuietHoursSection(
+    enabled: Boolean,
+    quietHours: QuietHours,
+    onEnabled: (Boolean) -> Unit,
+    onShiftStart: (Int) -> Unit,
+    onShiftEnd: (Int) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.quiet_hours),
+            modifier = Modifier.weight(1f),
+        )
+        Switch(checked = enabled, onCheckedChange = onEnabled)
+    }
+    if (enabled) {
+        Text(stringResource(R.string.quiet_hours_body), style = MaterialTheme.typography.bodySmall)
+        HourStepper(
+            label = stringResource(R.string.quiet_hours_from),
+            hour = quietHours.startHour,
+            onShift = onShiftStart,
+        )
+        HourStepper(
+            label = stringResource(R.string.quiet_hours_to),
+            hour = quietHours.endHour,
+            onShift = onShiftEnd,
+        )
+        when {
+            quietHours.isEmpty -> Text(
+                text = stringResource(R.string.quiet_hours_empty),
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall,
+            )
+            quietHours.covers(QuietHours.currentWarsawHour()) -> Text(
+                text = stringResource(R.string.quiet_hours_now),
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+    }
+}
+
+@Composable
+private fun HourStepper(label: String, hour: Int, onShift: (Int) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text = label, modifier = Modifier.weight(1f))
+        IconButton(onClick = { onShift(-1) }) {
+            Icon(
+                Icons.Filled.KeyboardArrowDown,
+                contentDescription = stringResource(R.string.quiet_hours_earlier, label),
+            )
+        }
+        Text(text = formatHour(hour), style = MaterialTheme.typography.titleMedium)
+        IconButton(onClick = { onShift(1) }) {
+            Icon(
+                Icons.Filled.KeyboardArrowUp,
+                contentDescription = stringResource(R.string.quiet_hours_later, label),
+            )
         }
     }
 }

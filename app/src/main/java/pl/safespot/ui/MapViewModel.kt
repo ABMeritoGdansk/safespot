@@ -44,6 +44,7 @@ import pl.safespot.data.SightingRepository
 import pl.safespot.data.SightingPhotoRepository
 import pl.safespot.data.SightingPhotoState
 import pl.safespot.data.SubmittedSighting
+import pl.safespot.data.QuietHours
 import pl.safespot.data.WatchPreference
 import pl.safespot.data.WatchRepository
 import pl.safespot.data.WorkspaceMissingException
@@ -88,6 +89,8 @@ data class MapUiState(
     val watchCenter: GeoPoint? = null,
     val watchSaving: Boolean = false,
     val pendingWatch: Boolean = false,
+    val quietHoursEnabled: Boolean = false,
+    val quietHours: QuietHours = QuietHours.DEFAULT,
     val selectedDirection: String = DIRECTION_UNKNOWN,
     val reportPhoto: PreparedPhoto? = null,
     val preparingPhoto: Boolean = false,
@@ -112,6 +115,7 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
     val state: StateFlow<MapUiState> = _state
     private var registration: ListenerRegistration? = null
     private var radiusJob: Job? = null
+    private var quietHoursJob: Job? = null
     private var photoPrepareJob: Job? = null
     private var photoLoadJob: Job? = null
     private val watchLock = Mutex()
@@ -122,6 +126,8 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
             watchEnabled = saved.enabled,
             watchRadiusMeters = saved.radiusMeters,
             watchCenter = saved.center,
+            quietHoursEnabled = saved.quietHoursEnabled,
+            quietHours = saved.quietHours,
         )
         registration = repository.listen(
             onSightings = { sightings -> _state.update { it.copy(sightings = sightings) } },
@@ -226,6 +232,27 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
             delay(400)
             saveWatch(center, snapped, enabled = true, announceError = true)
         }
+    }
+
+    fun setQuietHoursEnabled(enabled: Boolean) {
+        _state.update { current -> current.copy(quietHoursEnabled = enabled) }
+        storeQuietHours()
+    }
+
+    fun shiftQuietHoursStart(step: Int) {
+        _state.update { current ->
+            val shiftedStart = QuietHours.shiftHour(current.quietHours.startHour, step)
+            current.copy(quietHours = current.quietHours.copy(startHour = shiftedStart))
+        }
+        storeQuietHours()
+    }
+
+    fun shiftQuietHoursEnd(step: Int) {
+        _state.update { current ->
+            val shiftedEnd = QuietHours.shiftHour(current.quietHours.endHour, step)
+            current.copy(quietHours = current.quietHours.copy(endHour = shiftedEnd))
+        }
+        storeQuietHours()
     }
 
     fun moveWatchToMyLocation() {
@@ -544,6 +571,23 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    private fun storeQuietHours() {
+        val current = _state.value
+        watchPreference.writeQuietHours(current.quietHoursEnabled, current.quietHours)
+        val center = current.watchCenter ?: return
+        if (!current.watchEnabled) {
+            return
+        }
+        quietHoursJob?.cancel()
+        quietHoursJob = viewModelScope.launch {
+            delay(400)
+            saveWatch(center, _state.value.watchRadiusMeters, enabled = true, announceError = true)
+        }
+    }
+
+    private fun activeQuietHours(state: MapUiState): QuietHours? =
+        state.quietHours.takeIf { chosenHours -> state.quietHoursEnabled && !chosenHours.isEmpty }
+
     private suspend fun removeWatch(): Boolean {
         return watchLock.withLock {
             try {
@@ -582,6 +626,7 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
                 latitude = center.latitude,
                 longitude = center.longitude,
                 radiusMeters = radiusMeters,
+                quietHours = activeQuietHours(_state.value),
             )
             watchPreference.write(enabled, radiusMeters, center)
             _state.update {

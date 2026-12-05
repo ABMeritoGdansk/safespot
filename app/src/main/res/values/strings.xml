@@ -42,16 +42,16 @@
     <string name="close">Zamknij</string>
     <string name="profile">Profil</string>
     <string name="profile_body">Aplikacja działa bez konta. Zgłoszenie nie zapisuje imienia, adresu e-mail ani telefonu.</string>
-    <string name="data_notice">Zgłoszenie zapisuje miejsce, w którym stoisz. Włączone powiadomienie zapisuje w chmurze token powiadomień, środek obserwowanego obszaru i promień. Wyłączenie powiadomień usuwa ten zapis.</string>
+    <string name="data_notice">Zgłoszenie zapisuje miejsce, w którym stoisz. Włączone powiadomienie zapisuje w chmurze token powiadomień, środek obserwowanego obszaru, promień i ciche godziny, jeśli je ustawisz. Wyłączenie powiadomień usuwa ten zapis.</string>
     <string name="profile_area">Obszar: %1$s</string>
     <string name="profile_notify">Chcę dostawać powiadomienia</string>
-    <string name="profile_notify_body">Gdy w obserwowanym obszarze pojawi się zgłoszenie dzika, telefon dostanie powiadomienie.</string>
+    <string name="profile_notify_body">Gdy w obserwowanym obszarze pojawi się nowe zgłoszenie, telefon dostanie powiadomienie.</string>
     <string name="watch_radius">Promień: %1$s</string>
     <string name="watch_center">Środek koła to Twoja lokalizacja. Suwak zmienia promień.</string>
     <string name="watch_move">Ustaw środek na moją lokalizację</string>
     <string name="watch_notifications_denied">Bez zgody na powiadomienia telefon ich nie pokaże.</string>
     <string name="watch_needs_location">Obszar obserwacji ustawia się w Twojej lokalizacji w Gdańsku.</string>
-    <string name="notification_channel">Zgłoszenia dzików</string>
+    <string name="notification_channel">Zgłoszenia w obserwowanym obszarze</string>
     <string name="my_types">Typy</string>
     <string name="my_types_title">Moje typy zgłoszeń</string>
     <string name="my_types_body">Mapa pokazuje tylko zaznaczone typy. Odznaczone zgłoszenie zostaje zapisane i znika z mapy.</string>
@@ -86,4 +86,12 @@
     <string name="photo_uploaded">Zdjęcie jest dołączone do zgłoszenia.</string>
     <string name="photo_upload_failed">Zgłoszenie jest na mapie, ale zdjęcia nie udało się wysłać.</string>
     <string name="photo_load_failed">Nie udało się wczytać zdjęcia.</string>
+    <string name="quiet_hours">Ciche godziny</string>
+    <string name="quiet_hours_body">W tych godzinach telefon nie dostanie powiadomień o nowych zgłoszeniach. Zgłoszenia na mapie zostają. Godziny liczą się według czasu w Polsce.</string>
+    <string name="quiet_hours_from">Od</string>
+    <string name="quiet_hours_to">Do</string>
+    <string name="quiet_hours_earlier">%1$s: godzina wcześniej</string>
+    <string name="quiet_hours_later">%1$s: godzina później</string>
+    <string name="quiet_hours_empty">Początek i koniec to ta sama godzina, więc cisza nie działa. Zmień jedną z godzin.</string>
+    <string name="quiet_hours_now">Teraz trwa cisza. Powiadomienia wrócą po jej końcu.</string>
 </resources>
