@@ -67,7 +67,7 @@ class ReportPhotoPreparer(private val context: Context) {
             val scaledBitmap = scaleAndRotate(decodedBitmap, rotationDegrees, longestSide)
             for (jpegQuality in PhotoSizing.jpegQualitySteps) {
                 val jpegBytes = encodeJpeg(scaledBitmap, jpegQuality)
-                if (jpegBytes.size <= MAX_PHOTO_BYTES) {
+                if (PhotoSizing.fitsByteLimit(jpegBytes.size)) {
                     return PreparedPhoto(jpegBytes = jpegBytes, previewBitmap = scaledBitmap)
                 }
             }

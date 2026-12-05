@@ -123,6 +123,7 @@ import pl.safespot.data.DIRECTION_STANDING
 import pl.safespot.data.DIRECTION_UNKNOWN
 import pl.safespot.data.directionLabel
 import pl.safespot.data.MAX_NOTE_LENGTH
+import pl.safespot.data.sightingBearingRadians
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -1090,17 +1091,7 @@ private const val ARROW_LENGTH_METERS = 80.0
 // AC: UNKNOWN i STANDING_STILL nie mają strzałki.
 private fun directionArrowsJson(sightings: List<Sighting>): String {
     val features = sightings.flatMap { sighting ->
-        val bearing = when (sighting.direction) {
-            "N" -> 0.0
-            "NE" -> Math.PI / 4
-            "E" -> Math.PI / 2
-            "SE" -> 3 * Math.PI / 4
-            "S" -> Math.PI
-            "SW" -> 5 * Math.PI / 4
-            "W" -> 3 * Math.PI / 2
-            "NW" -> 7 * Math.PI / 4
-            else -> return@flatMap emptyList()
-        }
+        val bearing = sightingBearingRadians(sighting.direction) ?: return@flatMap emptyList()
 
         val startLon = sighting.longitude
         val startLat = sighting.latitude

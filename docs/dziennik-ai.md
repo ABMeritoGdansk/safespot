@@ -72,3 +72,11 @@ Poprawione albo odrzucone przez czlowieka:
 ## 5. Czego ten dziennik nie udaje
 
 Ten plik nie twierdzi, ze AI napisalo wszystko samodzielnie ani ze kazda propozycja weszla bez korekty. Czlowiek decydowal o backlogu, zakresie historii, odrzuceniu fikcyjnego wywiadu, publikacji na GitHubie i o tym, ze sesji uzytecznosci jeszcze nie bylo.
+
+## 6. Sprawdzenie testu akceptacyjnego US-05
+
+AI zaproponowało test nazwany jak sprawdzenie odrzucenia pustego opisu, z asercją sprawdzającą wyłącznie obecność kategorii „Inne zagrożenie” na liście. W wersji kontrolnej walidatora z usuniętym dolnym limitem pusty opis przechodził, a pierwszy test pozostał zielony. Kandydat został odrzucony. Test docelowy wywołuje funkcję używaną przez repozytorium zgłoszeń i oczekuje RejectedWriteException. Próba kontrolna dała jeden oczekiwany błąd testu docelowego, a wersja z pełną walidacją przeszła zestaw. Zmiana kontrolna pozostała w kopii tymczasowej. Szczegóły pokrycia trzech historii zawiera [strategia testów](strategia-testow.md).
+
+## 7. US-09, US-12 i wyrównanie lokalnej paczki
+
+AI pomogło sprawdzić PR #26 i #25, dopisać brakujące reguły opcjonalnej notatki i złączyć obie historie bez squash. Potem lokalna paczka architektury, strategii testów i wspólnej walidacji zgłoszenia została wyrównana do `main` z US-09 oraz US-12. Reguł i funkcji nadal nie wysłano do Firebase.

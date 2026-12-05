@@ -12,7 +12,6 @@ import java.util.UUID
 
 class RateLimitException : Exception()
 class WorkspaceMissingException : Exception()
-class RejectedWriteException : Exception()
 
 data class SubmittedSighting(
     val sightingId: String,
@@ -49,33 +48,7 @@ class SightingRepository(
         description: String = "",
         direction: String = DIRECTION_UNKNOWN,
     ): SubmittedSighting {
-        if (category !in setOf(
-                CATEGORY_WILD_BOAR,
-                CATEGORY_MISSING_DOG,
-                CATEGORY_DOG_WITHOUT_LEASH,
-                CATEGORY_OBSTACLE_ON_PATH,
-                CATEGORY_OTHER_DANGERS,
-            )
-        ) throw RejectedWriteException()
-        val cleanDescription = description.trim()
-        if (cleanDescription.contains("\n") || cleanDescription.contains("\r")) {
-            throw RejectedWriteException()
-        }
-        if (category == CATEGORY_OTHER_DANGERS && cleanDescription.length !in 1..MAX_OTHER_HAZARD_LENGTH) {
-            throw RejectedWriteException()
-        }
-        if (cleanDescription.length > MAX_NOTE_LENGTH) {
-            throw RejectedWriteException()
-        }
-        val storedDirection = if (category == CATEGORY_OBSTACLE_ON_PATH) {
-            DIRECTION_UNKNOWN
-        } else {
-            direction
-        }
-        if (storedDirection != DIRECTION_UNKNOWN &&
-            storedDirection != DIRECTION_STANDING &&
-            storedDirection !in SIGHTING_DIRECTIONS
-        ) throw RejectedWriteException()
+        val input = validatePublicSightingInput(category, description, direction)
         val minutes = readExpirationMinutes()
         val now = Timestamp.now()
         if (recentCount(now) >= SIGHTINGS_PER_HOUR) {
@@ -100,8 +73,8 @@ class SightingRepository(
             "observedAt" to now,
             "reportedAt" to now,
             "expiresAt" to expiresAt,
-            "description" to cleanDescription,
-            "direction" to storedDirection,
+            "description" to input.description,
+            "direction" to input.direction,
         )
         try {
             firestore.collection(SIGHTINGS).document(sightingId).set(payload).await()
@@ -182,15 +155,7 @@ class SightingRepository(
         }
         return Sighting(
             id = id,
-            category = getString("category")?.takeIf {
-                it in setOf(
-                    CATEGORY_WILD_BOAR,
-                    CATEGORY_MISSING_DOG,
-                    CATEGORY_DOG_WITHOUT_LEASH,
-                    CATEGORY_OBSTACLE_ON_PATH,
-                    CATEGORY_OTHER_DANGERS,
-                )
-            } ?: return null,
+            category = getString("category")?.takeIf { it in publicSightingCategories } ?: return null,
             latitude = latitude,
             longitude = longitude,
             submittedAt = submittedAt,

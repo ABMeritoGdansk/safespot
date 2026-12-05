@@ -2,8 +2,6 @@ package pl.safespot.data
 
 import android.graphics.Bitmap
 
-const val MAX_PHOTO_BYTES = 1_000_000
-
 class PreparedPhoto(
     val jpegBytes: ByteArray,
     val previewBitmap: Bitmap,

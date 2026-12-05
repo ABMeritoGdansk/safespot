@@ -1,6 +1,10 @@
 package pl.safespot.data
 
+const val MAX_PHOTO_BYTES = 1_000_000
+
 object PhotoSizing {
+    fun fitsByteLimit(byteCount: Int): Boolean = byteCount in 1..MAX_PHOTO_BYTES
+
     val longestSideSteps = listOf(1600, 1280, 960, 640)
     val jpegQualitySteps = listOf(85, 70, 55)
 

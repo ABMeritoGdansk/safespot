@@ -21,6 +21,10 @@ class UnusedCopyTest {
             "app/src/main/java/pl/safespot/data/SightingRepository.kt",
             "src/main/java/pl/safespot/data/SightingRepository.kt",
         )
+        val validation = text(
+            "app/src/main/java/pl/safespot/data/PublicSightingInput.kt",
+            "src/main/java/pl/safespot/data/PublicSightingInput.kt",
+        )
         listOf("pick_place", "description_too_long").forEach { name ->
             assertFalse(strings.contains("name=\"$name\""))
         }
@@ -29,10 +33,10 @@ class UnusedCopyTest {
         assertFalse(models.contains("MAX_DESCRIPTION_LENGTH"))
         assertTrue(strings.contains("name=\"description_hint\""))
         assertTrue(strings.contains("name=\"note_too_long\""))
-        assertTrue(submit.contains("\"description\" to cleanDescription"))
-        assertTrue(submit.contains("cleanDescription.length > MAX_NOTE_LENGTH"))
-        assertTrue(submit.contains(
-            "category == CATEGORY_OTHER_DANGERS && cleanDescription.length !in 1..MAX_OTHER_HAZARD_LENGTH"
+        assertTrue(submit.contains("\"description\" to input.description"))
+        assertTrue(validation.contains("cleanDescription.length > MAX_NOTE_LENGTH"))
+        assertTrue(validation.contains(
+            "category == CATEGORY_OTHER_DANGERS && cleanDescription.isEmpty()"
         ))
     }
 }
