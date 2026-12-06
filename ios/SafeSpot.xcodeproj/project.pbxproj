@@ -1,0 +1,241 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		FF95DBB8EE7841A7BFFE0CA5 /* SafeSpotApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B15428E51CE54A768F625D11 /* SafeSpotApp.swift */; };
+		006EE44100D347C4993D081A /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 707E2526BE7A47A592C7DD5C /* RootView.swift */; };
+		9403CEE287F5461FBF7D32C9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 70A0055735B54A3B9D357E71 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		74EDD889BAF84AD095E1A651 /* SafeSpot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SafeSpot.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B15428E51CE54A768F625D11 /* SafeSpotApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafeSpotApp.swift; sourceTree = "<group>"; };
+		707E2526BE7A47A592C7DD5C /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		70A0055735B54A3B9D357E71 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3ADCC7A75B464DF6BCB240C2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FE38842C986A42DEB8165C54 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6E140F9C5BC541A8A0E806F5 = {
+			isa = PBXGroup;
+			children = (
+				1E4469572DE7460D87A1666B /* SafeSpot */,
+				38749C9A352A47249E3F285C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1E4469572DE7460D87A1666B /* SafeSpot */ = {
+			isa = PBXGroup;
+			children = (
+				B15428E51CE54A768F625D11 /* SafeSpotApp.swift */,
+				707E2526BE7A47A592C7DD5C /* RootView.swift */,
+				70A0055735B54A3B9D357E71 /* Assets.xcassets */,
+				3ADCC7A75B464DF6BCB240C2 /* Info.plist */,
+			);
+			path = SafeSpot;
+			sourceTree = "<group>";
+		};
+		38749C9A352A47249E3F285C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				74EDD889BAF84AD095E1A651 /* SafeSpot.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A11A0001SAFE0001TARGET0001 /* SafeSpot */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A11A0001SAFE0001CFGLIST02 /* Build configuration list for PBXNativeTarget "SafeSpot" */;
+			buildPhases = (
+				A11A0001SAFE0001SOURCES01 /* Sources */,
+				FE38842C986A42DEB8165C54 /* Frameworks */,
+				A11A0001SAFE0001RESOURCES /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SafeSpot;
+			productName = SafeSpot;
+			productReference = 74EDD889BAF84AD095E1A651 /* SafeSpot.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A11A0001SAFE0001PROJECT01 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = A11A0001SAFE0001CFGLIST01 /* Build configuration list for PBXProject "SafeSpot" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				pl,
+			);
+			mainGroup = 6E140F9C5BC541A8A0E806F5;
+			productRefGroup = 38749C9A352A47249E3F285C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A11A0001SAFE0001TARGET0001 /* SafeSpot */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A11A0001SAFE0001RESOURCES /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9403CEE287F5461FBF7D32C9 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A11A0001SAFE0001SOURCES01 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FF95DBB8EE7841A7BFFE0CA5 /* SafeSpotApp.swift in Sources */,
+				006EE44100D347C4993D081A /* RootView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A11A0001SAFE0001PROJECTDBG /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A11A0001SAFE0001PROJECTREL /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A11A0001SAFE0001TARGETDBG /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SafeSpot/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pl.safespot;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A11A0001SAFE0001TARGETREL /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SafeSpot/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pl.safespot;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A11A0001SAFE0001CFGLIST01 /* Build configuration list for PBXProject "SafeSpot" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A11A0001SAFE0001PROJECTDBG /* Debug */,
+				A11A0001SAFE0001PROJECTREL /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A11A0001SAFE0001CFGLIST02 /* Build configuration list for PBXNativeTarget "SafeSpot" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A11A0001SAFE0001TARGETDBG /* Debug */,
+				A11A0001SAFE0001TARGETREL /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A11A0001SAFE0001PROJECT01 /* Project object */;
+}

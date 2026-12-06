@@ -3,7 +3,12 @@
 *.iml
 local.properties
 app/google-services.json
+ios/SafeSpot/GoogleService-Info.plist
 **/build/
+ios/DerivedData/
+ios/**/xcuserdata/
+*.xcuserstate
+
 .DS_Store
 captures/
 .externalNativeBuild/
