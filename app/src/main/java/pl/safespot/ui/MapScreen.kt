@@ -419,13 +419,16 @@ fun MapScreen(viewModel: MapViewModel, onInfo: () -> Unit) {
     Scaffold(
         snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {
-            BottomBar(
-                onProfile = { viewModel.openSheet(AppSheet.Profile) },
-                onTypes = { viewModel.openSheet(AppSheet.Types) },
-                onAdd = { viewModel.openSheet(AppSheet.Add) },
-                onInfo = onInfo,
-                onSettings = { viewModel.openSheet(AppSheet.Settings) },
-            )
+            Column {
+                GdanskFooter(grantName = state.grantName)
+                BottomBar(
+                    onProfile = { viewModel.openSheet(AppSheet.Profile) },
+                    onTypes = { viewModel.openSheet(AppSheet.Types) },
+                    onAdd = { viewModel.openSheet(AppSheet.Add) },
+                    onInfo = onInfo,
+                    onSettings = { viewModel.openSheet(AppSheet.Settings) },
+                )
+            }
         },
     ) { padding ->
         Column(
