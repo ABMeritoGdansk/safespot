@@ -47,7 +47,7 @@ Mapa korzysta z publicznych kafelków OpenFreeMap Liberty. Nie wymaga klucza Goo
 ## Backend we własnym projekcie
 
 - Firestore Native: kolekcje `workspaces`, `sightings`, `installations`, `watches`.
-- Utwórz dokument `workspaces/dziki-w-gdansku` z polami z `firebase/seed/workspace.json`. `expirationMinutes` jest liczbą całkowitą.
+- Utwórz dokument `workspaces/dziki-w-gdansku` z polami z `firebase/seed/workspace.json`. `expirationMinutes` jest liczbą całkowitą. `grantName` zostaje pustym tekstem, dopóki zespół nie dostanie grantu. Wpisana tam nazwa zastępuje w stopce hasło dnia zdaniem „Dofinansowano ze środków:”, a wyczyszczenie pola przywraca hasło.
 - Reguły i indeks są w `firebase/`. Używaj ich zamiast otwarcia dostępu do wszystkich zapisów.
 - Włącz App Check na Firestore i zarejestruj aplikację oraz emulator.
 - Funkcja `onSightingCreated` ma region `europe-central2`. Jej zależności i wymaganie Node 22 opisuje `firebase/functions/package.json`.

@@ -47,6 +47,7 @@ import pl.safespot.data.SubmittedSighting
 import pl.safespot.data.QuietHours
 import pl.safespot.data.WatchPreference
 import pl.safespot.data.WatchRepository
+import pl.safespot.data.WorkspaceRepository
 import pl.safespot.data.WorkspaceMissingException
 import pl.safespot.data.MAX_NOTE_LENGTH
 
@@ -92,6 +93,7 @@ data class MapUiState(
     val pendingWatch: Boolean = false,
     val quietHoursEnabled: Boolean = false,
     val quietHours: QuietHours = QuietHours.DEFAULT,
+    val grantName: String? = null,
     val selectedDirection: String = DIRECTION_UNKNOWN,
     val reportPhoto: PreparedPhoto? = null,
     val preparingPhoto: Boolean = false,
@@ -110,11 +112,13 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
     private val deviceLocation = DeviceLocation(application)
     private val watchPreference = WatchPreference(application)
     private val watchRepository = WatchRepository(installationId, watchProof)
+    private val workspaceRepository = WorkspaceRepository()
     private val photoRepository = SightingPhotoRepository()
     private val photoPreparer = ReportPhotoPreparer(application)
     private val _state = MutableStateFlow(MapUiState())
     val state: StateFlow<MapUiState> = _state
     private var registration: ListenerRegistration? = null
+    private var workspaceRegistration: ListenerRegistration? = null
     private var radiusJob: Job? = null
     private var quietHoursJob: Job? = null
     private var photoPrepareJob: Job? = null
@@ -134,6 +138,9 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
             onSightings = { sightings -> _state.update { it.copy(sightings = sightings) } },
             onError = { error -> _state.update { it.copy(message = messageFor(error)) } },
         )
+        workspaceRegistration = workspaceRepository.listenGrantName { grantName ->
+            _state.update { current -> current.copy(grantName = grantName) }
+        }
         // Firestore does not re-emit a snapshot just because expiresAt passes.
         viewModelScope.launch {
             while (true) {
@@ -525,6 +532,7 @@ class MapViewModel(application: Application) : AndroidViewModel(application) {
     override fun onCleared() {
         radiusJob?.cancel()
         registration?.remove()
+        workspaceRegistration?.remove()
     }
 
     private fun notificationsAllowed(): Boolean {

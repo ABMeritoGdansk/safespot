@@ -98,4 +98,15 @@
     <string name="quiet_hours_later">%1$s: godzina później</string>
     <string name="quiet_hours_empty">Początek i koniec to ta sama godzina, więc cisza nie działa. Zmień jedną z godzin.</string>
     <string name="quiet_hours_now">Teraz trwa cisza. Powiadomienia wrócą po jej końcu.</string>
+    <string name="footer_city_sign">Gdańsk</string>
+    <string name="footer_grant">Dofinansowano ze środków: %1$s</string>
+    <string-array name="footer_daily_lines">
+        <item>Niedawna obserwacja sąsiada. Nie obietnica bezpieczeństwa.</item>
+        <item>Pusta mapa nie znaczy, że nikogo tu nie było.</item>
+        <item>Dzik mógł już pójść dalej.</item>
+        <item>Zgłoś to, co widzisz teraz.</item>
+        <item>Punkt żyje krótko. Potem znika.</item>
+        <item>Głos z miejsca wzmacnia punkt.</item>
+        <item>To Gdańsk. Obserwacje są niepotwierdzone.</item>
+    </string-array>
 </resources>

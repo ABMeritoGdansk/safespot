@@ -1,5 +1,6 @@
 {
   "id": "dziki-w-gdansku",
   "name": "Dziki w Gdańsku",
-  "expirationMinutes": 120
+  "expirationMinutes": 120,
+  "grantName": ""
 }

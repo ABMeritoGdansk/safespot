@@ -10,9 +10,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import pl.safespot.data.IntroStore
 import pl.safespot.ui.MapScreen
+import pl.safespot.ui.MapViewModel
 import pl.safespot.ui.StartScreen
 import pl.safespot.ui.theme.SafeSpotTheme
 
@@ -23,6 +25,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             SafeSpotTheme {
                 val intro = remember { IntroStore(this@MainActivity) }
+                val mapViewModel: MapViewModel = viewModel()
+                val mapState by mapViewModel.state.collectAsStateWithLifecycle()
                 var showIntro by rememberSaveable { mutableStateOf(!intro.seen()) }
                 if (showIntro) {
                     if (intro.seen()) {
@@ -30,13 +34,14 @@ class MainActivity : ComponentActivity() {
                     }
                     StartScreen(
                         continueLabel = if (intro.seen()) R.string.start_back else R.string.start_open_map,
+                        grantName = mapState.grantName,
                         onContinue = {
                             intro.markSeen()
                             showIntro = false
                         },
                     )
                 } else {
-                    MapScreen(viewModel = viewModel(), onInfo = { showIntro = true })
+                    MapScreen(viewModel = mapViewModel, onInfo = { showIntro = true })
                 }
             }
         }

@@ -30,7 +30,7 @@ import pl.safespot.R
 private val StartBackground = Color(0xFFFFF8F1)
 
 @Composable
-fun StartScreen(continueLabel: Int, onContinue: () -> Unit) {
+fun StartScreen(continueLabel: Int, grantName: String?, onContinue: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -85,5 +85,7 @@ fun StartScreen(continueLabel: Int, onContinue: () -> Unit) {
         ) {
             Text(stringResource(continueLabel))
         }
+        Spacer(modifier = Modifier.height(16.dp))
+        GdanskFooter(grantName = grantName)
     }
 }
